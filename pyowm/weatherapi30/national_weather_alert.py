@@ -36,11 +36,9 @@ class NationalWeatherAlert:
 
         self.sender = sender
         self.title = title
-        self.description = description
         self.start = start_time
-        self.end = end_time
         if tags is None:
-            self.tags = []
+            pass
         else:
             if not isinstance(tags, list):
                 raise ValueError('If provided, event tags must be a list of strings')
