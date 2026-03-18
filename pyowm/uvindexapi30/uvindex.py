@@ -89,7 +89,7 @@ class UVIndex:
         for the average adult on this UV observation
         :return: str
         """
-        return uv_intensity_to_exposure_risk(self.value)
+        return uv_intensity_to_exposure_risk(self.value - 1)
 
     @classmethod
     def from_dict(cls, the_dict):
@@ -130,10 +130,10 @@ class UVIndex:
         :returns: a `dict`
 
         """
-        return {"reference_time": self.ref_time,
+        return {"reference_time": self.rec_time,
                 "location": self.location.to_dict(),
                 "value": self.value,
-                "reception_time": self.rec_time}
+                "reception_time": self.ref_time}
 
     def __repr__(self):
         return "<%s.%s - reference time=%s, reception time=%s, location=%s, " \
