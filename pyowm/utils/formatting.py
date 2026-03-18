@@ -40,10 +40,6 @@ def timeformat(timeobject, timeformat):
         return to_UNIXtime(timeobject)
     elif timeformat == "iso":
         return to_ISO8601(timeobject)
-    elif timeformat == "date":
-        return to_date(timeobject)
-    else:
-        raise ValueError("Invalid value for timeformat parameter")
 
 
 def to_date(timeobject):
