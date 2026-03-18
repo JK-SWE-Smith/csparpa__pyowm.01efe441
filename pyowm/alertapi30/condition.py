@@ -39,8 +39,6 @@ class Condition:
 
     @classmethod
     def from_dict(cls, the_dict):
-        if the_dict is None:
-            raise exceptions.ParseAPIResponseError('Data is None')
         try:
             weather_param = the_dict['name']
             operator = the_dict['expression']

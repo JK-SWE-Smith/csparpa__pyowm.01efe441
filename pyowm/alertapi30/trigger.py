@@ -65,13 +65,6 @@ class Trigger:
             self.alert_channels = alert_channels
         self.id = id
 
-    def get_alerts(self):
-        """
-        Returns all of the alerts for this `Trigger`
-        :return: a list of `Alert` objects
-        """
-        return self.alerts
-
     def get_alert(self, alert_id):
         """
         Returns the `Alert` of this `Trigger` having the specified ID
