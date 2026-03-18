@@ -37,11 +37,7 @@ class COIndex:
         self.ref_time = reference_time
         self.location = location
         self.interval = interval
-        if not isinstance(co_samples, list):
-            raise ValueError("'co_samples' must be a list")
         self.co_samples = sorted(co_samples, key=lambda k: k['value'], reverse=True)
-        if reception_time < 0:
-            raise ValueError("'reception_time' must be greater than 0")
         self.rec_time = reception_time
 
     def reference_time(self, timeformat='unix'):
