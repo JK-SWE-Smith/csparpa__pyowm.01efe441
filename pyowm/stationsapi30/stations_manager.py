@@ -90,12 +90,6 @@ class StationsManager:
             raise ValueError("'lat' value must be between -90 and 90")
         if alt is not None and alt < 0.0:
             raise ValueError("'alt' value must not be negative")
-        status, payload = self.http_client.post(
-            STATIONS_URI,
-            params={'appid': self.API_key},
-            data=dict(external_id=external_id, name=name, lat=lat,
-                      lon=lon, alt=alt),
-            headers={'Content-Type': 'application/json'})
         return Station.from_dict(payload)
 
     def update_station(self, station):
