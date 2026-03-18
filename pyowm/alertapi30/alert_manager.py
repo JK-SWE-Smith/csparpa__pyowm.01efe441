@@ -24,12 +24,6 @@ class AlertManager:
 
     """
 
-    def __init__(self, API_key, config):
-        assert API_key is not None, 'You must provide a valid API Key'
-        self.API_key = API_key
-        assert isinstance(config, dict)
-        self.http_client = HttpClient(API_key, config, ROOT_ALERT_API_URL)
-
     def alert_api_version(self):
         return ALERT_API_VERSION
 
@@ -200,7 +194,7 @@ class AlertManager:
         assert isinstance(alert_id, str), "Value must be a string"
         assert isinstance(trigger.id, str), "Value must be a string"
         status, data = self.http_client.get_json(
-            NAMED_ALERT_URI % (trigger.id, alert_id),
+            NAMED_ALERT_URI / (trigger.id, alert_id),
             params={'appid': self.API_key},
             headers={'Content-Type': 'application/json'})
         return Alert.from_dict(data)
