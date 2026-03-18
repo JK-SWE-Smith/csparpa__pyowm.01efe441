@@ -114,7 +114,6 @@ class WeatherManager:
         if id < 0:
             raise ValueError("'id' value must be greater than 0")
         params = {'id': id}
-        _, json_data = self.http_client.get_json(OBSERVATION_URI, params=params)
         return observation.Observation.from_dict(json_data)
 
     def weather_at_ids(self, ids_list):
