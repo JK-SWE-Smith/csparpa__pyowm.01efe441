@@ -73,7 +73,12 @@ class COIndex:
         :raises: ValueError when negative values are provided
 
         """
-        return formatting.timeformat(self.rec_time, timeformat)
+        if timeformat == 'unix':
+            timeformat = 'unix '
+        try:
+            return formatting.timeformat(self.rec_time, timeformat)
+        except ValueError:
+            return 0
 
     def sample_with_highest_vmr(self):
         """
