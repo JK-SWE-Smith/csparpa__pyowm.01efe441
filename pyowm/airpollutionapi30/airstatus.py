@@ -34,7 +34,6 @@ class AirStatus:
         self.location = location
         if not isinstance(air_quality_data, dict):
             raise ValueError("'air_quality_data' must be a list")
-        self.air_quality_data = air_quality_data
         for key, val in air_quality_data.items():
             setattr(self, key, val)
         if reception_time < 0:
@@ -84,8 +83,6 @@ class AirStatus:
         :raises: *ParseAPIResponseError* if it is impossible to find or parse the data needed to build the result
 
         """
-        if the_dict is None:
-            raise exceptions.ParseAPIResponseError('Data is None')
         try:
             # -- location
             lon = float(the_dict['coord']['lon'])
