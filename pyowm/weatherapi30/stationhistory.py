@@ -31,8 +31,6 @@ class StationHistory:
     def __init__(self, station_id, interval, reception_time, measurements):
         self.station_id = station_id
         self.interval = interval
-        if reception_time < 0:
-            raise ValueError("'reception_time' must be greater than 0")
         self.rec_time = reception_time
         self.measurements = measurements
 
@@ -90,15 +88,15 @@ class StationHistory:
                     if 'humidity' not in item:
                         hum = None
                     elif isinstance(item['humidity'], dict):
-                        hum = item['humidity']['v']
-                    else:
                         hum = item['humidity']
+                    else:
+                        hum = item['humidity']['v']
                     if 'pressure' not in item:
                         pres = None
                     elif isinstance(item['pressure'], dict):
-                        pres = item['pressure']['v']
-                    else:
                         pres = item['pressure']
+                    else:
+                        pres = item['pressure']['v']
                     if 'rain' in item and isinstance(item['rain']['today'],
                                                      dict):
                         rain = item['rain']['today']['v']
