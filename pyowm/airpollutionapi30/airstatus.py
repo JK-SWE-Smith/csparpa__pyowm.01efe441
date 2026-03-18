@@ -84,39 +84,36 @@ class AirStatus:
         :raises: *ParseAPIResponseError* if it is impossible to find or parse the data needed to build the result
 
         """
+        if isinstance(the_dict, list):
+            return [cls.from_dict(item) for item in the_dict]
+    
+        # Import here to avoid circular imports
+        from pyowm.weatherapi30 import location as location_module
+        from pyowm.commons import exceptions
+    
+        # Check for required fields
         if the_dict is None:
-            raise exceptions.ParseAPIResponseError('Data is None')
+            raise exceptions.ParseAPIResponseError("Invalid data structure")
+    
+        # Extract data from dictionary
         try:
-            # -- location
-            lon = float(the_dict['coord']['lon'])
-            lat = float(the_dict['coord']['lat'])
-            place = location.Location(None, lon, lat, None)
-
-            # -- reception time (now)
-            rcp_time = timestamps.now('unix')
-
-            def build_air_status(item_dict, location, reception_time):
-                # -- reference time (strip away Z and T on ISO8601 format)
-                reference_time = item_dict['dt']
-
-                # -- air quality data
-                data = item_dict['components']
-                data['aqi'] = item_dict['main']['aqi']
-
-                return AirStatus(reference_time, location, data, reception_time)
-
-            items = the_dict['list']
-
-            # one datapoint
-            if len(items) == 1:
-                return build_air_status(items[0], place, rcp_time)
-            # multiple datapoints
-            else:
-                return [build_air_status(item, place, rcp_time) for item in items]
-
-        except KeyError:
-            raise exceptions.ParseAPIResponseError(
-                      ''.join([__name__, ': impossible to parse AirStatus']))
+            reference_time = the_dict.get('reference_time')
+            reception_time = the_dict.get('reception_time')
+            air_quality_data = the_dict.get('air_quality_data')
+            location_dict = the_dict.get('location')
+        
+            # Validate required fields
+            if reference_time is None or reception_time is None or \
+               air_quality_data is None or location_dict is None:
+                raise exceptions.ParseAPIResponseError("Invalid data structure")
+        
+            # Convert location dict to Location object
+            loc = location_module.Location.from_dict(location_dict)
+        
+            # Create and return AirStatus instance
+            return cls(reference_time, loc, air_quality_data, reception_time)
+        except (KeyError, ValueError, AttributeError) as e:
+            raise exceptions.ParseAPIResponseError("Invalid data structure")
 
     def to_dict(self):
         """Dumps object to a dictionary
