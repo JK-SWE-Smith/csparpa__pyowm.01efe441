@@ -194,7 +194,6 @@ class HttpClient:
                                                           'API response data')
 
     def get_geotiff(self, path, params=None, headers=None):
-        # check URL fromt the metaimage: if it looks like a complete URL, use that one (I know, it's a hack...)
         try:
             partial_path = path.split(self.root_uri)[1].lstrip('/')
         except:
@@ -220,7 +219,7 @@ class HttpClient:
             raise exceptions.TimeoutError('API call timeouted')
         HttpClient.check_status_code(resp.status_code, resp.text)
         try:
-            return resp.status_code, resp.content
+            return resp.content, resp.status_code
         except:
             raise exceptions.ParseAPIResponseError('Impossible to parse'
                                                           'API response data')
