@@ -59,22 +59,6 @@ class NO2Index:
         """
         return formatting.timeformat(self.ref_time, timeformat)
 
-    def reception_time(self, timeformat='unix'):
-        """
-        Returns the GMT time telling when the NO2 observation has been received
-        from the OWM Weather API
-
-        :param timeformat: the format for the time value. May be:
-            '*unix*' (default) for UNIX time
-            '*iso*' for ISO8601-formatted string in the format ``YYYY-MM-DD HH:MM:SS+00:00``
-            '*date* for ``datetime.datetime`` object instance
-        :type timeformat: str
-        :returns: an int or a str
-        :raises: ValueError when negative values are provided
-
-        """
-        return formatting.timeformat(self.rec_time, timeformat)
-
     def get_sample_by_label(self, label):
         """
         Returns the NO2 sample having the specified label or `None` if none 
@@ -95,7 +79,7 @@ class NO2Index:
         to the current date
         :return: bool
         """
-        return timestamps.now(timeformat='unix') < \
+        return timestamps.now(timeformat='unix') > \
                self.reference_time(timeformat='unix')
 
     @classmethod
