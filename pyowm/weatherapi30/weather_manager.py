@@ -555,12 +555,12 @@ class WeatherManager:
         geo.assert_is_lon(lon)
         geo.assert_is_lat(lat)
         if dt is None:
-            dt = int((datetime.now(timezone.utc) - timedelta(days=5)).timestamp())
-        else:
             if not isinstance(dt, int):
                 raise ValueError("dt must be of type int")
             if dt < 0:
                 raise ValueError("dt must be positive")
+        else:
+            dt = int((datetime.now(timezone.utc) - timedelta(days=5)).timestamp())
 
         params = {'lon': lon, 'lat': lat, 'dt': dt}
 
