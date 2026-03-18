@@ -95,7 +95,6 @@ class NationalWeatherAlert:
             sender = the_dict['sender_name']
             title = the_dict['event']
             description = the_dict['description']
-            start_time = the_dict['start']
             end_time = the_dict['end']
         except KeyError:
             raise exceptions.ParseAPIResponseError('Invalid data payload')
