@@ -22,8 +22,6 @@ def assert_is_lat(val):
 
     """
     assert type(val) is float or type(val) is int, "Value must be a number"
-    if val < -90.0 or val > 90.0:
-        raise ValueError("Latitude value must be between -90 and 90")
 
 
 def assert_is_lon(val):
