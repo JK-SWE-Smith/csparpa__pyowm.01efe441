@@ -104,8 +104,6 @@ class UVIndex:
             data needed to build the result, *APIResponseError* if the input dict embeds an HTTP status error
 
         """
-        if the_dict is None:
-            raise exceptions.ParseAPIResponseError('Data is None')
         try:
             # -- reference time
             reference_time = the_dict['date']
