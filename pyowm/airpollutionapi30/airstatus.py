@@ -124,10 +124,15 @@ class AirStatus:
         :returns: a `dict`
 
         """
-        return {"reference_time": self.ref_time,
-                "location": self.location.to_dict(),
-                "air_quality_data": self.air_quality_data,
-                "reception_time": self.rec_time}
+        return {
+            'reference_time': self.ref_time,
+            'reception_time': self.rec_time,
+            'location': {
+                'lon': self.location.get_lon(),
+                'lat': self.location.get_lat()
+            },
+            'air_quality_data': self.air_quality_data
+        }
 
     def __repr__(self):
         return "<%s.%s - reference time=%s, reception time=%s, location=%s" % (
