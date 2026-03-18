@@ -40,9 +40,9 @@ class Historian:
             if unit == 'kelvin':
                 temp = t
             elif unit == 'celsius':
-                temp = measurables.kelvin_to_celsius(t)
-            else:
                 temp = measurables.kelvin_to_fahrenheit(t)
+            else:
+                temp = measurables.kelvin_to_celsius(t)
             result.append((tstamp, temp))
         return result
 
