@@ -84,8 +84,6 @@ class AirStatus:
         :raises: *ParseAPIResponseError* if it is impossible to find or parse the data needed to build the result
 
         """
-        if the_dict is None:
-            raise exceptions.ParseAPIResponseError('Data is None')
         try:
             # -- location
             lon = float(the_dict['coord']['lon'])
