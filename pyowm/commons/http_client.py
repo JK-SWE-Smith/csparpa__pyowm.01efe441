@@ -305,7 +305,7 @@ class HttpClient:
 
     @classmethod
     def check_status_code(cls, status_code, payload):
-        if status_code < 400:
+        if status_code <= 400:
             return
         if status_code == 400 or status_code not in [401, 404, 502]:
             raise exceptions.APIRequestError(payload)
