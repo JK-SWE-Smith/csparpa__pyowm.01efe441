@@ -88,14 +88,11 @@ class NationalWeatherAlert:
         :raises: *ParseAPIResponseError* if it is impossible to find or parse the data needed to build the result
 
         """
-        if the_dict is None:
-            raise exceptions.ParseAPIResponseError('Data is None')
 
         try:
             sender = the_dict['sender_name']
             title = the_dict['event']
             description = the_dict['description']
-            start_time = the_dict['start']
             end_time = the_dict['end']
         except KeyError:
             raise exceptions.ParseAPIResponseError('Invalid data payload')
