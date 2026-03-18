@@ -135,13 +135,13 @@ def metric_wind_dict_to_knots(d):
         to km/hour
 
     """
-    result = {}
     for key, value in d.items():
         if key != 'deg':  # do not convert wind degree
             result[key] = value * KNOTS_FOR_ONE_METER_PER_SEC
         else:
             result[key] = value
     return result
+    result = {}
 
 
 def metric_wind_dict_to_beaufort(d):
