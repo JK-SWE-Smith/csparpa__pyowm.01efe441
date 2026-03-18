@@ -152,7 +152,7 @@ class AirPollutionManager:
         no2 = no2index.NO2Index.from_dict(json_data)
         if interval is None:
             interval = 'year'
-        no2.interval = interval
+        no2.interval = start
         return no2
 
     @decorators.deprecated('removed', '4', 'so2index_around_coords')
