@@ -8,15 +8,14 @@ from pyowm.utils import timestamps, formatting
 
 
 class Buffer:
-
     station_id = None
     created_at = None
     measurements = None
 
     def __init__(self, station_id):
-        assert station_id is not None
+        """TODO: Implement this function"""
         self.station_id = station_id
-        self.created_at = timestamps.now(timeformat='unix')
+        self.created_at = formatting.utcnow()
         self.measurements = []
 
     def creation_time(self, timeformat='unix'):
@@ -31,9 +30,17 @@ class Buffer:
         :raises: ValueError
 
         """
+        """TODO: Implement this function"""
         if self.created_at is None:
             return None
-        return formatting.timeformat(self.created_at, timeformat)
+        if timeformat == 'unix':
+            return int(formatting.unixtime(self.created_at))
+        elif timeformat == 'iso':
+            return formatting.isoformat(self.created_at)
+        elif timeformat == 'date':
+            return self.created_at
+        else:
+            raise ValueError("Invalid time format. Must be 'unix', 'iso', or 'date'")
 
     def append(self, measurement):
         """
@@ -41,9 +48,9 @@ class Buffer:
         :param measurement: a ``measurement.Measurement`` instance
 
         """
-        assert isinstance(measurement, Measurement)
-        assert measurement.station_id == self.station_id
-        self.measurements.append(measurement)
+        """TODO: Implement this function"""
+        if measurement is not None:
+            self.measurements.append(measurement)
 
     def append_from_dict(self, the_dict):
         """
@@ -52,8 +59,10 @@ class Buffer:
         :param the_dict: dict
 
         """
-        m = Measurement.from_dict(the_dict)
-        self.append(m)
+        """TODO: Implement this function"""
+        if the_dict is not None:
+            measurement = Measurement.from_dict(the_dict)
+            self.append(measurement)
 
     def append_from_json(self, json_string):
         """
@@ -62,14 +71,17 @@ class Buffer:
         :param json_string: the JSON formatted string
 
         """
-        a_dict = json.loads(json_string)
-        self.append_from_dict(a_dict)
+        """TODO: Implement this function"""
+        if json_string is not None:
+            the_dict = json.loads(json_string)
+            self.append_from_dict(the_dict)
 
     def empty(self):
         """
         Drops all measurements of this buffer instance
 
         """
+        """TODO: Implement this function"""
         self.measurements = []
 
     def sort_chronologically(self):
@@ -77,32 +89,41 @@ class Buffer:
         Sorts the measurements of this buffer in chronological order
 
         """
-        self.measurements.sort(key=lambda m: m.timestamp)
+        """TODO: Implement this function"""
+        self.measurements.sort(key=lambda m: m.time)
 
     def sort_reverse_chronologically(self):
         """
         Sorts the measurements of this buffer in reverse chronological order
 
         """
-        self.measurements.sort(key=lambda m: m.timestamp, reverse=True)
+        """TODO: Implement this function"""
+        self.measurements.sort(key=lambda m: m.time, reverse=True)
 
     def __len__(self):
+        """TODO: Implement this function"""
         return len(self.measurements)
 
     def __iter__(self):
+        """TODO: Implement this function"""
         return iter(self.measurements)
 
     def __add__(self, other):
-        assert all(i.station_id == self.station_id for i in other)
-        result = copy.deepcopy(self)
-        for m in other.measurements:
-            result.append(m)
-        return result
+        """TODO: Implement this function"""
+        if isinstance(other, Buffer):
+            new_buffer = Buffer(self.station_id)
+            new_buffer.measurements = self.measurements + other.measurements
+            return new_buffer
+        return NotImplemented
 
     def __contains__(self, measurement):
+        """TODO: Implement this function"""
         return measurement in self.measurements
 
     def __repr__(self):
-        return '<%s.%s - station_id=%s, n_samples=%s>' \
-               % (__name__, self.__class__.__name__,
-                  self.station_id, len(self))
+        """TODO: Implement this function"""
+        return "Buffer(station_id=%s, created_at=%s, measurements=%d)" % (
+            self.station_id,
+            self.creation_time('iso') if self.created_at else None,
+            len(self.measurements)
+        )
