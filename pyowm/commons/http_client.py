@@ -58,7 +58,8 @@ class HttpRequestBuilder:
         return self
 
     def with_headers(self, headers):
-        assert isinstance(headers, dict)
+        if not isinstance(headers, dict):
+            return self
         self.headers.update(headers)
         return self
 
