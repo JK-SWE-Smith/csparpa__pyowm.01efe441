@@ -165,15 +165,6 @@ class Forecaster:
         """
         return weather.filter_by_status(self.forecast.weathers, "fog", self._wc_registry)
 
-    def when_clouds(self):
-        """
-        Returns a sublist of the *Weather* list in the forecast, containing
-        only items having clouds as weather condition.
-
-        :returns: a list of *Weather* objects
-        """
-        return weather.filter_by_status(self.forecast.weathers, "clouds", self._wc_registry)
-
     def when_snow(self):
         """
         Returns a sublist of the *Weather* list in the forecast, containing
@@ -245,21 +236,6 @@ class Forecaster:
 
         """
         return self._will_be(timeobject, "rain")
-
-    def will_be_clear_at(self, timeobject):
-        """
-        Tells if at the specified time the condition is clear sky. The check is
-        performed on the *Weather* item of the forecast which is closest to the
-        time value conveyed by the parameter
-
-        :param timeobject: may be a UNIX time, a ``datetime.datetime`` object
-            or an ISO8601-formatted string in the format
-            ``YYYY-MM-DD HH:MM:SS+00``
-        :type timeobject: long/int, ``datetime.datetime`` or str)
-        :returns: boolean
-
-        """
-        return self._will_be(timeobject, "sun")
 
     def will_be_snowy_at(self, timeobject):
         """
@@ -455,24 +431,3 @@ class Forecaster:
                 max_snow = d['all']
                 most_snowy = weather
         return most_snowy
-
-    def most_windy(self):
-        """
-        Returns the *Weather* object in the forecast having the highest
-        wind speed. Was the 'speed' key missing for every *Weather* instance in the
-        forecast, ``None`` would be returned.
-
-        :returns: a *Weather* object or ``None`` if no item in the forecast is
-            eligible
-        """
-        max_wind_speed = 0
-        most_windy = None
-        for weather in self.forecast.weathers:
-            d = weather.wind()
-            if 'speed' in d and d['speed'] > max_wind_speed:
-                max_wind_speed = d['speed']
-                most_windy = weather
-        return most_windy
-
-    def __repr__(self):
-        return "<%s.%s>" % (__name__, self.__class__.__name__)
