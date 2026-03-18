@@ -142,11 +142,29 @@ class NO2Index:
         :returns: a `dict`
 
         """
-        return {"reference_time": self.ref_time,
-                "location": self.location.to_dict(),
-                "interval": self.interval,
-                "no2_samples": self.no2_samples,
-                "reception_time": self.rec_time}
+        # Convert reference time to ISO8601 format
+        time_str = formatting.timeformat(self.ref_time, 'iso')
+    
+        # Build location dict
+        location_dict = {
+            'longitude': self.location.lon,
+            'latitude': self.location.lat
+        }
+    
+        # Build data dict from no2_samples
+        data_dict = {}
+        for sample in self.no2_samples:
+            label = sample['label']
+            data_dict[label] = {
+                'precision': sample['precision'],
+                'value': sample['value']
+            }
+    
+        return {
+            'time': time_str,
+            'location': location_dict,
+            'data': data_dict
+        }
 
     def __repr__(self):
         return "<%s.%s - reference time=%s, reception time=%s, location=%s, " \
