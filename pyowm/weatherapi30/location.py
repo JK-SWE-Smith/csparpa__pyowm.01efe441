@@ -31,13 +31,17 @@ class Location:
     """
 
     def __init__(self, name, lon, lat, _id, country=None):
+        """TODO: Implement this function"""
+        # Validate longitude
+        if lon < -180.0 or lon > 180.0:
+            raise ValueError("'lon' value must be between -180.0 and 180.0")
+        # Validate latitude
+        if lat < -90.0 or lat > 90.0:
+            raise ValueError("'lat' value must be between -90.0 and 90.0")
+    
         self.name = name
-        if lon is None or lat is None:
-            raise ValueError("Either 'lon' or 'lat' must be specified")
-        geo.assert_is_lon(lon)
-        geo.assert_is_lat(lat)
-        self.lon = float(lon)
-        self.lat = float(lat)
+        self.lon = lon
+        self.lat = lat
         self.id = _id
         self.country = country
 
@@ -98,10 +102,15 @@ class Location:
         :returns: a `dict`
 
         """
-        return {'name': self.name,
-                'coordinates': {'lon': self.lon, 'lat': self.lat},
-                'ID': self.id,
-                'country': self.country}
+        return {
+            'name': self.name,
+            'id': self.id,
+            'coord': {
+                'lon': self.lon,
+                'lat': self.lat
+            },
+            'country': self.country
+        }
 
     def __repr__(self):
         return "<%s.%s - id=%s, name=%s, lon=%s, lat=%s>" % (__name__, \
