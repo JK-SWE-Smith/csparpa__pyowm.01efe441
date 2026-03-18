@@ -72,62 +72,21 @@ class AirStatus:
         """
         return formatting.timeformat(self.rec_time, timeformat)
 
-
-    @classmethod
-    def from_dict(cls, the_dict):
-        """
-        Parses an *AirStatus* instance or `list` of instances out of a data dictionary.
-
-        :param the_dict: the input dictionary
-        :type the_dict: `dict`
-        :returns: a *AirStatus* instance or ``list` of such instances
-        :raises: *ParseAPIResponseError* if it is impossible to find or parse the data needed to build the result
-
-        """
-        if the_dict is None:
-            raise exceptions.ParseAPIResponseError('Data is None')
-        try:
-            # -- location
-            lon = float(the_dict['coord']['lon'])
-            lat = float(the_dict['coord']['lat'])
-            place = location.Location(None, lon, lat, None)
-
-            # -- reception time (now)
-            rcp_time = timestamps.now('unix')
-
-            def build_air_status(item_dict, location, reception_time):
-                # -- reference time (strip away Z and T on ISO8601 format)
-                reference_time = item_dict['dt']
-
-                # -- air quality data
-                data = item_dict['components']
-                data['aqi'] = item_dict['main']['aqi']
-
-                return AirStatus(reference_time, location, data, reception_time)
-
-            items = the_dict['list']
-
-            # one datapoint
-            if len(items) == 1:
-                return build_air_status(items[0], place, rcp_time)
-            # multiple datapoints
-            else:
-                return [build_air_status(item, place, rcp_time) for item in items]
-
-        except KeyError:
-            raise exceptions.ParseAPIResponseError(
-                      ''.join([__name__, ': impossible to parse AirStatus']))
-
     def to_dict(self):
         """Dumps object to a dictionary
 
         :returns: a `dict`
 
         """
-        return {"reference_time": self.ref_time,
-                "location": self.location.to_dict(),
-                "air_quality_data": self.air_quality_data,
-                "reception_time": self.rec_time}
+        return {
+            'reference_time': self.ref_time,
+            'reception_time': self.rec_time,
+            'location': {
+                'lon': self.location.get_lon(),
+                'lat': self.location.get_lat()
+            },
+            'air_quality_data': self.air_quality_data
+        }
 
     def __repr__(self):
         return "<%s.%s - reference time=%s, reception time=%s, location=%s" % (
