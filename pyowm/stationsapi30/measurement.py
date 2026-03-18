@@ -61,8 +61,6 @@ class AggregatedMeasurement:
         :raises: ValueError
 
         """
-        if self.timestamp is None:
-            return None
         return formatting.timeformat(self.timestamp, timeformat)
 
     @classmethod
