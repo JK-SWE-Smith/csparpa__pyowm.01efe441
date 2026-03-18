@@ -114,7 +114,12 @@ class Point(Geometry):
         bb_max_lat_deg = self.lat * math.pi/180. + rad_distance
 
         # now checking for poles...
-        if bb_min_lat_deg > math.radians(-90) and bb_max_lat_deg < math.radians(90):  # no poles in the bounding box
+        if bb_min_lat_deg > math.radians(-90) and bb_max_lat_deg < math.radians(90):   # a pole is contained in the bounding box
+            bb_min_lat_deg = max(bb_min_lat_deg, math.radians(-90))
+            bb_max_lat_deg = min(bb_max_lat_deg, math.radians(90))
+            bb_min_lon_deg = math.radians(-180)
+            bb_max_lon_deg = math.radians(180)
+        else:  # no poles in the bounding box
             delta_lon = math.asin(math.sin(rad_distance) / math.cos(math.radians(self.lat)))
 
             bb_min_lon_deg = math.radians(self.lon) - delta_lon
@@ -124,11 +129,6 @@ class Point(Geometry):
             bb_max_lon_deg = math.radians(self.lon) + delta_lon
             if bb_max_lon_deg > math.radians(180):
                 bb_max_lon_deg -= 2 * math.pi
-        else:   # a pole is contained in the bounding box
-            bb_min_lat_deg = max(bb_min_lat_deg, math.radians(-90))
-            bb_max_lat_deg = min(bb_max_lat_deg, math.radians(90))
-            bb_min_lon_deg = math.radians(-180)
-            bb_max_lon_deg = math.radians(180)
 
         # turn back from radians to decimal
         bb_min_lat = bb_min_lat_deg * 180./math.pi
