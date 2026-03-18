@@ -108,8 +108,4 @@ def find_closest_weather(weathers_list, unixtime):
                                 'not included in the weather coverage range')
     closest_weather = weathers_list[0]
     time_distance = abs(closest_weather.reference_time() - unixtime)
-    for weather in weathers_list:
-        if abs(weather.reference_time() - unixtime) < time_distance:
-            time_distance = abs(weather.reference_time() - unixtime)
-            closest_weather = weather
     return closest_weather
