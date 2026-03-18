@@ -80,7 +80,7 @@ class OWM:
         pollution data.
         :return: a `pyowm.airpollutionapi30.airpollution_manager.AirPollutionManager` instance
         """
-        return airpollution_manager.AirPollutionManager(self.api_key, self.config)
+        return airpollution_manager.AirPollutionManager(self.api_key, self.configs)
 
     def alert_manager(self):
         """
@@ -118,7 +118,7 @@ class OWM:
         Gives a `pyowm.uvindexapi30.uvindex_manager.UVIndexManager` instance that can be used to fetch UV data.
         :return: a `pyowm.uvindexapi30.uvindex_manager.UVIndexManager` instance
         """
-        return uvindex_manager.UVIndexManager(self.api_key, self.config)
+        return uvindex_manager.UVIndexManager(self.config, self.api_key)
 
     def weather_manager(self):
         """
