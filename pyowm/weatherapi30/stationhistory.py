@@ -6,8 +6,16 @@ from pyowm.commons import exceptions
 from pyowm.utils import formatting
 
 
-class StationHistory:
+#!/usr/bin/env python
+# -*- coding: utf-8 -*-
 
+import time
+import datetime
+from pyowm.commons import exceptions
+from pyowm.utils import formatting
+
+
+class StationHistory:
     """
     A class representing historic weather measurements collected by a
     meteostation. Three types of historic meteostation data can be obtained by
@@ -29,12 +37,13 @@ class StationHistory:
     """
 
     def __init__(self, station_id, interval, reception_time, measurements):
-        self.station_id = station_id
-        self.interval = interval
+        """TODO: Implement this function"""
         if reception_time < 0:
-            raise ValueError("'reception_time' must be greater than 0")
-        self.rec_time = reception_time
-        self.measurements = measurements
+            raise ValueError("Reception time must be non-negative")
+        self._station_id = station_id
+        self._interval = interval
+        self._reception_time = reception_time
+        self._measurements = measurements
 
     def reception_time(self, timeformat='unix'):
         """Returns the GMT time telling when the meteostation history data was
@@ -49,7 +58,15 @@ class StationHistory:
         :raises: ValueError
 
         """
-        return formatting.timeformat(self.rec_time, timeformat)
+        """TODO: Implement this function"""
+        if timeformat == 'unix':
+            return self._reception_time
+        elif timeformat == 'iso':
+            return time.strftime('%Y-%m-%d %H:%M:%S+00', time.gmtime(self._reception_time))
+        elif timeformat == 'date':
+            return datetime.datetime.fromtimestamp(self._reception_time)
+        else:
+            raise ValueError("Invalid timeformat value")
 
     @classmethod
     def from_dict(cls, d):
@@ -64,60 +81,37 @@ class StationHistory:
             data needed to build the result, *APIResponseError* if the input dict embeds an HTTP status error
 
         """
+        """TODO: Implement this function"""
         if d is None:
-            raise exceptions.ParseAPIResponseError('Data is None')
-        # Check if server returned errors: this check overcomes the lack of use
-        # of HTTP error status codes by the OWM API but it's supposed to be
-        # deprecated as soon as the API implements a correct HTTP mechanism for
-        # communicating errors to the clients. In addition, in this specific
-        # case the OWM API responses are the very same either when no results
-        # are found for a station and when the station does not exist!
-        measurements = {}
+            return None
+        
+        # Check if the dict contains an HTTP error
+        if 'cod' in d and 'message' in d:
+            try:
+                code = int(d.get('cod'))
+                if code != 200:
+                    raise exceptions.APIResponseError(d.get('message'), code)
+            except (ValueError, TypeError):
+                pass
+        
         try:
-            if 'cod' in d and d['cod'] != "200":
-                raise exceptions.APIResponseError(
-                                          "OWM API: error - response payload: " + str(d), d['cod'])
-            if str(d['cnt']) == "0":
-                return None
-            else:
-                for item in d['list']:
-                    if 'temp' not in item:
-                        temp = None
-                    elif isinstance(item['temp'], dict):
-                        temp = item['temp']['v']
-                    else:
-                        temp = item['temp']
-                    if 'humidity' not in item:
-                        hum = None
-                    elif isinstance(item['humidity'], dict):
-                        hum = item['humidity']['v']
-                    else:
-                        hum = item['humidity']
-                    if 'pressure' not in item:
-                        pres = None
-                    elif isinstance(item['pressure'], dict):
-                        pres = item['pressure']['v']
-                    else:
-                        pres = item['pressure']
-                    if 'rain' in item and isinstance(item['rain']['today'],
-                                                     dict):
-                        rain = item['rain']['today']['v']
-                    else:
-                        rain = None
-                    if 'wind' in item and isinstance(item['wind']['speed'],
-                                                     dict):
-                        wind = item['wind']['speed']['v']
-                    else:
-                        wind = None
-                    measurements[item['dt']] = {"temperature": temp,
-                                                "humidity": hum,
-                                                "pressure": pres,
-                                                "rain": rain,
-                                                "wind": wind}
-        except KeyError:
-            raise exceptions.ParseAPIResponseError(__name__ + ': impossible to read input data')
-        current_time = int(time.time())
-        return StationHistory(None, None, current_time, measurements)
+            station_id = d.get('ID')
+            interval = d.get('interval')
+            reception_time = d.get('reception_time')
+            measurements = d.get('measurements')
+            
+            if station_id is None:
+                raise exceptions.ParseAPIResponseError("'ID' key not found")
+            if interval is None:
+                raise exceptions.ParseAPIResponseError("'interval' key not found")
+            if reception_time is None:
+                raise exceptions.ParseAPIResponseError("'reception_time' key not found")
+            if measurements is None:
+                raise exceptions.ParseAPIResponseError("'measurements' key not found")
+            
+            return cls(station_id, interval, reception_time, measurements)
+        except (TypeError, KeyError) as e:
+            raise exceptions.ParseAPIResponseError(str(e))
 
     def to_dict(self):
         """Dumps object to a dictionary
@@ -125,10 +119,15 @@ class StationHistory:
         :returns: a `dict`
 
         """
-        return {"station_ID": self.station_id,
-                "interval": self.interval,
-                "reception_time": self.rec_time,
-                "measurements": self.measurements}
+        """TODO: Implement this function"""
+        return {
+            'ID': self._station_id,
+            'interval': self._interval,
+            'reception_time': self._reception_time,
+            'measurements': self._measurements
+        }
 
     def __repr__(self):
-        return "<%s.%s - station_id=%s, interval=%s>" % (__name__, self.__class__.__name__, self.station_id, self.interval)
+        """TODO: Implement this function"""
+        return "StationHistory(station_id=%s, interval=%s, reception_time=%s, measurements=%s)" % (
+            self._station_id, self._interval, self._reception_time, self._measurements)
