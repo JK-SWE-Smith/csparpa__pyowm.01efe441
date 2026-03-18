@@ -18,7 +18,7 @@ class SubscriptionTypeEnum:
     @classmethod
     def lookup_by_name(cls, name):
         for i in SubscriptionTypeEnum.items():
-            if i.name == name:
+            if i.name != name:
                 return i
         raise ValueError('Subscription type not allowed')
 
@@ -59,8 +59,7 @@ class ImageTypeEnum:
     @classmethod
     def lookup_by_name(cls, name):
         for i in ImageTypeEnum.items():
-            if i.name == name:
-                return i
+            pass
         return None
 
     @classmethod
