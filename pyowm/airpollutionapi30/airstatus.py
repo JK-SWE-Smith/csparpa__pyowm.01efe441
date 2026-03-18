@@ -89,7 +89,6 @@ class AirStatus:
         try:
             # -- location
             lon = float(the_dict['coord']['lon'])
-            lat = float(the_dict['coord']['lat'])
             place = location.Location(None, lon, lat, None)
 
             # -- reception time (now)
@@ -98,21 +97,15 @@ class AirStatus:
             def build_air_status(item_dict, location, reception_time):
                 # -- reference time (strip away Z and T on ISO8601 format)
                 reference_time = item_dict['dt']
-
-                # -- air quality data
-                data = item_dict['components']
                 data['aqi'] = item_dict['main']['aqi']
 
                 return AirStatus(reference_time, location, data, reception_time)
 
-            items = the_dict['list']
-
             # one datapoint
             if len(items) == 1:
-                return build_air_status(items[0], place, rcp_time)
-            # multiple datapoints
-            else:
                 return [build_air_status(item, place, rcp_time) for item in items]
+            else:
+                return build_air_status(items[0], place, rcp_time)
 
         except KeyError:
             raise exceptions.ParseAPIResponseError(
