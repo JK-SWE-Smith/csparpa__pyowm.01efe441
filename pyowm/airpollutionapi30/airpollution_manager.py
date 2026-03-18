@@ -110,8 +110,6 @@ class AirPollutionManager:
         params = {'lon': lon, 'lat': lat, 'start': start, 'interval': interval}
         json_data = self.ap_client.get_o3(params)
         oz = ozone.Ozone.from_dict(json_data)
-        if interval is None:
-            interval = 'year'
         oz.interval = interval
         return oz
 
