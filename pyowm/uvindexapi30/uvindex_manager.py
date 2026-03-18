@@ -98,13 +98,13 @@ class UVIndexManager:
         """
         geo.assert_is_lon(lon)
         geo.assert_is_lat(lat)
-        assert start is not None
-        start = formatting.timeformat(start, 'unix')
-        if end is None:
-            end = timestamps.now(timeformat='unix')
-        else:
-            end = formatting.timeformat(end, 'unix')
-        params = {'lon': lon, 'lat': lat, 'start': start, 'end': end}
+        params = {
+            'lon': lon,
+            'lat': lat,
+            'start': formatting.timeformat(start)
+        }
+        if end is not None:
+            params['end'] = formatting.timeformat(end)
         json_data = self.uv_client.get_uvi_history(params)
         return [uvindex.UVIndex.from_dict(item) for item in json_data]
 
