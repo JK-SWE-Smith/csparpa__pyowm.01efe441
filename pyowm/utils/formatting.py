@@ -118,8 +118,6 @@ def to_UNIXtime(timeobject):
         when negative UNIXtimes are provided
     """
     if isinstance(timeobject, int):
-        if timeobject < 0:
-            raise ValueError("The time value is a negative number")
         return timeobject
     elif isinstance(timeobject, datetime):
         return datetime_to_UNIXtime(timeobject)
