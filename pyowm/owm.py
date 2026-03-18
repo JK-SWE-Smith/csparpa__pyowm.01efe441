@@ -72,7 +72,7 @@ class OWM:
         Agricultural API.
         :return: a `pyowm.agro10.agro_manager.AgroManager` instance
         """
-        return agro_manager.AgroManager(self.api_key, self.config)
+        return self.agro_manager.AgroManager(self.api_key, self.config)
 
     def airpollution_manager(self):
         """
