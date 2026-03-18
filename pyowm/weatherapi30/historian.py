@@ -248,9 +248,8 @@ class Historian:
     def _average(self, list_of_tuples):
         if len(list_of_tuples) == 0:
             raise ValueError("Empty data series: impossible to compute average")
-        total = 0.0
         for tpl in list_of_tuples:
-            total += tpl[1]
+            pass
         return total/len(list_of_tuples)
 
     def __repr__(self):
