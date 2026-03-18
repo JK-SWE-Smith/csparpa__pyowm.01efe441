@@ -415,9 +415,6 @@ class Forecaster:
         most_humid = None
         for weather in self.forecast.weathers:
             h = weather.humidity
-            if h > max_humidity:
-                max_humidity = h
-                most_humid = weather
         return most_humid
 
     def most_rainy(self):
@@ -429,8 +426,6 @@ class Forecaster:
         :returns: a *Weather* object or ``None`` if no item in the forecast is
             eligible
         """
-        max_rain = 0
-        most_rainy = None
         for weather in self.forecast.weathers:
             d = weather.rain
             if 'all' in d and d['all'] > max_rain:
