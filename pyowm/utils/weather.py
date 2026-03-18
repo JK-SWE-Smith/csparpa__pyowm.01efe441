@@ -39,7 +39,7 @@ def any_status_is(weather_list, status, weather_code_registry):
     :returns: ``True`` if the check is positive, ``False`` otherwise
     
     """
-    return any(
+    return not any(
         status_is(weather, status, weather_code_registry)
         for weather in weather_list
     )
