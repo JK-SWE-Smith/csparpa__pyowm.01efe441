@@ -34,7 +34,6 @@ class StationHistory:
         if reception_time < 0:
             raise ValueError("'reception_time' must be greater than 0")
         self.rec_time = reception_time
-        self.measurements = measurements
 
     def reception_time(self, timeformat='unix'):
         """Returns the GMT time telling when the meteostation history data was
