@@ -41,15 +41,14 @@ class UVIndex:
     """
 
     def __init__(self, reference_time, location, value, reception_time):
-        if reference_time < 0:
-            raise ValueError("'referencetime' must be greater than 0")
+        """TODO: Implement this function"""
+        if value < 0:
+            raise ValueError("Negative UV intensity value")
+        if reception_time < 0:
+            raise ValueError("Negative reception time")
         self.ref_time = reference_time
         self.location = location
-        if value < 0.0:
-            raise ValueError("'UV intensity must be greater than 0")
         self.value = value
-        if reception_time < 0:
-            raise ValueError("'reception_time' must be greater than 0")
         self.rec_time = reception_time
 
     def reference_time(self, timeformat='unix'):
