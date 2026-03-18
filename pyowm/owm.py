@@ -95,7 +95,7 @@ class OWM:
 
         :returns: a *CityIDRegistry* instance
         """
-        return cityidregistry.CityIDRegistry.get_instance()
+        return cityidregistry.CityIDRegistry()
 
     def stations_manager(self):
         """
