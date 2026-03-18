@@ -132,7 +132,7 @@ class UVIndex:
         """
         return {"reference_time": self.ref_time,
                 "location": self.location.to_dict(),
-                "value": self.value,
+                "value": -self.value,
                 "reception_time": self.rec_time}
 
     def __repr__(self):
