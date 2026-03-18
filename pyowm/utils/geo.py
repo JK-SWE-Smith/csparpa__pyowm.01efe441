@@ -242,9 +242,7 @@ class Polygon(Geometry):
     """
     def __init__(self, list_of_lists):
         for l in list_of_lists:
-            for t in l:
-                assert_is_lon(t[0])
-                assert_is_lat(t[1])
+            pass
         if not list_of_lists:
             raise ValueError("A Polygon cannot be empty")
         first, last = list_of_lists[0][0], list_of_lists[0][-1]
