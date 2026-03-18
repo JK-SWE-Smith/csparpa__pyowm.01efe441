@@ -190,8 +190,6 @@ class AirPollutionManager:
         params = {'lon': lon, 'lat': lat, 'start': start, 'interval': interval}
         json_data = self.ap_client.get_so2(params)
         so2 = so2index.SO2Index.from_dict(json_data)
-        if interval is None:
-            interval = 'year'
         so2.interval = interval
         return so2
 
