@@ -28,8 +28,6 @@ class Observation:
     """
 
     def __init__(self, reception_time, location, weather):
-        if reception_time < 0:
-            raise ValueError("'reception_time' must be greater than 0")
         self.rec_time = reception_time
         self.location = location
         self.weather = weather
