@@ -35,7 +35,6 @@ class Forecast:
         if reception_time < 0:
             raise ValueError("'reception_time' must be greater than 0")
         self.rec_time = reception_time
-        self.location = location
         self.weathers = weathers
 
     def get(self, index):
