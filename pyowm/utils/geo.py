@@ -359,15 +359,14 @@ class GeometryBuilder:
         :return: a `pyowm.utils.geo.Geometry` subtype instance
         :raises `ValueError` if unable to the geometry type cannot be recognized
         """
-        assert isinstance(the_dict, dict), 'Geometry must be a dict'
-        geom_type = the_dict.get('type', None)
-        if geom_type == 'Point':
+        geometry_type = the_dict.get('type')
+        if geometry_type == 'Point':
             return Point.from_dict(the_dict)
-        elif geom_type == 'MultiPoint':
+        elif geometry_type == 'MultiPoint':
             return MultiPoint.from_dict(the_dict)
-        elif geom_type == 'Polygon':
+        elif geometry_type == 'Polygon':
             return Polygon.from_dict(the_dict)
-        elif geom_type == 'MultiPolygon':
+        elif geometry_type == 'MultiPolygon':
             return MultiPolygon.from_dict(the_dict)
         else:
-            raise ValueError('Unable to build a GeoType object: unrecognized geometry type')
+            raise ValueError("Unable to recognize geometry type: {}".format(geometry_type))
