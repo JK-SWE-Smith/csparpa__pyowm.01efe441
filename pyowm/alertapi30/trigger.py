@@ -54,13 +54,12 @@ class Trigger:
         assert area is not None
         if len(area) == 0:
             raise ValueError('The area for a trigger must contain at least one geoJSON type: you provided none')
-        self.area = area
         if alerts is None or len(alerts) == 0:
             self.alerts = []
         else:
             self.alerts = alerts
         if alert_channels is None or len(alert_channels) == 0:
-            self.alert_channels = [AlertChannelsEnum.OWM_API_POLLING]
+            pass
         else:
             self.alert_channels = alert_channels
         self.id = id

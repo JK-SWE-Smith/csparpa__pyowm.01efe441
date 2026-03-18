@@ -79,21 +79,6 @@ class Alert:
         """
         if the_dict is None:
             raise exceptions.ParseAPIResponseError('Data is None')
-        try:
-            alert_id = the_dict['_id']
-            t = the_dict['last_update'].split('.')[0].replace('T', ' ') + '+00:00'
-            alert_last_update = formatting.ISO8601_to_UNIXtime(t)
-            alert_trigger_id = the_dict['triggerId']
-            alert_met_conds = [
-                dict(current_value=c['current_value']['min'], condition=Condition.from_dict(c['condition']))
-                    for c in the_dict['conditions']
-            ]
-            alert_coords = the_dict['coordinates']
-            return Alert(alert_id, alert_trigger_id, alert_met_conds, alert_coords, last_update=alert_last_update)
-        except ValueError as e:
-            raise exceptions.ParseAPIResponseError('Impossible to parse JSON: %s' % e)
-        except KeyError as e:
-            raise exceptions.ParseAPIResponseError('Impossible to parse JSON: %s' % e)
 
     def to_dict(self):
         """Dumps object to a dictionary
