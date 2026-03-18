@@ -30,17 +30,17 @@ class SO2Index:
 
     """
 
-    def __init__(self, reference_time, location, interval, so2_samples, reception_time):
-        if reference_time < 0:
-            raise ValueError("'reference_time' must be greater than 0")
+    def __init__(self, reference_time, location, interval, so2_samples,
+        reception_time):
+        """TODO: Implement this function"""
+        if reception_time < 0:
+            raise ValueError("Negative reception time is not allowed")
+        if not isinstance(so2_samples, list):
+            raise ValueError("SO2 samples must be provided in a list")
         self.ref_time = reference_time
         self.location = location
         self.interval = interval
-        if not isinstance(so2_samples, list):
-            raise ValueError("'so2_samples' must be a list")
         self.so2_samples = so2_samples
-        if reception_time < 0:
-            raise ValueError("'reception_time' must be greater than 0")
         self.rec_time = reception_time
 
     def reference_time(self, timeformat='unix'):
