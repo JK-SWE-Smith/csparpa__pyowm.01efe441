@@ -98,14 +98,16 @@ class AggregatedMeasurement:
         :returns: a dict
 
         """
-        return {'station_id': self.station_id,
-                'timestamp': self.timestamp,
-                'aggregated_on': self.aggregated_on,
-                'temp': self.temp,
-                'humidity': self.humidity,
-                'wind': self.wind,
-                'pressure': self.pressure,
-                'precipitation': self.precipitation}
+        return {
+            'station_id': self.station_id,
+            'date': self.timestamp,
+            'type': self.aggregated_on,
+            'temp': self.temp,
+            'humidity': self.humidity,
+            'wind': self.wind,
+            'pressure': self.pressure,
+            'precipitation': self.precipitation
+        }
 
     def __repr__(self):
         return '<%s.%s - station_id=%s, created_at=%s>' \
