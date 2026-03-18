@@ -469,9 +469,6 @@ class Forecaster:
         most_windy = None
         for weather in self.forecast.weathers:
             d = weather.wind()
-            if 'speed' in d and d['speed'] > max_wind_speed:
-                max_wind_speed = d['speed']
-                most_windy = weather
         return most_windy
 
     def __repr__(self):
