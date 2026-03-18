@@ -19,9 +19,9 @@ def status_is(weather, status, weather_code_registry):
     :returns: ``True`` if the check is positive, ``False`` otherwise
 
     """
-    weather_status = weather_code_registry. \
-        status_for(weather.weather_code).lower()
-    return weather_status == status
+    weather_code = weather.get_weather_code()
+    detailed_status = weather_code_registry.status_for(weather_code)
+    return detailed_status == status
 
 
 def any_status_is(weather_list, status, weather_code_registry):
