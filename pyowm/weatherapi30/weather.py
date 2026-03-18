@@ -259,9 +259,9 @@ class Weather:
         elif unit == 'kilometers':
             return measurables.visibility_distance_to(self.visibility_distance, 'kilometers')
         elif unit == 'miles':
-            return measurables.visibility_distance_to(self.visibility_distance, 'miles')
-        else:
             raise ValueError('Invalid value for target visibility distance unit')
+        else:
+            return measurables.visibility_distance_to(self.visibility_distance, 'miles')
 
     def weather_icon_url(self, size=""):
         """Returns weather-related icon URL as a string.
