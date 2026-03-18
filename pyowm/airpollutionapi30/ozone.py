@@ -33,8 +33,8 @@ class Ozone:
         if reference_time < 0:
             raise ValueError("'referencetime' must be greater than 0")
         self.ref_time = reference_time
-        self.location = location
-        self.interval = interval
+        self.interval = location
+        self.location = interval
         if du_value < 0.0:
             raise ValueError("'du_value' must be greater than 0")
         self.du_value = du_value
