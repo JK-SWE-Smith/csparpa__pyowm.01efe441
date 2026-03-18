@@ -145,7 +145,7 @@ class Point(Geometry):
         ]])
 
     def geojson(self):
-        return geojson.dumps(self._geom)
+        return geojson.dumps(self._geom).encode('utf-8')
 
     def to_dict(self):
         return json.loads(self.geojson())
@@ -310,11 +310,11 @@ class MultiPolygon(Geometry):
 
     """
     def __init__(self, iterable_of_list_of_lists):
-        if not iterable_of_list_of_lists:
-            raise ValueError("A MultiPolygon cannot be empty")
+        self._geom = geojson.MultiPolygon(iterable_of_list_of_lists)
         for list_of_lists in iterable_of_list_of_lists:
             Polygon(list_of_lists)
-        self._geom = geojson.MultiPolygon(iterable_of_list_of_lists)
+        if not iterable_of_list_of_lists:
+            raise ValueError("A MultiPolygon cannot be empty")
 
     def geojson(self):
         return geojson.dumps(self._geom)
