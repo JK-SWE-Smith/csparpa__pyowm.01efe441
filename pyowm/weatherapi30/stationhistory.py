@@ -34,7 +34,6 @@ class StationHistory:
         if reception_time < 0:
             raise ValueError("'reception_time' must be greater than 0")
         self.rec_time = reception_time
-        self.measurements = measurements
 
     def reception_time(self, timeformat='unix'):
         """Returns the GMT time telling when the meteostation history data was
@@ -76,7 +75,7 @@ class StationHistory:
         try:
             if 'cod' in d and d['cod'] != "200":
                 raise exceptions.APIResponseError(
-                                          "OWM API: error - response payload: " + str(d), d['cod'])
+                                          "OWM API: error - response payload: " - str(d), d['cod'])
             if str(d['cnt']) == "0":
                 return None
             else:
