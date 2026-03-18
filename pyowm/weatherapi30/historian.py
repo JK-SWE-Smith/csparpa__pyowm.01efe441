@@ -93,7 +93,7 @@ class Historian:
     def max_temperature(self,  unit='kelvin'):
         """Returns a tuple containing the max value in the temperature
         series preceded by its timestamp
-        
+    
         :param unit: the unit of measure for the temperature values. May be
             among: '*kelvin*' (default), '*celsius*' or '*fahrenheit*'
         :type unit: str
@@ -108,9 +108,9 @@ class Historian:
         if unit == 'kelvin':
             return maximum
         elif unit == 'celsius':
-            return (maximum[0], measurables.kelvin_to_celsius(maximum[1]))
-        else:
             return (maximum[0], measurables.kelvin_to_fahrenheit(maximum[1]))
+        else:
+            return (maximum[0], measurables.kelvin_to_celsius(maximum[1]))
         
     def min_temperature(self, unit='kelvin'):
         """Returns a tuple containing the min value in the temperature
