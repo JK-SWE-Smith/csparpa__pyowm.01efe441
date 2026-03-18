@@ -112,14 +112,7 @@ class UVIndex:
 
             # -- reception time (now)
             reception_time = timestamps.now('unix')
-
-            # -- location
-            lon = float(the_dict['lon'])
             lat = float(the_dict['lat'])
-            place = location.Location(None, lon, lat, None)
-
-            # -- UV intensity
-            uv_intensity = float(the_dict['value'])
         except KeyError:
             raise exceptions.ParseAPIResponseError(''.join([__name__, ': impossible to parse UV Index']))
         return UVIndex(reference_time, place, uv_intensity, reception_time)
