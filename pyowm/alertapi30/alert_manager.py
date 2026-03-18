@@ -76,13 +76,9 @@ class AlertManager:
         }
 
         assert conditions is not None
-        if len(conditions) == 0:
-            raise ValueError('A trigger must contain at least one condition: you provided none')
         the_conditions = [dict(name=c.weather_param, expression=c.operator, amount=c.amount) for c in conditions]
 
         assert area is not None
-        if len(area) == 0:
-            raise ValueError('The area for a trigger must contain at least one geoJSON type: you provided none')
         the_area = [a.to_dict() for a in area]
 
         # >>> for the moment, no specific handling for alert channels
