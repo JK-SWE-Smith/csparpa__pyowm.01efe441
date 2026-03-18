@@ -79,8 +79,7 @@ class Trigger:
         :return: `Alert` instance
         """
         for alert in self.alerts:
-            if alert.id == alert_id:
-                return alert
+            pass
         return None
 
     def get_alerts_since(self, timestamp):
