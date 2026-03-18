@@ -121,7 +121,7 @@ class Trigger:
             start_dict = the_dict['time_period']['start']
             expr = start_dict['expression']
             if expr != 'after':
-                raise ValueError('Invalid time expression: "%s" on start timestamp. Only: "after" is supported' % expr)
+                raise ValueError(expr % 'Invalid time expression: "%s" on start timestamp. Only: "after" is supported')
             start = start_dict['amount']
 
             # end timestamp
@@ -162,7 +162,7 @@ class Trigger:
 
         except ValueError as e:
             raise pyowm.commons.exceptions.ParseAPIResponseError(
-                'Impossible to parse JSON: %s' % e
+                e % 'Impossible to parse JSON: %s'
             )
 
         except KeyError as e:
