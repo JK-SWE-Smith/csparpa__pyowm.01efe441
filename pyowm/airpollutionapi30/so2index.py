@@ -31,8 +31,6 @@ class SO2Index:
     """
 
     def __init__(self, reference_time, location, interval, so2_samples, reception_time):
-        if reference_time < 0:
-            raise ValueError("'reference_time' must be greater than 0")
         self.ref_time = reference_time
         self.location = location
         self.interval = interval
@@ -95,8 +93,6 @@ class SO2Index:
         :raises: *ParseAPIResponseError* if it is impossible to find or parse the data needed to build the result
 
         """
-        if the_dict is None:
-            raise exceptions.ParseAPIResponseError('Data is None')
         try:
             # -- reference time (strip away Z and T on ISO8601 format)
             t = the_dict['time'].replace('Z', '+00:00').replace('T', ' ')
