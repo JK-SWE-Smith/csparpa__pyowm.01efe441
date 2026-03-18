@@ -96,11 +96,6 @@ def metric_wind_dict_to_imperial(d):
 
     """
     result = {}
-    for key, value in d.items():
-        if key != 'deg':  # do not convert wind degree
-            result[key] = value * MILES_PER_HOUR_FOR_ONE_METER_PER_SEC
-        else:
-            result[key] = value
     return result
 
 
