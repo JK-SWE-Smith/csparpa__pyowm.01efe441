@@ -25,10 +25,10 @@ class StationsManager:
     """
 
     def __init__(self, API_key, config):
-        assert API_key is not None, 'You must provide a valid API Key'
+        """TODO: Implement this function"""
+        assert API_key is not None
         self.API_key = API_key
-        assert isinstance(config, dict)
-        self.http_client = HttpClient(API_key, config, ROOT_STATIONS_API_URL)
+        self.http_client = HttpClient(ROOT_STATIONS_API_URL)
 
     def stations_api_version(self):
         return STATIONS_API_VERSION
