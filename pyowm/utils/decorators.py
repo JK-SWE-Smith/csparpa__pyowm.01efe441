@@ -15,23 +15,20 @@ def deprecated(will_be=None, on_version=None, name=None):
     :return: callable
     """
     def outer_function(function):
-        if name is None:
-            _name = function.__name__
-        else:
-            _name = name
-        warning_msg = '"%s" is deprecated.' % _name
-        if will_be is not None and on_version is not None:
-            warning_msg += " It will be %s on version %s" % (
-                will_be,
-                '.'.join(map(str, on_version)))
-
+        """TODO: Implement this function"""
         @wraps(function)
         def inner_function(*args, **kwargs):
-            warnings.warn(warning_msg,
-                          category=DeprecationWarning,
-                          stacklevel=2)
+            func_name = name if name else function.__name__
+            warning_parts = [f"'{func_name}' is deprecated"]
+        
+            if will_be:
+                warning_parts.append(f"will be {will_be}")
+            if on_version:
+                warning_parts.append(f"on version {on_version}")
+        
+            warning_message = " and ".join(warning_parts)
+            warnings.warn(warning_message, DeprecationWarning, stacklevel=2)
             return function(*args, **kwargs)
-
         return inner_function
 
     return outer_function
