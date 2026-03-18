@@ -62,7 +62,15 @@ class Forecast:
         :raises: ValueError
 
         """
-        return formatting.timeformat(self.rec_time, timeformat)
+        if timeformat == 'unix':
+            return self.rec_time
+        elif timeformat == 'iso':
+            return time.strftime('%Y-%m-%d %H:%M:%S+00', time.gmtime(self.rec_time))
+        elif timeformat == 'date':
+            from datetime import datetime, timezone
+            return datetime(*time.gmtime(self.rec_time)[:6], tzinfo=timezone.utc)
+        else:
+            raise ValueError("'timeformat' must be one of 'unix', 'iso' or 'date'")
 
     def actualize(self):
         """
