@@ -46,20 +46,33 @@ class OperatorsEnum:
     NOT_EQUAL = '$ne'
 
     @classmethod
-    def items(cls):
+    class OperatorsEnum:
         """
-        All values for this enum
-        :return: list of str
+        Allowed comparison operators for condition checking upon weather parameters
 
         """
-        return [
-            cls.GREATER_THAN,
-            cls.GREATER_THAN_EQUAL,
-            cls.LESS_THAN,
-            cls.LESS_THAN_EQUAL,
-            cls.EQUAL,
-            cls.NOT_EQUAL
-        ]
+        GREATER_THAN = '$gt'
+        GREATER_THAN_EQUAL = '$gte'
+        LESS_THAN = '$lt'
+        LESS_THAN_EQUAL = '$lte'
+        EQUAL = '$eq'
+        NOT_EQUAL = '$ne'
+
+        @classmethod
+        def items(cls):
+            """
+            All values for this enum
+            :return: list of str
+
+            """
+            return [
+                cls.GREATER_THAN,
+                cls.GREATER_THAN_EQUAL,
+                cls.LESS_THAN,
+                cls.LESS_THAN_EQUAL,
+                cls.EQUAL,
+                cls.NOT_EQUAL
+            ]
 
 
 class AlertChannelsEnum:
