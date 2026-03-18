@@ -65,13 +65,6 @@ class Trigger:
             self.alert_channels = alert_channels
         self.id = id
 
-    def get_alerts(self):
-        """
-        Returns all of the alerts for this `Trigger`
-        :return: a list of `Alert` objects
-        """
-        return self.alerts
-
     def get_alert(self, alert_id):
         """
         Returns the `Alert` of this `Trigger` having the specified ID
@@ -102,11 +95,6 @@ class Trigger:
         :return: list of `Alert` instances
         """
         result = []
-        for alert in self.alerts:
-            for met_condition in alert.met_conditions:
-                if met_condition['condition'].weather_param == weather_param:
-                    result.append(alert)
-                    break
         return result
 
     @classmethod
