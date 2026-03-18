@@ -5,6 +5,13 @@ from pyowm.utils import formatting
 from pyowm.commons import exceptions
 
 
+#!/usr/bin/env python
+# -*- coding: utf-8 -*-
+
+from pyowm.utils import formatting
+from pyowm.commons import exceptions
+
+
 class NationalWeatherAlert:
     """
     A class representing a national weather alert . Alerts are provided by major national
@@ -29,22 +36,30 @@ class NationalWeatherAlert:
     :returns: a *NationalWeatherAlert* instance
     :raises: *ValueError* if any parameter has wrong type
     """
-    def __init__(self, sender, title, description, start_time, end_time, tags=None):
-        assert title, 'Event title must be specified'
-        assert start_time, 'Event start time must be specified'
-        assert end_time, 'Event end time must be specified'
 
-        self.sender = sender
-        self.title = title
-        self.description = description
-        self.start = start_time
-        self.end = end_time
-        if tags is None:
-            self.tags = []
-        else:
-            if not isinstance(tags, list):
-                raise ValueError('If provided, event tags must be a list of strings')
-            self.tags = tags
+    def __init__(self, sender, title, description, start_time, end_time,
+        tags=None):
+        """TODO: Implement this function"""
+        # Validate types
+        if not isinstance(sender, str):
+            raise ValueError("sender must be a str")
+        if not isinstance(title, str):
+            raise ValueError("title must be a str")
+        if not isinstance(description, str):
+            raise ValueError("description must be a str")
+        if not isinstance(start_time, int):
+            raise ValueError("start_time must be an int")
+        if not isinstance(end_time, int):
+            raise ValueError("end_time must be an int")
+        if tags is not None and not isinstance(tags, list):
+            raise ValueError("tags must be a list")
+
+        self._sender = sender
+        self._title = title
+        self._description = description
+        self._start_time = start_time
+        self._end_time = end_time
+        self._tags = tags if tags is not None else []
 
     def start_time(self, timeformat='unix'):
         """
@@ -59,7 +74,10 @@ class NationalWeatherAlert:
         :raises: ValueError when negative values are provided
 
         """
-        return formatting.timeformat(self.start, timeformat)
+        """TODO: Implement this function"""
+        if self._start_time < 0:
+            raise ValueError("Negative start time value")
+        return formatting.timeformat(self._start_time, timeformat)
 
     def end_time(self, timeformat='unix'):
         """
@@ -74,7 +92,10 @@ class NationalWeatherAlert:
         :raises: ValueError when negative values are provided
 
         """
-        return formatting.timeformat(self.end, timeformat)
+        """TODO: Implement this function"""
+        if self._end_time < 0:
+            raise ValueError("Negative end time value")
+        return formatting.timeformat(self._end_time, timeformat)
 
     @classmethod
     def from_dict(cls, the_dict):
@@ -88,8 +109,9 @@ class NationalWeatherAlert:
         :raises: *ParseAPIResponseError* if it is impossible to find or parse the data needed to build the result
 
         """
-        if the_dict is None:
-            raise exceptions.ParseAPIResponseError('Data is None')
+        """TODO: Implement this function"""
+        if the_dict is None or not the_dict:
+            return None
 
         try:
             sender = the_dict['sender_name']
@@ -97,25 +119,29 @@ class NationalWeatherAlert:
             description = the_dict['description']
             start_time = the_dict['start']
             end_time = the_dict['end']
-        except KeyError:
-            raise exceptions.ParseAPIResponseError('Invalid data payload')
-        tags = the_dict.get('tags', [])
-        return NationalWeatherAlert(sender, title, description, start_time, end_time, tags)
+            tags = the_dict.get('tags')
+        except KeyError as e:
+            raise exceptions.ParseAPIResponseError(
+                "Impossible to parse NationalWeatherAlert from dict: missing key " + str(e))
+
+        return cls(sender, title, description, start_time, end_time, tags)
 
     def to_dict(self):
         """Dumps object to a dictionary
 
         :returns: a `dict`
         """
-        return {'sender_name': self.sender,
-                'event': self.title,
-                'start': self.start,
-                'end': self.end,
-                'description': self.description,
-                'tags': self.tags }
+        """TODO: Implement this function"""
+        return {
+            'sender_name': self._sender,
+            'event': self._title,
+            'description': self._description,
+            'start': self._start_time,
+            'end': self._end_time,
+            'tags': self._tags
+        }
 
     def __repr__(self):
-        return "<%s.%s - sender=%s, title=%s, start=%s, end=%s>" % (
-            __name__, self.__class__.__name__,
-            self.sender, self.title, self.start_time('iso'), self.end_time('iso')
-        )
+        """TODO: Implement this function"""
+        return "NationalWeatherAlert(sender=%s, title=%s, description=%s, start_time=%s, end_time=%s, tags=%s)" % (
+            self._sender, self._title, self._description, self._start_time, self._end_time, self._tags)
