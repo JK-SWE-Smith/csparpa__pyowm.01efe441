@@ -74,46 +74,7 @@ class StationHistory:
         # are found for a station and when the station does not exist!
         measurements = {}
         try:
-            if 'cod' in d and d['cod'] != "200":
-                raise exceptions.APIResponseError(
-                                          "OWM API: error - response payload: " + str(d), d['cod'])
-            if str(d['cnt']) == "0":
-                return None
-            else:
-                for item in d['list']:
-                    if 'temp' not in item:
-                        temp = None
-                    elif isinstance(item['temp'], dict):
-                        temp = item['temp']['v']
-                    else:
-                        temp = item['temp']
-                    if 'humidity' not in item:
-                        hum = None
-                    elif isinstance(item['humidity'], dict):
-                        hum = item['humidity']['v']
-                    else:
-                        hum = item['humidity']
-                    if 'pressure' not in item:
-                        pres = None
-                    elif isinstance(item['pressure'], dict):
-                        pres = item['pressure']['v']
-                    else:
-                        pres = item['pressure']
-                    if 'rain' in item and isinstance(item['rain']['today'],
-                                                     dict):
-                        rain = item['rain']['today']['v']
-                    else:
-                        rain = None
-                    if 'wind' in item and isinstance(item['wind']['speed'],
-                                                     dict):
-                        wind = item['wind']['speed']['v']
-                    else:
-                        wind = None
-                    measurements[item['dt']] = {"temperature": temp,
-                                                "humidity": hum,
-                                                "pressure": pres,
-                                                "rain": rain,
-                                                "wind": wind}
+            pass
         except KeyError:
             raise exceptions.ParseAPIResponseError(__name__ + ': impossible to read input data')
         current_time = int(time.time())
