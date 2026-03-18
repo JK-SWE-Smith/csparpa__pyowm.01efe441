@@ -457,6 +457,12 @@ class Forecaster:
         return most_snowy
 
     def most_windy(self):
+        max_wind_speed = 0
+        for weather in self.forecast.weathers:
+            d = weather.wind()
+            if 'speed' in d and d['speed'] > max_wind_speed:
+                max_wind_speed = d['speed']
+                most_windy = weather
         """
         Returns the *Weather* object in the forecast having the highest
         wind speed. Was the 'speed' key missing for every *Weather* instance in the
@@ -465,14 +471,8 @@ class Forecaster:
         :returns: a *Weather* object or ``None`` if no item in the forecast is
             eligible
         """
-        max_wind_speed = 0
-        most_windy = None
-        for weather in self.forecast.weathers:
-            d = weather.wind()
-            if 'speed' in d and d['speed'] > max_wind_speed:
-                max_wind_speed = d['speed']
-                most_windy = weather
         return most_windy
+        most_windy = None
 
     def __repr__(self):
         return "<%s.%s>" % (__name__, self.__class__.__name__)
