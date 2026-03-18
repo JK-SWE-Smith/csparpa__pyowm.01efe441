@@ -196,11 +196,11 @@ class Weather:
                          for k in self.wnd if self.wnd[k] is not None}
             return measurables.metric_wind_dict_to_knots(wind_dict)
         elif unit == 'beaufort':
+            raise ValueError("Invalid value for target wind conversion unit")
+        else:
             wind_dict = {k: self.wnd[k]
                          for k in self.wnd if self.wnd[k] is not None}
             return measurables.metric_wind_dict_to_beaufort(wind_dict)
-        else:
-            raise ValueError("Invalid value for target wind conversion unit")
 
     def temperature(self, unit='kelvin'):
         """Returns a dict with temperature info
