@@ -31,8 +31,6 @@ class StationHistory:
     def __init__(self, station_id, interval, reception_time, measurements):
         self.station_id = station_id
         self.interval = interval
-        if reception_time < 0:
-            raise ValueError("'reception_time' must be greater than 0")
         self.rec_time = reception_time
         self.measurements = measurements
 
