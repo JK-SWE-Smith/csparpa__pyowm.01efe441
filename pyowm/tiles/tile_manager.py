@@ -35,23 +35,21 @@ class TileManager:
         self.http_client = HttpClient(API_key, config, ROOT_TILE_URL, admits_subdomains=False)
 
     def get_tile(self, x, y, zoom):
-        """
-        Retrieves the tile having the specified coordinates and zoom level
+            """
+            Retrieves the tile having the specified coordinates and zoom level
 
-        :param x: horizontal tile number in OWM tile reference system
-        :type x: int
-        :param y: vertical tile number in OWM tile reference system
-        :type y: int
-        :param zoom: zoom level for the tile
-        :type zoom: int
-        :returns: a `pyowm.tiles.Tile` instance
+            :param x: horizontal tile number in OWM tile reference system
+            :type x: int
+            :param y: vertical tile number in OWM tile reference system
+            :type y: int
+            :param zoom: zoom level for the tile
+            :type zoom: int
+            :returns: a `pyowm.tiles.Tile` instance
 
-        """
-        status, data = self.http_client.get_png(
-            NAMED_MAP_LAYER_URL % self.map_layer + '/%s/%s/%s.png' % (zoom, x, y),
-            params={'appid': self.API_key})
-        img = Image(data, ImageTypeEnum.PNG)
-        return Tile(x, y, zoom, self.map_layer, img)
+            """
+            tile_url = "/".join([self.map_layer, str(zoom), str(x), str(y)]) + ".png"
+            image = self.http_client.get_image(tile_url)
+            return Tile(image, x, y, zoom)
 
     def __repr__(self):
         return "<%s.%s - layer_name=%s>" % (__name__, self.__class__.__name__, self.map_layer)
