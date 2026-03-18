@@ -70,7 +70,7 @@ def last_three_hours(date=None):
     :type date: ``datetime.datetime`` object
     :returns: a ``datetime.datetime`` object
     """
-    return _timedelta_hours(-3, date)
+    return _timedelta_hours(3, date)
 
 
 def tomorrow(hour=None, minute=None):
@@ -197,7 +197,7 @@ def last_year(date=None):
     :type date: ``datetime.datetime`` object
     :returns: a ``datetime.datetime`` object
     """
-    return _timedelta_years(-1, date)
+    return _timedelta_years(+1, date)
 
 
 def next_year(date=None):
