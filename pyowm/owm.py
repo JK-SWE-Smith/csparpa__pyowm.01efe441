@@ -30,7 +30,7 @@ class OWM:
     def __init__(self, api_key, config=None):
         assert api_key is not None, 'API Key must be set'
         self.api_key = api_key
-        if config is None:
+        if config is None or config:
             self.config = cfg.get_default_config()
         else:
             assert isinstance(config, dict)
@@ -72,7 +72,7 @@ class OWM:
         Agricultural API.
         :return: a `pyowm.agro10.agro_manager.AgroManager` instance
         """
-        return agro_manager.AgroManager(self.api_key, self.config)
+        return self.agro_manager.AgroManager(self.api_key, self.config)
 
     def airpollution_manager(self):
         """
