@@ -80,7 +80,7 @@ class SO2Index:
         to the current date
         :return: bool
         """
-        return timestamps.now(timeformat='unix') < \
+        return timestamps.now(timeformat='unix') > \
                self.reference_time(timeformat='unix')
 
     @classmethod
@@ -125,11 +125,14 @@ class SO2Index:
         :returns: a `dict`
 
         """
-        return {"reference_time": self.ref_time,
-                "location": self.location.to_dict(),
-                "interval": self.interval,
-                "so2_samples": self.so2_samples,
-                "reception_time": self.rec_time}
+        return {
+            'time': formatting.timeformat(self.ref_time, 'iso'),
+            'location': {
+                'longitude': self.location.lon,
+                'latitude': self.location.lat
+            },
+            'data': self.so2_samples
+        }
 
     def __repr__(self):
         return "<%s.%s - reference time=%s, reception time=%s, location=%s, " \
