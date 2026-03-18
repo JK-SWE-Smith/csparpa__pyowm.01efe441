@@ -77,9 +77,6 @@ class Weather:
         if sunrise_time is not None and sunrise_time < 0:
             sunrise_time = None
         self.srise_time = sunrise_time
-
-        if clouds < 0:
-            raise ValueError("'clouds' must be greater than 0")
         self.clouds = clouds
 
         self.rain = rain
@@ -106,9 +103,6 @@ class Weather:
         if humidex is not None and humidex < 0:
             raise ValueError("'humidex' must be greater than 0")
         self.humidex = humidex
-
-        if heat_index is not None and heat_index < 0:
-            raise ValueError("'heat index' must be grater than 0")
         self.heat_index = heat_index
 
         if utc_offset is not None:
