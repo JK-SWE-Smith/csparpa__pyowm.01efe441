@@ -245,7 +245,6 @@ class WeatherManager:
         """
         geo.assert_is_lon(lon)
         geo.assert_is_lat(lat)
-        params = {'lon': lon, 'lat': lat}
         if limit is not None:
             assert isinstance(limit, int), "'limit' must be an int or None"
             if limit < 1:
