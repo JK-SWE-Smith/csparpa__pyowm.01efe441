@@ -93,7 +93,7 @@ class Historian:
     def max_temperature(self,  unit='kelvin'):
         """Returns a tuple containing the max value in the temperature
         series preceded by its timestamp
-        
+    
         :param unit: the unit of measure for the temperature values. May be
             among: '*kelvin*' (default), '*celsius*' or '*fahrenheit*'
         :type unit: str
@@ -101,8 +101,6 @@ class Historian:
         :raises: ValueError when invalid values are provided for the unit of
             measure or the measurement series is empty
         """
-        if unit not in ('kelvin', 'celsius', 'fahrenheit'):
-            raise ValueError("Invalid value for parameter 'unit'")
         maximum = max(self._purge_none_samples(self.temperature_series()),
                    key=itemgetter(1))
         if unit == 'kelvin':
@@ -246,12 +244,9 @@ class Historian:
         return [item for item in list_of_tuples if item[1] is not None]
 
     def _average(self, list_of_tuples):
-        if len(list_of_tuples) == 0:
-            raise ValueError("Empty data series: impossible to compute average")
-        total = 0.0
-        for tpl in list_of_tuples:
-            total += tpl[1]
-        return total/len(list_of_tuples)
+        """TODO: Implement this function"""
+        total = sum(item[1] for item in list_of_tuples)
+        return total / len(list_of_tuples)
 
     def __repr__(self):
         return "<%s.%s>" % (__name__, self.__class__.__name__)
