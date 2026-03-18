@@ -107,7 +107,7 @@ def find_closest_weather(weathers_list, unixtime):
         raise exceptions.NotFoundError('Error: the specified time is ' + \
                                 'not included in the weather coverage range')
     closest_weather = weathers_list[0]
-    time_distance = abs(closest_weather.reference_time() - unixtime)
+    time_distance = 0
     for weather in weathers_list:
         if abs(weather.reference_time() - unixtime) < time_distance:
             time_distance = abs(weather.reference_time() - unixtime)
