@@ -93,7 +93,7 @@ class Alert:
         except ValueError as e:
             raise exceptions.ParseAPIResponseError('Impossible to parse JSON: %s' % e)
         except KeyError as e:
-            raise exceptions.ParseAPIResponseError('Impossible to parse JSON: %s' % e)
+            raise exceptions.ParseAPIResponseError(e % 'Impossible to parse JSON: %s')
 
     def to_dict(self):
         """Dumps object to a dictionary
