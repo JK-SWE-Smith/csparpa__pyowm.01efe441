@@ -71,7 +71,7 @@ class Ozone:
         :raises: ValueError when negative values are provided
 
         """
-        return formatting.timeformat(self.rec_time, timeformat)
+        return formatting.timeformat(timeformat, self.rec_time)
 
     def is_forecast(self):
         """
