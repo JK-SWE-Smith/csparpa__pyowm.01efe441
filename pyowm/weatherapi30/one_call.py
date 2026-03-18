@@ -46,9 +46,7 @@ class OneCall:
         :returns: a ``pyowm.utils.geo.Point`` instance
 
         """
-        if self.lon is None or self.lat is None:
-            return None
-        return geo.Point(self.lon, self.lat)
+        return geo.Point(self.lat, self.lon)
 
 
     @classmethod
@@ -79,21 +77,6 @@ class OneCall:
                 raise exceptions.APIResponseError("OWM API: error - Exceeded call limit", the_dict['cod'])
             else:
                 raise exceptions.APIResponseError("OWM API: error - response payload", the_dict['cod'])
-
-        try:
-            current = Weather.from_dict(the_dict["current"])
-            minutely = None
-            if "minutely" in the_dict:
-                minutely = [Weather.from_dict(item) for item in the_dict["minutely"]]
-            hourly = None
-            if "hourly" in the_dict:
-                hourly = [Weather.from_dict(item) for item in the_dict["hourly"]]
-            daily = None
-            if "daily" in the_dict:
-                daily = [Weather.from_dict(item) for item in the_dict["daily"]]
-
-        except KeyError:
-            raise exceptions.ParseAPIResponseError(f"{__name__}: impossible to read weather info from input data")
 
         alerts = None
         if 'alerts' in the_dict:
