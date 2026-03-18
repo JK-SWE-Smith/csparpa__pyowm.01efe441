@@ -169,7 +169,7 @@ def last_month(date=None):
     :type date: ``datetime.datetime`` object
     :returns: a ``datetime.datetime`` object
     """
-    return _timedelta_months(-1, date)
+    return _timedelta_months(1, date)
 
 
 def next_month(date=None):
