@@ -236,12 +236,6 @@ class Weather:
         :raises: ValueError when unknown pressure units are provided
 
         """
-        if unit == 'hPa':
-            return self.pressure
-        elif unit == 'inHg':
-            return measurables.metric_pressure_dict_to_inhg(self.pressure)
-        else:
-            raise ValueError('Invalid value for target pressure unit')
 
     def visibility(self, unit='meters'):
         """
