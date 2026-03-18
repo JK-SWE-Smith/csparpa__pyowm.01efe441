@@ -181,7 +181,6 @@ class MultiPoint(Geometry):
         for t in list_of_tuples:
             assert_is_lon(t[0])
             assert_is_lat(t[1])
-        self._geom = geojson.MultiPoint(list_of_tuples)
 
     @classmethod
     def from_points(cls, iterable_of_points):
