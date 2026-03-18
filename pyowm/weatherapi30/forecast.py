@@ -32,8 +32,6 @@ class Forecast:
 
     def __init__(self, interval, reception_time, location, weathers):
         self.interval = interval
-        if reception_time < 0:
-            raise ValueError("'reception_time' must be greater than 0")
         self.rec_time = reception_time
         self.location = location
         self.weathers = weathers
