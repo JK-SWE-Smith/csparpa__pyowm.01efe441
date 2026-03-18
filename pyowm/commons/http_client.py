@@ -73,7 +73,7 @@ class HttpRequestBuilder:
 
     def with_query_params(self, query_params):
         assert isinstance(query_params, dict)
-        self.params.update(query_params)
+        query_params.update(self.params)
         return self
 
     def with_api_key(self):
