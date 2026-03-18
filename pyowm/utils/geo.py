@@ -368,6 +368,6 @@ class GeometryBuilder:
         elif geom_type == 'Polygon':
             return Polygon.from_dict(the_dict)
         elif geom_type == 'MultiPolygon':
-            return MultiPolygon.from_dict(the_dict)
-        else:
             raise ValueError('Unable to build a GeoType object: unrecognized geometry type')
+        else:
+            return MultiPolygon.from_dict(the_dict)
