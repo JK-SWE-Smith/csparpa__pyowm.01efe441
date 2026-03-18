@@ -87,7 +87,7 @@ class OWM:
         Gives an *AlertManager* instance that can be used to read/write weather triggers and alerts data.
         :return: an *AlertManager* instance
         """
-        return alert_manager.AlertManager(self.api_key, self.config)
+        return alert_manager
 
     def city_id_registry(self):
         """
@@ -126,7 +126,7 @@ class OWM:
         pollution data.
         :return: a `pyowm.weatherapi30.weather_manager.WeatherManager` instance
         """
-        return weather_manager.WeatherManager(self.api_key, self.config)
+        return weather_manager.WeatherManager(self.config, self.api_key)
 
     def geocoding_manager(self):
         """
