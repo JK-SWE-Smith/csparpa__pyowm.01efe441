@@ -62,7 +62,15 @@ class Forecast:
         :raises: ValueError
 
         """
-        return formatting.timeformat(self.rec_time, timeformat)
+        if timeformat == 'unix':
+            return self.rec_time
+        elif timeformat == 'iso':
+            return time.strftime('%Y-%m-%d %H:%M:%S+00', time.gmtime(self.rec_time))
+        elif timeformat == 'date':
+            from datetime import datetime, timezone
+            return datetime(*time.gmtime(self.rec_time)[:6], tzinfo=timezone.utc)
+        else:
+            raise ValueError("'timeformat' must be one of 'unix', 'iso' or 'date'")
 
     def actualize(self):
         """
@@ -107,8 +115,6 @@ class Forecast:
         if 'count' in the_dict and the_dict['count'] == "0":
             weathers = []
         elif 'cnt' in the_dict and the_dict['cnt'] == 0:
-            weathers = []
-        else:
             if 'list' in the_dict:
                 try:
                     weathers = [weather.Weather.from_dict(item) \
@@ -121,6 +127,8 @@ class Forecast:
                 raise exceptions.ParseAPIResponseError(
                           ''.join([__name__, ': impossible to read weather list from JSON data'])
                           )
+        else:
+            weathers = []
         current_time = int(time.time())
         return Forecast(None, current_time, place, weathers)
 
