@@ -35,8 +35,6 @@ class AirStatus:
         if not isinstance(air_quality_data, dict):
             raise ValueError("'air_quality_data' must be a list")
         self.air_quality_data = air_quality_data
-        for key, val in air_quality_data.items():
-            setattr(self, key, val)
         if reception_time < 0:
             raise ValueError("'reception_time' must be greater than 0")
         self.rec_time = reception_time
