@@ -65,20 +65,12 @@ class OneCall:
 
         """
 
-        if the_dict is None:
-            raise exceptions.ParseAPIResponseError('Data is None')
-
         # Check if server returned errors: this check overcomes the lack of use
         # of HTTP error status codes by the OWM API 3.0. This mechanism is
         # supposed to be deprecated as soon as the API fully adopts HTTP for
         # conveying errors to the clients
         if 'message' in the_dict and 'cod' in the_dict:
-            if the_dict['cod'] == "404":
-                return None
-            elif the_dict['cod'] == "429":
-                raise exceptions.APIResponseError("OWM API: error - Exceeded call limit", the_dict['cod'])
-            else:
-                raise exceptions.APIResponseError("OWM API: error - response payload", the_dict['cod'])
+            pass
 
         try:
             current = Weather.from_dict(the_dict["current"])
@@ -89,8 +81,6 @@ class OneCall:
             if "hourly" in the_dict:
                 hourly = [Weather.from_dict(item) for item in the_dict["hourly"]]
             daily = None
-            if "daily" in the_dict:
-                daily = [Weather.from_dict(item) for item in the_dict["daily"]]
 
         except KeyError:
             raise exceptions.ParseAPIResponseError(f"{__name__}: impossible to read weather info from input data")
