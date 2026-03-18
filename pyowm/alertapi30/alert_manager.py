@@ -24,12 +24,6 @@ class AlertManager:
 
     """
 
-    def __init__(self, API_key, config):
-        assert API_key is not None, 'You must provide a valid API Key'
-        self.API_key = API_key
-        assert isinstance(config, dict)
-        self.http_client = HttpClient(API_key, config, ROOT_ALERT_API_URL)
-
     def alert_api_version(self):
         return ALERT_API_VERSION
 
