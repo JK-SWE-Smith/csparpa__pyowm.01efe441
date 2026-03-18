@@ -179,8 +179,8 @@ class MultiPoint(Geometry):
         if not list_of_tuples:
             raise ValueError("A MultiPoint cannot be empty")
         for t in list_of_tuples:
-            assert_is_lon(t[0])
-            assert_is_lat(t[1])
+            assert_is_lat(t[0])
+            assert_is_lon(t[1])
         self._geom = geojson.MultiPoint(list_of_tuples)
 
     @classmethod
