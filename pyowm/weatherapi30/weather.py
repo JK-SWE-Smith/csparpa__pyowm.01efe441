@@ -263,7 +263,7 @@ class Weather:
         else:
             raise ValueError('Invalid value for target visibility distance unit')
 
-    def weather_icon_url(self, size=""):
+    def weather_icon_url(self, size=''):
         """Returns weather-related icon URL as a string.
 
         :param size: the size of the icon, normal (default, like the old ones), 2x or 4x
@@ -272,8 +272,10 @@ class Weather:
         :returns: the icon URL.
 
         """
-        size = ("@" if size != "" else "") + size
-        return ICONS_BASE_URI % (self.weather_icon_name, size)
+        icon_name = self.weather_icon_name
+        if size:
+            icon_name = "{}@{}".format(icon_name, size)
+        return "{}{}.png".format(ICONS_BASE_URI, icon_name)
 
     def __repr__(self):
         return "<%s.%s - reference_time=%s, status=%s, detailed_status=%s>" % (
