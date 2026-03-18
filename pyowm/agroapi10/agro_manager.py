@@ -161,9 +161,10 @@ class AgroManager:
 
     # Satellite Imagery subset methods
 
-    def search_satellite_imagery(self, polygon_id, acquired_from, acquired_to, img_type=None, preset=None,
-                                 min_resolution=None, max_resolution=None, acquired_by=None, min_cloud_coverage=None,
-                                 max_cloud_coverage=None, min_valid_data_coverage=None, max_valid_data_coverage=None):
+    def search_satellite_imagery(self, polygon_id, acquired_from, acquired_to,
+        img_type=None, preset=None, min_resolution=None, max_resolution=None,
+        acquired_by=None, min_cloud_coverage=None, max_cloud_coverage=None,
+        min_valid_data_coverage=None, max_valid_data_coverage=None):
         """
         Searches on the Agro API the metadata for all available satellite images that contain the specified polygon and
         acquired during the specified time interval; and optionally matching the specified set of filters:
@@ -200,60 +201,42 @@ class AgroManager:
         :type max_valid_data_coverage: int
         :return: a list of `pyowm.agro10.imagery.MetaImage` subtypes instances
         """
-        assert polygon_id is not None
-        assert acquired_from is not None
-        assert acquired_to is not None
-        assert acquired_from <= acquired_to, 'Start timestamp of acquisition window must come before its end'
+        # Build query parameters
+        params = {
+            'appid': self.API_key,
+            'polyid': polygon_id,
+            'from': acquired_from,
+            'to': acquired_to
+        }
+    
+        # Add optional parameters if provided
+        if img_type is not None:
+            params['img_type'] = img_type
+        if preset is not None:
+            params['preset'] = preset
         if min_resolution is not None:
-            assert min_resolution > 0, 'Minimum resolution must be positive'
+            params['min_resolution'] = min_resolution
         if max_resolution is not None:
-            assert max_resolution > 0, 'Maximum resolution must be positive'
-        if min_resolution is not None and max_resolution is not None:
-            assert min_resolution <= max_resolution, 'Mininum resolution must be lower than maximum resolution'
-        if min_cloud_coverage is not None:
-            assert min_cloud_coverage >= 0, 'Minimum cloud coverage must be non negative'
-        if max_cloud_coverage is not None:
-            assert max_cloud_coverage >= 0, 'Maximum cloud coverage must be non negative'
-        if min_cloud_coverage is not None and max_cloud_coverage is not None:
-            assert min_cloud_coverage <= max_cloud_coverage, 'Minimum cloud coverage must be lower than maximum cloud coverage'
-        if min_valid_data_coverage is not None:
-            assert min_valid_data_coverage >= 0, 'Minimum valid data coverage must be non negative'
-        if max_valid_data_coverage is not None:
-            assert max_valid_data_coverage >= 0, 'Maximum valid data coverage must be non negative'
-        if min_valid_data_coverage is not None and max_valid_data_coverage is not None:
-            assert min_valid_data_coverage <= max_valid_data_coverage, 'Minimum valid data coverage must be lower than maximum valid data coverage'
-
-        # prepare params
-        params = dict(appid=self.API_key, polyid=polygon_id, start=acquired_from, end=acquired_to)
-        if min_resolution is not None:
-            params['resolution_min'] = min_resolution
-        if max_resolution is not None:
-            params['resolution_max'] = max_resolution
+            params['max_resolution'] = max_resolution
         if acquired_by is not None:
-            params['type'] = acquired_by
+            params['acquired_by'] = acquired_by
         if min_cloud_coverage is not None:
-            params['clouds_min'] = min_cloud_coverage
+            params['min_cloud_coverage'] = min_cloud_coverage
         if max_cloud_coverage is not None:
-            params['clouds_max'] = max_cloud_coverage
+            params['max_cloud_coverage'] = max_cloud_coverage
         if min_valid_data_coverage is not None:
-            params['coverage_min'] = min_valid_data_coverage
+            params['min_valid_data_coverage'] = min_valid_data_coverage
         if max_valid_data_coverage is not None:
-            params['coverage_max'] = max_valid_data_coverage
-
-        # call API
-        status, data = self.http_client.get_json(SATELLITE_IMAGERY_SEARCH_URI, params=params)
-
-        result_set = SatelliteImagerySearchResultSet(polygon_id, data, timestamps.now(timeformat='unix'))
-
-        # further filter by img_type and/or preset (if specified)
-        if img_type is not None and preset is not None:
-            return result_set.with_img_type_and_preset(img_type, preset)
-        elif img_type is not None:
-            return result_set.with_img_type(img_type)
-        elif preset is not None:
-            return result_set.with_preset(preset)
-        else:
-            return result_set.all()
+            params['max_valid_data_coverage'] = max_valid_data_coverage
+    
+        # Make the API request
+        status, data = self.http_client.get_json(
+            SATELLITE_IMAGERY_SEARCH_URI,
+            params=params,
+            headers={'Content-Type': 'application/json'})
+    
+        # Parse results into SatelliteImagerySearchResultSet
+        return SatelliteImagerySearchResultSet(data)
 
     def download_satellite_image(self, metaimage, x=None, y=None, zoom=None, palette=None):
         """
