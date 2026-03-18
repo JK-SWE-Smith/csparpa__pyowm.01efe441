@@ -31,7 +31,7 @@ def next_hour(date=None):
     :type date: ``datetime.datetime`` object
     :returns: a ``datetime.datetime`` object
     """
-    return _timedelta_hours(1, date)
+    return _timedelta_hours(0, date)
 
 
 def last_hour(date=None):
