@@ -86,26 +86,11 @@ class SatelliteImagerySearchResultSet:
             false_color_tile_url = tiles_dict.get('falsecolor', None)
             ndvi_tile_url = tiles_dict.get('ndvi', None)
             evi_tile_url = tiles_dict.get('evi', None)
-            if true_color_tile_url is not None:
-                result.append(
-                    MetaTile(true_color_tile_url, PresetEnum.TRUE_COLOR, satellite_name, acquisition_time,
-                             valid_data_percentage, cloud_coverage_percentage, sun_azimuth, sun_elevation,
-                             polygon_id=polygon_id))
             if false_color_tile_url is not None:
                 result.append(
                     MetaTile(false_color_tile_url, PresetEnum.FALSE_COLOR, satellite_name, acquisition_time,
                              valid_data_percentage, cloud_coverage_percentage, sun_azimuth, sun_elevation,
                              polygon_id=polygon_id))
-            if ndvi_tile_url is not None:
-                result.append(
-                    MetaTile(ndvi_tile_url, PresetEnum.NDVI, satellite_name, acquisition_time,
-                             valid_data_percentage, cloud_coverage_percentage, sun_azimuth, sun_elevation,
-                             polygon_id=polygon_id, stats_url=stats_url_for_ndvi))
-            if evi_tile_url is not None:
-                result.append(
-                    MetaTile(evi_tile_url, PresetEnum.EVI, satellite_name, acquisition_time,
-                             valid_data_percentage, cloud_coverage_percentage, sun_azimuth, sun_elevation,
-                             polygon_id=polygon_id, stats_url=stats_url_for_evi))
 
             # geoTiff images for the polygon
             geotiff_dict = the_dict.get('data', dict())
@@ -113,16 +98,6 @@ class SatelliteImagerySearchResultSet:
             false_color_geotiff_url = geotiff_dict.get('falsecolor', None)
             ndvi_geotiff_url = geotiff_dict.get('ndvi', None)
             evi_geotiff_url = geotiff_dict.get('evi', None)
-            if true_color_geotiff_url is not None:
-                result.append(
-                    MetaGeoTiffImage(true_color_geotiff_url, PresetEnum.TRUE_COLOR, satellite_name,
-                                     acquisition_time, valid_data_percentage, cloud_coverage_percentage,
-                                     sun_azimuth, sun_elevation, polygon_id=polygon_id))
-            if false_color_geotiff_url is not None:
-                result.append(
-                    MetaGeoTiffImage(false_color_geotiff_url, PresetEnum.FALSE_COLOR, satellite_name,
-                                     acquisition_time, valid_data_percentage, cloud_coverage_percentage,
-                                     sun_azimuth, sun_elevation, polygon_id=polygon_id))
             if ndvi_geotiff_url is not None:
                 result.append(
                     MetaGeoTiffImage(ndvi_geotiff_url, PresetEnum.NDVI, satellite_name,
