@@ -7,7 +7,6 @@ from pyowm.utils.geo import Polygon
 
 
 class Tile:
-
     """
     Wrapper class for an image tile
     :param x: horizontal tile number in OWM tile reference system
@@ -23,14 +22,10 @@ class Tile:
     """
 
     def __init__(self, x, y, zoom, map_layer, image):
-        assert x >= 0, 'X tile coordinate cannot be negative'
         self.x = x
-        assert y >= 0, 'Y tile coordinate cannot be negative'
         self.y = y
-        assert zoom >= 0, 'Tile zoom level cannot be negative'
         self.zoom = zoom
         self.map_layer = map_layer
-        assert isinstance(image, Image), 'The provided image is in invalid format'
         self.image = image
 
     def persist(self, path_to_file):
@@ -41,7 +36,7 @@ class Tile:
         :type path_to_file: str
         :return: `None`
         """
-        self.image.persist(path_to_file)
+        self.image.save(path_to_file)
 
     def bounding_polygon(self):
         """
@@ -49,12 +44,10 @@ class Tile:
 
         :return: `pywom.utils.geo.Polygon` instance
         """
-        lon_left, lat_bottom, lon_right, lat_top = Tile.tile_coords_to_bbox(self.x, self.y, self.zoom)
-        return Polygon([[[lon_left, lat_top],
-                       [lon_right, lat_top],
-                       [lon_right, lat_bottom],
-                       [lon_left, lat_bottom],
-                       [lon_left, lat_top]]])
+        bbox = self.tile_coords_to_bbox(self.x, self.y, self.zoom)
+        lon_left, lat_bottom, lon_right, lat_top = bbox
+        polygon = Polygon([(lon_left, lat_bottom), (lon_right, lat_bottom), (lon_right, lat_top), (lon_left, lat_top)])
+        return polygon
 
     @classmethod
     def tile_coords_for_point(cls, geopoint, zoom):
@@ -67,7 +60,9 @@ class Tile:
         :type zoom: int
         :return: a tuple (x, y) containing the tile-coordinates
         """
-        return Tile.geoocoords_to_tile_coords(geopoint.lon, geopoint.lat, zoom)
+        lon = geopoint.lon
+        lat = geopoint.lat
+        return cls.geoocoords_to_tile_coords(lon, lat, zoom)
 
     @classmethod
     def geoocoords_to_tile_coords(cls, lon, lat, zoom):
@@ -83,10 +78,12 @@ class Tile:
         :type zoom: int
         :return: a tuple (x, y) containing the tile-coordinates
         """
-        n = 2.0 ** zoom
-        x = int((lon + 180.0) / 360.0 * n)
-        y = int((1.0 - math.log(math.tan(math.radians(lat)) + (1 / math.cos(math.radians(lat)))) / math.pi) / 2.0 * n)
-        return x, y
+        lat = max(-85.0511287798, min(85.0511287798, lat))
+        lat_rad = math.radians(lat)
+        n = 2 ** zoom
+        x = int((lon + 180) / 360 * n)
+        y = int((1 - math.log(math.tan(lat_rad) + 1 / math.cos(lat_rad)) / math.pi) / 2 * n)
+        return (x, y)
 
     @classmethod
     def tile_coords_to_bbox(cls, x, y, zoom):
@@ -99,15 +96,12 @@ class Tile:
         :param zoom: the zoom level
         :return: tuple with (lon_left, lat_bottom, lon_right, lat_top)
         """
-        def tile_to_geocoords(x, y, zoom):
-            n = 2. ** zoom
-            lon = x / n * 360. - 180.
-            lat = math.degrees(math.atan(math.sinh(math.pi * (1 - 2 * y / n))))
-            return lat, lon
-        north_west_corner =  tile_to_geocoords(x, y, zoom)
-        south_east_corner = tile_to_geocoords(x+1, y+1, zoom)
-        return north_west_corner[1], south_east_corner[0], south_east_corner[1], north_west_corner[0]
+        n = 2 ** zoom
+        lon_left = x / n * 360 - 180
+        lon_right = (x + 1) / n * 360 - 180
+        lat_bottom = math.degrees(math.atan(math.sinh(math.pi * (1 - 2 * (y + 1) / n))))
+        lat_top = math.degrees(math.atan(math.sinh(math.pi * (1 - 2 * y / n))))
+        return (lon_left, lat_bottom, lon_right, lat_top)
 
     def __repr__(self):
-        return "<%s.%s - x=%s, y=%s, zoom=%s, map_layer=%s>" % (
-            __name__, self.__class__.__name__, self.x, self.y, self.zoom, self.map_layer)
+        return "Tile(x={}, y={}, zoom={}, map_layer={})".format(self.x, self.y, self.zoom, self.map_layer)
