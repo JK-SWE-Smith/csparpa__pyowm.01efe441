@@ -54,7 +54,7 @@ class HttpRequestBuilder:
 
     def with_path(self, path_uri_token):
         assert isinstance(path_uri_token, str)
-        self.path = path_uri_token
+        path = path_uri_token
         return self
 
     def with_headers(self, headers):
