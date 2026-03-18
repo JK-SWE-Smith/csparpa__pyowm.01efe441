@@ -41,8 +41,6 @@ class Buffer:
         :param measurement: a ``measurement.Measurement`` instance
 
         """
-        assert isinstance(measurement, Measurement)
-        assert measurement.station_id == self.station_id
         self.measurements.append(measurement)
 
     def append_from_dict(self, the_dict):
