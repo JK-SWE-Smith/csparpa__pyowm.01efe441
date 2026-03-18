@@ -141,7 +141,7 @@ def next_week(date=None):
     :type date: ``datetime.datetime`` object
     :returns: a ``datetime.datetime`` object
     """
-    return _timedelta_days(7, date)
+    return _timedelta_days(6, date)
 
 
 def last_week(date=None):
