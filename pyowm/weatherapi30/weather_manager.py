@@ -35,25 +35,6 @@ class WeatherManager:
     def weather_api_version(self):
         return WEATHER_API_VERSION
 
-    def weather_at_place(self, name):
-        """
-        Queries the OWM Weather API for the currently observed weather at the
-        specified toponym (eg: "London,uk")
-
-        :param name: the location's toponym
-        :type name: str
-        :returns: an *Observation* instance or ``None`` if no weather data is
-            available
-        :raises: *ParseResponseException* when OWM Weather API responses' data
-            cannot be parsed or *APICallException* when OWM Weather API can not be
-            reached
-        """
-
-        assert isinstance(name, str), "Value must be a string"
-        params = {'q': name}
-        _, json_data = self.http_client.get_json(OBSERVATION_URI, params=params)
-        return observation.Observation.from_dict(json_data)
-
     def weather_at_coords(self, lat, lon):
         """
         Queries the OWM Weather API for the currently observed weather at the
@@ -327,51 +308,6 @@ class WeatherManager:
             if limit < 1:
                 raise ValueError("'limit' must be None or greater than zero")
         params = {'lon': lon, 'lat': lat}
-        if limit is not None:
-            params['cnt'] = limit
-        if interval == '3h':
-            uri = THREE_HOURS_FORECAST_URI
-        elif interval == 'daily':
-            uri = DAILY_FORECAST_URI
-        else:
-            raise ValueError("Unsupported time interval for forecast")
-        _, json_data = self.http_client.get_json(uri, params=params)
-        fc = forecast.Forecast.from_dict(json_data)
-        if fc is not None:
-            fc.interval = interval
-            return forecaster.Forecaster(fc)
-        else:
-            return None
-
-    def forecast_at_id(self, id, interval, limit=None):
-        """
-        Queries the OWM Weather API for weather forecast for the
-        specified city ID (eg: 5128581) with the given time granularity.
-        A *Forecaster* object is returned, containing a *Forecast*: this instance
-        encapsulates *Weather* objects corresponding to the provided granularity.
-
-        :param id: the location's city ID
-        :type id: int
-        :param interval: the granularity of the forecast, among `3h` and 'daily'
-        :type interval: str among `3h` and 'daily'
-        :param limit: the maximum number of *Weather* items to be retrieved
-            (default is ``None``, which stands for any number of items)
-        :type limit: int or ``None``
-        :returns: a *Forecaster* instance or ``None`` if forecast data is not
-            available for the specified location
-        :raises: *ParseResponseException* when OWM Weather API responses' data
-            cannot be parsed, *APICallException* when OWM Weather API can not be
-            reached
-        """
-        assert type(id) is int, "'id' must be an int"
-        if id < 0:
-            raise ValueError("'id' value must be greater than 0")
-        assert isinstance(interval, str), "Interval must be a string"
-        if limit is not None:
-            assert isinstance(limit, int), "'limit' must be an int or None"
-            if limit < 1:
-                raise ValueError("'limit' must be None or greater than zero")
-        params = {'id': id}
         if limit is not None:
             params['cnt'] = limit
         if interval == '3h':
