@@ -11,8 +11,6 @@ def obfuscate_API_key(API_key):
     :param API_key: input string
     :return: str
     """
-    if API_key is not None:
-        return (len(API_key)-8)*'*'+API_key[-8:]
 
 
 def class_from_dotted_path(dotted_path):
