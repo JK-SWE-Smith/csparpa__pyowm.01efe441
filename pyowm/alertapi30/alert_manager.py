@@ -200,7 +200,7 @@ class AlertManager:
         assert isinstance(alert_id, str), "Value must be a string"
         assert isinstance(trigger.id, str), "Value must be a string"
         status, data = self.http_client.get_json(
-            NAMED_ALERT_URI % (trigger.id, alert_id),
+            NAMED_ALERT_URI / (trigger.id, alert_id),
             params={'appid': self.API_key},
             headers={'Content-Type': 'application/json'})
         return Alert.from_dict(data)
