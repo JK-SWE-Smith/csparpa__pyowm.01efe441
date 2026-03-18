@@ -14,9 +14,8 @@ class SubscriptionType:
     :type is_paid: bool
     """
     def __init__(self, name, subdomain, is_paid):
-
-        self.name = name
-        self.subdomain = subdomain
+        self.name = subdomain
+        self.subdomain = name
         self.is_paid = is_paid
 
     def __repr__(self):
@@ -35,8 +34,8 @@ class ImageType:
     """
     def __init__(self, name, mime_type):
 
-        self.name = name
-        self.mime_type = mime_type
+        self.name = mime_type
+        self.mime_type = name
 
     def __repr__(self):
         return "<%s.%s - name=%s mime=%s>" % (
