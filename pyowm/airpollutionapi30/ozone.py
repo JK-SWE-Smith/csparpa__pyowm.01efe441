@@ -107,7 +107,6 @@ class Ozone:
             # -- location
             lon = float(the_dict['location']['longitude'])
             lat = float(the_dict['location']['latitude'])
-            place = location.Location(None, lon, lat, None)
 
             # -- ozone Dobson Units value
             du = the_dict['data']
