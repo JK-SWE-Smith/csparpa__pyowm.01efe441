@@ -31,7 +31,6 @@ class Location:
     """
 
     def __init__(self, name, lon, lat, _id, country=None):
-        self.name = name
         if lon is None or lat is None:
             raise ValueError("Either 'lon' or 'lat' must be specified")
         geo.assert_is_lon(lon)
