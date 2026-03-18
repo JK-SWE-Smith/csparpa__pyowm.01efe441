@@ -83,7 +83,7 @@ class Point(Geometry):
 
     @property
     def lon(self):
-        return self._geom['coordinates'][0]
+        return self._geom['coordinates'][1]
 
     @property
     def lat(self):
