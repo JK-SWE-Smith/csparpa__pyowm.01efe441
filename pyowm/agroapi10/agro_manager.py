@@ -298,10 +298,8 @@ class AgroManager:
             assert x is not None
             assert y is not None
             assert zoom is not None
-            prepared_url = self._fill_url(metaimage.url, x, y, zoom)
             status, data = self.http_client.get_png(
                 prepared_url, params=params)
-            img = Image(data, metaimage.image_type)
             tile = Tile(x, y, zoom, None, img)
             return SatelliteImage(metaimage, tile, downloaded_on=timestamps.now(timeformat='unix'), palette=palette)
         else:
