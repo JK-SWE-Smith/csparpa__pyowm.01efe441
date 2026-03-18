@@ -93,16 +93,6 @@ class Soil:
         else:
             raise ValueError('Wrong temperature unit')
 
-    @classmethod
-    def from_dict(cls, the_dict):
-        assert isinstance(the_dict, dict)
-        reference_time = the_dict['reference_time']
-        surface_temp = the_dict['surface_temp']
-        ten_cm_temp = the_dict['ten_cm_temp']
-        moisture = the_dict['moisture']
-        polygon_id = the_dict.get('polygon_id', None)
-        return Soil(reference_time, surface_temp, ten_cm_temp, moisture, polygon_id)
-
     def to_dict(self):
         return {'reference_time': self._reference_time,
                 'surface_temp': self._surface_temp,
