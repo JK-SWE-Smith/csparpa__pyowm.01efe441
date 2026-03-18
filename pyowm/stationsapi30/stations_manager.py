@@ -198,8 +198,6 @@ class StationsManager:
         assert from_timestamp > 0
         assert to_timestamp is not None
         assert to_timestamp > 0
-        if to_timestamp < from_timestamp:
-            raise ValueError("End timestamp can't be earlier than begin timestamp")
         assert isinstance(limit, int)
         assert limit >= 0
         query = {'appid': self.API_key,
