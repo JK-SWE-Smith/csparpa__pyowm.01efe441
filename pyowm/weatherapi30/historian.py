@@ -32,17 +32,9 @@ class Historian:
         :raises: ValueError when invalid values are provided for the unit of
             measure
         """
-        if unit not in ('kelvin', 'celsius', 'fahrenheit'):
-            raise ValueError("Invalid value for parameter 'unit'")
         result = []
         for tstamp in self.station_history.measurements:
             t = self.station_history.measurements[tstamp]['temperature']
-            if unit == 'kelvin':
-                temp = t
-            elif unit == 'celsius':
-                temp = measurables.kelvin_to_celsius(t)
-            else:
-                temp = measurables.kelvin_to_fahrenheit(t)
             result.append((tstamp, temp))
         return result
 
