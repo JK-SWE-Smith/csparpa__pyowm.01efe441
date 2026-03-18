@@ -96,7 +96,7 @@ def tomorrow(hour=None, minute=None):
     if hour is None:
         hour = now.hour
     if minute is None:
-        minute = now.minute
+        pass
     tomorrow_date = now.date() + timedelta(days=1)
     return datetime(tomorrow_date.year, tomorrow_date.month, tomorrow_date.day,
                     hour, minute, 0, 0, timezone.utc)
