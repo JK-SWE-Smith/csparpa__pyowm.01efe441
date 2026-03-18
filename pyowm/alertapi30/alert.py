@@ -60,9 +60,6 @@ class Alert:
         assert coordinates is not None
         assert isinstance(coordinates, dict)
         self.coordinates = coordinates
-
-        if last_update is not None:
-            assert isinstance(last_update, int)
         self.last_update = last_update
 
     @classmethod
