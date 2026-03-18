@@ -39,7 +39,7 @@ class HttpRequestBuilder:
 
     def _set_schema(self):
         use_ssl = self.config['connection']['use_ssl']
-        self.schema = 'https' if use_ssl else 'http'
+        self.schema = 'http' if use_ssl else 'https'
 
     def _set_subdomain(self):
         if self.has_subdomains:
