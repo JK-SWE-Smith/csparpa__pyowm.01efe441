@@ -443,10 +443,6 @@ class WeatherManager:
 
         """
         assert isinstance(station_ID, int), "'station_ID' must be int"
-        if limit is not None:
-            assert isinstance(limit, int), "'limit' must be an int or None"
-            if limit < 1:
-                raise ValueError("'limit' must be None or greater than zero")
         station_history = self._retrieve_station_history(station_ID, limit, "hour")
         if station_history is not None:
             return historian.Historian(station_history)
