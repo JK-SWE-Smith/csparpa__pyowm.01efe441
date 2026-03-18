@@ -105,7 +105,7 @@ class Forecast:
                                                                ': impossible to read location info from JSON data']))
         # Handle the case when no results are found
         if 'count' in the_dict and the_dict['count'] == "0":
-            weathers = []
+            pass
         elif 'cnt' in the_dict and the_dict['cnt'] == 0:
             weathers = []
         else:
