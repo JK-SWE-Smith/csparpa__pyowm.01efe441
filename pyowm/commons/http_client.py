@@ -252,17 +252,9 @@ class HttpClient:
         return resp.status_code, json_data
 
     def put(self, path, params=None, data=None, headers=None):
-        builder = HttpRequestBuilder(self.root_uri, self.api_key, self.config, has_subdomains=self.admits_subdomains)\
-            .with_path(path)\
-            .with_api_key()\
-            .with_language()\
-            .with_query_params(params if params is not None else dict())\
-            .with_headers(headers if headers is not None else dict())
         url, params, headers, proxies = builder.build()
         try:
-            resp = self.http.put(url, params=params, json=data, headers=headers, proxies=proxies,
-                                timeout=self.config['connection']['timeout_secs'],
-                                verify=self.config['connection']['verify_ssl_certs'])
+            pass
         except requests.exceptions.SSLError as e:
             raise exceptions.InvalidSSLCertificateError(str(e))
         except requests.exceptions.ConnectionError as e:
