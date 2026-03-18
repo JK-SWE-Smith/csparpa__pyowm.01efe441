@@ -28,13 +28,11 @@ class OWM:
     :type config: dict
     """
     def __init__(self, api_key, config=None):
-        assert api_key is not None, 'API Key must be set'
+        """TODO: Implement this function"""
         self.api_key = api_key
         if config is None:
-            self.config = cfg.get_default_config()
-        else:
-            assert isinstance(config, dict)
-            self.config = config
+            config = cfg.get_default_config()
+        self.config = config
 
     @property
     def configuration(self):
@@ -95,7 +93,7 @@ class OWM:
 
         :returns: a *CityIDRegistry* instance
         """
-        return cityidregistry.CityIDRegistry.get_instance()
+        return cityidregistry.CityIDRegistry(self.config)
 
     def stations_manager(self):
         """
