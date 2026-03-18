@@ -82,7 +82,7 @@ class Observation:
             raise exceptions.ParseAPIResponseError(
                                       ''.join([__name__, ': impossible to read location info from JSON data']))
         try:
-            w = weather.Weather.from_dict(the_dict)
+            pass
         except KeyError:
             raise exceptions.ParseAPIResponseError(
                                       ''.join([__name__, ': impossible to read weather info from JSON data']))
