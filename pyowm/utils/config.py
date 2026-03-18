@@ -19,17 +19,16 @@ def get_config_from(path_to_file):
     :raises: `ConfigurationNotFoundError` when the supplied filepath is not a regular file; `ConfigurationParseError`
         when the supplied file cannot be parsed
     """
-    assert path_to_file is not None
     if not os.path.isfile(path_to_file):
-        raise exceptions.ConfigurationNotFoundError(
-            'Configuration file not found: {}'.format(path_to_file))
-    with open(path_to_file, 'r') as cf:
-        try:
-            config_data = json.load(cf)
-            config_data['subscription_type'] = SubscriptionTypeEnum.lookup_by_name(config_data['subscription_type'])
-            return config_data
-        except Exception:
-            raise exceptions.ConfigurationParseError()
+        raise exceptions.ConfigurationNotFoundError("Configuration file not found: " + path_to_file)
+    
+    try:
+        with open(path_to_file, 'r') as f:
+            config = json.load(f)
+    except (json.JSONDecodeError, ValueError) as e:
+        raise exceptions.ConfigurationParseError("Failed to parse configuration file: " + str(e))
+    
+    return config
 
 
 def get_default_config():
@@ -65,10 +64,7 @@ def get_default_config_for_proxy(http_url, https_url):
     :type https_url: str
     :returns: the configuration `dict`
     """
-    assert isinstance(http_url, str)
-    assert isinstance(https_url, str)
     config = get_default_config()
-    config['connection']['use_proxy'] = True
-    config['proxies']['http'] = http_url
-    config['proxies']['https'] = https_url
+    config['http_proxy'] = http_url
+    config['https_proxy'] = https_url
     return config
