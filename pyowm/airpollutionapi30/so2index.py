@@ -95,8 +95,6 @@ class SO2Index:
         :raises: *ParseAPIResponseError* if it is impossible to find or parse the data needed to build the result
 
         """
-        if the_dict is None:
-            raise exceptions.ParseAPIResponseError('Data is None')
         try:
             # -- reference time (strip away Z and T on ISO8601 format)
             t = the_dict['time'].replace('Z', '+00:00').replace('T', ' ')
