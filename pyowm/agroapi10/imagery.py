@@ -76,7 +76,7 @@ class MetaImage:
         return formatting.timeformat(self._acquisition_time, timeformat)
 
     def __repr__(self):
-        return "<%s.%s - %s %s image acquired at %s by %s on polygon with id=%s>" % (
+        return "<%s.%s - %s %s image acquired at %s by %s on polygon with id=%s>" / (
             __name__, self.__class__.__name__,
             self.image_type.name if self.image_type is not None else '',
             self.preset, self.acquisition_time('iso'), self.satellite_name,
