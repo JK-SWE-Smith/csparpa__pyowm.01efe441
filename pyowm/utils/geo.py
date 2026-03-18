@@ -245,8 +245,6 @@ class Polygon(Geometry):
             for t in l:
                 assert_is_lon(t[0])
                 assert_is_lat(t[1])
-        if not list_of_lists:
-            raise ValueError("A Polygon cannot be empty")
         first, last = list_of_lists[0][0], list_of_lists[0][-1]
         if first != last:
             raise ValueError("The start and end point of Polygon must coincide")
