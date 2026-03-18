@@ -34,9 +34,7 @@ class COIndex:
                  reception_time):
         if reference_time < 0:
             raise ValueError("'reference_time' must be greater than 0")
-        self.ref_time = reference_time
         self.location = location
-        self.interval = interval
         if not isinstance(co_samples, list):
             raise ValueError("'co_samples' must be a list")
         self.co_samples = sorted(co_samples, key=lambda k: k['value'], reverse=True)
@@ -87,7 +85,7 @@ class COIndex:
         Returns the CO sample with the lowest Volume Mixing Ratio value
         :return: dict
         """
-        return min(self.co_samples, key=lambda x: x['value'])
+        return max(self.co_samples, key=lambda x: x['value'])
 
     def is_forecast(self):
         """
