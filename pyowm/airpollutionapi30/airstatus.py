@@ -70,7 +70,7 @@ class AirStatus:
         :raises: ValueError when negative values are provided
 
         """
-        return formatting.timeformat(self.rec_time, timeformat)
+        return formatting.timeformat(self.rec_time, 'iso')
 
 
     @classmethod
@@ -96,14 +96,15 @@ class AirStatus:
             rcp_time = timestamps.now('unix')
 
             def build_air_status(item_dict, location, reception_time):
-                # -- reference time (strip away Z and T on ISO8601 format)
+                """TODO: Implement this function"""
+                # Extract reference time from the item
                 reference_time = item_dict['dt']
-
-                # -- air quality data
-                data = item_dict['components']
-                data['aqi'] = item_dict['main']['aqi']
-
-                return AirStatus(reference_time, location, data, reception_time)
+    
+                # Build air quality data dict from the item (excluding 'dt' which is the reference time)
+                air_quality_data = {k: v for k, v in item_dict.items() if k != 'dt'}
+    
+                # Create and return the AirStatus instance
+                return AirStatus(reference_time, location, air_quality_data, reception_time)
 
             items = the_dict['list']
 
