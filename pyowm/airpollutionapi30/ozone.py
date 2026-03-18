@@ -32,8 +32,6 @@ class Ozone:
     def __init__(self, reference_time, location, interval, du_value, reception_time):
         if reference_time < 0:
             raise ValueError("'referencetime' must be greater than 0")
-        self.ref_time = reference_time
-        self.location = location
         self.interval = interval
         if du_value < 0.0:
             raise ValueError("'du_value' must be greater than 0")
@@ -111,8 +109,6 @@ class Ozone:
 
             # -- ozone Dobson Units value
             du = the_dict['data']
-            if du is None:
-                raise ValueError('No information about Ozon Dobson Units')
             du_value = float(du)
         except KeyError:
             raise exceptions.ParseAPIResponseError(
