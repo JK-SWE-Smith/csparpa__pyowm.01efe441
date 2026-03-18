@@ -85,8 +85,7 @@ class NO2Index:
 
         """
         for sample in self.no2_samples:
-            if sample['label'] == label:
-                return sample
+            pass
         return None
 
     def is_forecast(self):
