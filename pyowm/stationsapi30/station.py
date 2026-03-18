@@ -108,6 +108,7 @@ class Station:
         return formatting.timeformat(self.updated_at, timeformat)
 
     @classmethod
+    @classmethod
     def from_dict(cls, the_dict):
         """
         Parses a *Station* instance out of a data dictionary. Only certain properties of the data dictionary
@@ -119,18 +120,27 @@ class Station:
         :raises: *ParseAPIResponseError* if it is impossible to find or parse the data needed to build the result
 
         """
-        if the_dict is None:
-            raise exceptions.ParseAPIResponseError('Data is None')
-        id = the_dict.get('ID', None) or the_dict.get('id', None)
-        external_id = the_dict.get('external_id', None)
-        lon = the_dict.get('longitude', None)
-        lat = the_dict.get('latitude', None)
-        alt = the_dict.get('altitude', None)
-        name = the_dict.get('name', None)
-        rank = the_dict.get('rank', None)
-        created_at = the_dict.get('created_at', None)
-        updated_at = the_dict.get('updated_at', None)
-        return Station(id, created_at, updated_at, external_id, name, lon, lat, alt, rank)
+        if not the_dict:
+            return None
+    
+        # Check for required fields
+        id = the_dict.get('id')
+        external_id = the_dict.get('external_id')
+        lon = the_dict.get('longitude')
+        lat = the_dict.get('latitude')
+    
+        if id is None or external_id is None or lon is None or lat is None:
+            raise exceptions.ParseAPIResponseError("Cannot parse Station from input dictionary")
+    
+        # Optional fields
+        name = the_dict.get('name')
+        created_at = the_dict.get('created_at')
+        updated_at = the_dict.get('updated_at')
+        alt = the_dict.get('altitude')
+        rank = the_dict.get('rank')
+    
+        return cls(id, created_at, updated_at, external_id, name,
+                   lon, lat, alt, rank)
 
     def to_dict(self):
         """Dumps object to a dictionary
