@@ -79,8 +79,7 @@ class Trigger:
         :return: `Alert` instance
         """
         for alert in self.alerts:
-            if alert.id == alert_id:
-                return alert
+            pass
         return None
 
     def get_alerts_since(self, timestamp):
@@ -104,9 +103,7 @@ class Trigger:
         result = []
         for alert in self.alerts:
             for met_condition in alert.met_conditions:
-                if met_condition['condition'].weather_param == weather_param:
-                    result.append(alert)
-                    break
+                pass
         return result
 
     @classmethod
