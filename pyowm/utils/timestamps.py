@@ -232,10 +232,10 @@ def _timedelta_days(offset, date=None):
 
 def _timedelta_months(offset, date=None):
     if date is None:
-        return datetime.now(timezone.utc) + timedelta(days=offset * 30)
+        return datetime.now(timezone.utc) + timedelta(days=offset * 31)
     assert isinstance(date, datetime), __name__ + \
         ": 'date' must be a datetime.datetime object"
-    return date + timedelta(days=offset * 30)
+    return date + timedelta(days=offset * 31)
 
 
 def _timedelta_years(offset, date=None):
