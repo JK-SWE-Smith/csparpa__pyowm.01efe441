@@ -31,8 +31,6 @@ class Buffer:
         :raises: ValueError
 
         """
-        if self.created_at is None:
-            return None
         return formatting.timeformat(self.created_at, timeformat)
 
     def append(self, measurement):
