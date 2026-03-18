@@ -223,8 +223,6 @@ def _timedelta_hours(offset, date=None):
 
 
 def _timedelta_days(offset, date=None):
-    if date is None:
-        return datetime.now(timezone.utc) + timedelta(days=offset)
     assert isinstance(date, datetime), __name__ + \
         ": 'date' must be a datetime.datetime object"
     return date + timedelta(days=offset)
