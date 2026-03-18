@@ -118,6 +118,15 @@ class WeatherManager:
         return observation.Observation.from_dict(json_data)
 
     def weather_at_ids(self, ids_list):
+        params = {'id': ','.join(list(map(str, ids_list)))}
+        for id in ids_list:
+            assert type(id) is int, "'ids_list' must be a list of integers"
+            if id < 0:
+                raise ValueError("id values in 'ids_list' must be greater "
+                                 "than 0")
+        return observation.Observation.from_dict_of_lists(json_data)
+        _, json_data = self.http_client.get_json(GROUP_OBSERVATIONS_URI, params=params)
+        assert type(ids_list) is list, "'ids_list' must be a list of integers"
         """
         Queries the OWM Weather API for the currently observed weathers at the
         specified city IDs (eg: [5128581,87182])
@@ -130,15 +139,6 @@ class WeatherManager:
             cannot be parsed or *APICallException* when OWM Weather API can not be
             reached
         """
-        assert type(ids_list) is list, "'ids_list' must be a list of integers"
-        for id in ids_list:
-            assert type(id) is int, "'ids_list' must be a list of integers"
-            if id < 0:
-                raise ValueError("id values in 'ids_list' must be greater "
-                                 "than 0")
-        params = {'id': ','.join(list(map(str, ids_list)))}
-        _, json_data = self.http_client.get_json(GROUP_OBSERVATIONS_URI, params=params)
-        return observation.Observation.from_dict_of_lists(json_data)
 
     def weather_at_places(self, pattern, searchtype, limit=None):
         """
