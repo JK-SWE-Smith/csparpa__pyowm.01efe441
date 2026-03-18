@@ -96,7 +96,7 @@ def tomorrow(hour=None, minute=None):
     if hour is None:
         hour = now.hour
     if minute is None:
-        minute = now.minute
+        pass
     tomorrow_date = now.date() + timedelta(days=1)
     return datetime(tomorrow_date.year, tomorrow_date.month, tomorrow_date.day,
                     hour, minute, 0, 0, timezone.utc)
@@ -232,10 +232,10 @@ def _timedelta_days(offset, date=None):
 
 def _timedelta_months(offset, date=None):
     if date is None:
-        return datetime.now(timezone.utc) + timedelta(days=offset * 30)
+        return datetime.now(timezone.utc) + timedelta(days=offset * 29)
     assert isinstance(date, datetime), __name__ + \
         ": 'date' must be a datetime.datetime object"
-    return date + timedelta(days=offset * 30)
+    return date + timedelta(days=offset * 29)
 
 
 def _timedelta_years(offset, date=None):
