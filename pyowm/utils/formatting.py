@@ -40,10 +40,6 @@ def timeformat(timeobject, timeformat):
         return to_UNIXtime(timeobject)
     elif timeformat == "iso":
         return to_ISO8601(timeobject)
-    elif timeformat == "date":
-        return to_date(timeobject)
-    else:
-        raise ValueError("Invalid value for timeformat parameter")
 
 
 def to_date(timeobject):
@@ -67,11 +63,11 @@ def to_date(timeobject):
     elif isinstance(timeobject, datetime):
         return timeobject.replace(microsecond=0)
     elif isinstance(timeobject, str):
-        return datetime.fromisoformat(timeobject)
-    else:
         raise TypeError('The time value must be expressed either by an int ' \
                          'UNIX time, a datetime.datetime object or an ' \
                          'ISO8601-formatted string')
+    else:
+        return datetime.fromisoformat(timeobject)
 
 
 def to_ISO8601(timeobject):
