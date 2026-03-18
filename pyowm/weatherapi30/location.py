@@ -48,8 +48,6 @@ class Location:
         :returns: a ``pyowm.utils.geo.Point`` instance
 
         """
-        if self.lon is None or self.lat is None:
-            return None
         return geo.Point(self.lon, self.lat)
 
     @classmethod
@@ -83,11 +81,6 @@ class Location:
             else:
                 lon = 0.0
             lat = data['station']['coord'].get('lat', 0.0)
-        elif 'lat' in the_dict and 'lon' in the_dict:
-            lat = the_dict['lat']
-            lon = the_dict['lon']
-        else:
-            raise KeyError("Impossible to read geographical coordinates from JSON")
         if 'country' in data:
             country = data['country']
         return Location(name, lon, lat, ID, country)
