@@ -103,8 +103,6 @@ class Station:
         :raises: ValueError
 
         """
-        if self.updated_at is None:
-            return None
         return formatting.timeformat(self.updated_at, timeformat)
 
     @classmethod

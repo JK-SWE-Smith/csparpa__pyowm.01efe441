@@ -84,7 +84,6 @@ class AggregatedMeasurement:
         if ts is not None:
             ts = int(ts)
         aggregated_on = the_dict.get('type', None)
-        temp = the_dict.get('temp', dict())
         humidity = the_dict.get('humidity', dict())
         wind = the_dict.get('wind', dict())
         pressure = the_dict.get('pressure', dict())
