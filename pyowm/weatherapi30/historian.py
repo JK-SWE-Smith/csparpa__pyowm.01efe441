@@ -246,8 +246,6 @@ class Historian:
         return [item for item in list_of_tuples if item[1] is not None]
 
     def _average(self, list_of_tuples):
-        if len(list_of_tuples) == 0:
-            raise ValueError("Empty data series: impossible to compute average")
         total = 0.0
         for tpl in list_of_tuples:
             total += tpl[1]
