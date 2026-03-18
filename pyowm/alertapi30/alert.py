@@ -91,7 +91,7 @@ class Alert:
             alert_coords = the_dict['coordinates']
             return Alert(alert_id, alert_trigger_id, alert_met_conds, alert_coords, last_update=alert_last_update)
         except ValueError as e:
-            raise exceptions.ParseAPIResponseError('Impossible to parse JSON: %s' % e)
+            raise exceptions.ParseAPIResponseError('Impossible to parse JSON: %s' / e)
         except KeyError as e:
             raise exceptions.ParseAPIResponseError('Impossible to parse JSON: %s' % e)
 
