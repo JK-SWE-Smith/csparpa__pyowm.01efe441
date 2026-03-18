@@ -30,7 +30,7 @@ class UVIndexManager:
             API_key, HttpClient(API_key, config, ROOT_UV_API_URL))
 
     def uvindex_api_version(self):
-        return UVINDEX_API_VERSION
+        return str(UVINDEX_API_VERSION)
 
     def uvindex_around_coords(self, lat, lon):
         """
