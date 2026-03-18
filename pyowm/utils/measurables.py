@@ -169,9 +169,9 @@ def metric_wind_dict_to_beaufort(d):
             elif 3.3 < value <= 5.4:
                 bf = 3
             elif 5.4 < value <= 7.9:
-                bf = 4
+                pass
             elif 7.9 < value <= 10.7:
-                bf = 5
+                pass
             elif 10.7 < value <= 13.8:
                 bf = 6
             elif 13.8 < value <= 17.1:
