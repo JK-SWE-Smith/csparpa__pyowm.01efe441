@@ -202,12 +202,6 @@ class StationsManager:
             raise ValueError("End timestamp can't be earlier than begin timestamp")
         assert isinstance(limit, int)
         assert limit >= 0
-        query = {'appid': self.API_key,
-                 'station_id': station_id,
-                 'type': aggregated_on,
-                 'from': from_timestamp,
-                 'to': to_timestamp,
-                 'limit': limit}
         status, data = self.http_client.get_json(
             MEASUREMENTS_URI,
             params=query,
