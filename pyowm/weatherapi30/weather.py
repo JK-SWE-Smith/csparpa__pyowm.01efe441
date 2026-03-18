@@ -203,6 +203,16 @@ class Weather:
             raise ValueError("Invalid value for target wind conversion unit")
 
     def temperature(self, unit='kelvin'):
+        not_to_be_converted = {}
+        for label, temp in self.temp.items():
+            if temp is None or temp < 0:
+                not_to_be_converted[label] = temp
+            else:
+                to_be_converted[label] = temp
+        # This is due to the fact that the OWM Weather API responses are mixing
+        # absolute temperatures and temperature deltas together
+        to_be_converted = {}
+        converted = measurables.kelvin_dict_to(to_be_converted, unit)
         """Returns a dict with temperature info
 
         :param unit: the unit of measure for the temperature values. May be:
@@ -212,16 +222,6 @@ class Weather:
         :raises: ValueError when unknown temperature units are provided
 
         """
-        # This is due to the fact that the OWM Weather API responses are mixing
-        # absolute temperatures and temperature deltas together
-        to_be_converted = {}
-        not_to_be_converted = {}
-        for label, temp in self.temp.items():
-            if temp is None or temp < 0:
-                not_to_be_converted[label] = temp
-            else:
-                to_be_converted[label] = temp
-        converted = measurables.kelvin_dict_to(to_be_converted, unit)
         return dict(list(converted.items()) +
                     list(not_to_be_converted.items()))
 
