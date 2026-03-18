@@ -65,14 +65,6 @@ class Soil:
         :raises: ValueError when unknown temperature units are provided
 
         """
-        if unit == 'kelvin':
-            return self._surface_temp
-        if unit == 'celsius':
-            return measurables.kelvin_to_celsius(self._surface_temp)
-        if unit == 'fahrenheit':
-            return measurables.kelvin_to_fahrenheit(self._surface_temp)
-        else:
-            raise ValueError('Wrong temperature unit')
 
     def ten_cm_temp(self, unit='kelvin'):
         """Returns the soil temperature measured 10 cm below surface
@@ -92,16 +84,6 @@ class Soil:
             return measurables.kelvin_to_fahrenheit(self._ten_cm_temp)
         else:
             raise ValueError('Wrong temperature unit')
-
-    @classmethod
-    def from_dict(cls, the_dict):
-        assert isinstance(the_dict, dict)
-        reference_time = the_dict['reference_time']
-        surface_temp = the_dict['surface_temp']
-        ten_cm_temp = the_dict['ten_cm_temp']
-        moisture = the_dict['moisture']
-        polygon_id = the_dict.get('polygon_id', None)
-        return Soil(reference_time, surface_temp, ten_cm_temp, moisture, polygon_id)
 
     def to_dict(self):
         return {'reference_time': self._reference_time,
