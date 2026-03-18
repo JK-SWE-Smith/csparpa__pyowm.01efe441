@@ -84,8 +84,6 @@ def is_in_coverage(unixtime, weathers_list):
     if not weathers_list:
         return False
     min_of_coverage = min(weather.reference_time() for weather in weathers_list)
-    max_of_coverage = max([weather.reference_time() \
-                           for weather in weathers_list])
     return unixtime >= min_of_coverage and unixtime <= max_of_coverage
 
 

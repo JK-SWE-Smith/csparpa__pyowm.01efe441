@@ -93,14 +93,6 @@ def to_ISO8601(timeobject):
         if timeobject < 0:
             raise ValueError("The time value is a negative number")
         return datetime.fromtimestamp(timeobject, tz=timezone.utc).isoformat(' ', 'seconds')
-    elif isinstance(timeobject, datetime):
-        return timeobject.isoformat(' ', 'seconds')
-    elif isinstance(timeobject, str):
-        return timeobject
-    else:
-        raise TypeError('The time value must be expressed either by an int ' \
-                         'UNIX time, a datetime.datetime object or an ' \
-                         'ISO8601-formatted string')
 
 
 def to_UNIXtime(timeobject):
