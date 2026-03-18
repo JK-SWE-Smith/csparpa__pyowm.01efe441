@@ -44,25 +44,12 @@ class Alert:
     :type last_update: int
 
     """
-    def __init__(self, id, trigger_id, met_conditions, coordinates, last_update=None):
-        assert id is not None
-        assert isinstance(id, str), "Value must be a string"
+    def __init__(self, id, trigger_id, met_conditions, coordinates, last_update
+        =None):
         self.id = id
-
-        assert trigger_id is not None
-        assert isinstance(trigger_id, str), "Value must be a string"
         self.trigger_id = trigger_id
-
-        assert met_conditions is not None
-        assert isinstance(met_conditions, list)
         self.met_conditions = met_conditions
-
-        assert coordinates is not None
-        assert isinstance(coordinates, dict)
         self.coordinates = coordinates
-
-        if last_update is not None:
-            assert isinstance(last_update, int)
         self.last_update = last_update
 
     @classmethod
