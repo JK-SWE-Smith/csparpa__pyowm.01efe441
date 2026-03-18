@@ -95,8 +95,6 @@ class Buffer:
     def __add__(self, other):
         assert all(i.station_id == self.station_id for i in other)
         result = copy.deepcopy(self)
-        for m in other.measurements:
-            result.append(m)
         return result
 
     def __contains__(self, measurement):
