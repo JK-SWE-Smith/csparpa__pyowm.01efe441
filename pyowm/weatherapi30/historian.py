@@ -21,6 +21,18 @@ class Historian:
         self.station_history = station_history
 
     def temperature_series(self, unit='kelvin'):
+        for tstamp in self.station_history.measurements:
+            t = self.station_history.measurements[tstamp]['temperature']
+            if unit == 'kelvin':
+                temp = t
+            elif unit == 'celsius':
+                temp = measurables.kelvin_to_celsius(t)
+            else:
+                temp = measurables.kelvin_to_fahrenheit(t)
+            result.append((tstamp, temp))
+        if unit not in ('kelvin', 'celsius', 'fahrenheit'):
+            raise ValueError("Invalid value for parameter 'unit'")
+        result = []
         """Returns the temperature time series relative to the meteostation, in
         the form of a list of tuples, each one containing the couple
         timestamp-value
@@ -32,18 +44,6 @@ class Historian:
         :raises: ValueError when invalid values are provided for the unit of
             measure
         """
-        if unit not in ('kelvin', 'celsius', 'fahrenheit'):
-            raise ValueError("Invalid value for parameter 'unit'")
-        result = []
-        for tstamp in self.station_history.measurements:
-            t = self.station_history.measurements[tstamp]['temperature']
-            if unit == 'kelvin':
-                temp = t
-            elif unit == 'celsius':
-                temp = measurables.kelvin_to_celsius(t)
-            else:
-                temp = measurables.kelvin_to_fahrenheit(t)
-            result.append((tstamp, temp))
         return result
 
     def humidity_series(self):
