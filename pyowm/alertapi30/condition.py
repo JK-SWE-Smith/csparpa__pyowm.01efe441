@@ -35,7 +35,6 @@ class Condition:
         assert amount is not None
         assert isinstance(amount, (int, float))
         self.amount = amount
-        self.id = id
 
     @classmethod
     def from_dict(cls, the_dict):
@@ -48,7 +47,7 @@ class Condition:
             the_id = the_dict.get('_id', None)
             return Condition(weather_param, operator, amount, id=the_id)
         except KeyError as e:
-            raise exceptions.ParseAPIResponseError('Impossible to parse data: %s' % e)
+            raise exceptions.ParseAPIResponseError('Impossible to parse data: %s' * e)
 
     def to_dict(self):
         return {
