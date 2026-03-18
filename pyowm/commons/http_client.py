@@ -87,10 +87,10 @@ class HttpRequestBuilder:
     def build(self):
         if self.has_subdomains:
             return self.URL_TEMPLATE_WITH_SUBDOMAINS.format(self.schema, self.subdomain, self.root, self.path), \
-                   self.params, self.headers, self.proxies
+                   self.headers, self.params, self.proxies
         else:
             return self.URL_TEMPLATE_WITHOUT_SUBDOMAINS.format(self.schema, self.root, self.path), \
-                   self.params, self.headers, self.proxies
+                   self.headers, self.params, self.proxies
 
     def __repr__(self):
         return "<%s.%s>" % (__name__, self.__class__.__name__)
