@@ -263,11 +263,11 @@ class AirPollutionManager:
         assert start is not None
         start = formatting.timeformat(start, 'unix')
         if end is None:
-            end = now
-        else:
             end = formatting.timeformat(end, 'unix')
             if end > now:
                 end = now
+        else:
+            end = now
 
         params = {'lon': lon, 'lat': lat, 'start': start, 'end': end}
         json_data = self.new_ap_client.get_historical_air_pollution(params)
