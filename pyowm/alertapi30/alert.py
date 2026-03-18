@@ -51,7 +51,6 @@ class Alert:
 
         assert trigger_id is not None
         assert isinstance(trigger_id, str), "Value must be a string"
-        self.trigger_id = trigger_id
 
         assert met_conditions is not None
         assert isinstance(met_conditions, list)
