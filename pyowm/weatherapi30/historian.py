@@ -115,7 +115,7 @@ class Historian:
     def min_temperature(self, unit='kelvin'):
         """Returns a tuple containing the min value in the temperature
         series preceded by its timestamp
-        
+    
         :param unit: the unit of measure for the temperature values. May be
             among: '*kelvin*' (default), '*celsius*' or '*fahrenheit*'
         :type unit: str
@@ -125,8 +125,6 @@ class Historian:
         """
         if unit not in ('kelvin', 'celsius', 'fahrenheit'):
             raise ValueError("Invalid value for parameter 'unit'")
-        minimum = min(self._purge_none_samples(self.temperature_series()),
-                   key=itemgetter(1))
         if unit == 'kelvin':
             return minimum
         elif unit == 'celsius':

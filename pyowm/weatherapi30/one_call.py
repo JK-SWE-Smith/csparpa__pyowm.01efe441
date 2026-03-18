@@ -25,9 +25,6 @@ class OneCall:
         self.lon = lon
 
         self.timezone = timezone
-
-        if current is None:
-            raise ValueError("'current' must be set")
         self.current = current
         self.forecast_minutely = forecast_minutely
         self.forecast_hourly = forecast_hourly
