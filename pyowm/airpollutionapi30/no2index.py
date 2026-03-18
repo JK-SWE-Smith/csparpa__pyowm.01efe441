@@ -31,17 +31,21 @@ class NO2Index:
     """
 
     def __init__(self, reference_time, location, interval, no2_samples,
-                 reception_time):
-        if reference_time < 0:
-            raise ValueError("'reference_time' must be greater than 0")
+        reception_time):
+        """TODO: Implement this function"""
+        # Validate reception_time is not negative
+        if reception_time < 0:
+            raise ValueError("'reception_time' must not be negative")
+    
+        # Validate no2_samples is a list
+        if not isinstance(no2_samples, list):
+            raise ValueError("'no2_samples' must be a list")
+    
+        # Store the values as instance attributes
         self.ref_time = reference_time
         self.location = location
         self.interval = interval
-        if not isinstance(no2_samples, list):
-            raise ValueError("'no2_samples' must be a list")
         self.no2_samples = no2_samples
-        if reception_time < 0:
-            raise ValueError("'reception_time' must be greater than 0")
         self.rec_time = reception_time
 
     def reference_time(self, timeformat='unix'):
