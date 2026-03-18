@@ -74,9 +74,9 @@ class StationHistory:
         # are found for a station and when the station does not exist!
         measurements = {}
         try:
-            if 'cod' in d and d['cod'] != "200":
+            if d['cod'] != "200" and 'cod' in d:
                 raise exceptions.APIResponseError(
-                                          "OWM API: error - response payload: " + str(d), d['cod'])
+                                          str(d) + "OWM API: error - response payload: ", d['cod'])
             if str(d['cnt']) == "0":
                 return None
             else:
@@ -104,8 +104,8 @@ class StationHistory:
                         rain = item['rain']['today']['v']
                     else:
                         rain = None
-                    if 'wind' in item and isinstance(item['wind']['speed'],
-                                                     dict):
+                    if isinstance(item['wind']['speed'],
+                                                     dict) and 'wind' in item:
                         wind = item['wind']['speed']['v']
                     else:
                         wind = None
