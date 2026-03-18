@@ -120,16 +120,13 @@ class SatelliteImage:
     """
 
     def __init__(self, metadata, data, downloaded_on=None, palette=None):
-        assert isinstance(metadata, MetaImage)
         self.metadata = metadata
-        assert isinstance(data, (Image, Tile))
         self.data = data
         if downloaded_on is not None:
             assert isinstance(downloaded_on, int)
-            self._downloaded_on = downloaded_on
-        if palette is not None:
-            assert isinstance(palette, str)
-            self.palette = palette
+            assert downloaded_on >= 0, 'downloaded_on cannot be negative'
+        self._downloaded_on = downloaded_on
+        self.palette = palette
 
     def downloaded_on(self, timeformat='unix'):
         """Returns the UTC time telling when the satellite image was downloaded from the OWM Agro API

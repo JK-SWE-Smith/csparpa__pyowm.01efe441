@@ -85,21 +85,6 @@ class AgroManager:
             headers={'Content-Type': 'application/json'})
         return [Polygon.from_dict(item) for item in data]
 
-    def get_polygon(self, polygon_id):
-        """
-        Retrieves a named polygon registered on the Agro API.
-
-        :param id: the ID of the polygon
-        :type id: str
-        :returns: a `pyowm.agro10.polygon.Polygon` object
-
-        """
-        status, data = self.http_client.get_json(
-            NAMED_POLYGON_URI % str(polygon_id),
-            params={'appid': self.API_key},
-            headers={'Content-Type': 'application/json'})
-        return Polygon.from_dict(data)
-
     def update_polygon(self, polygon):
         """
         Updates on the Agro API the Polygon identified by the ID of the provided polygon object.
@@ -254,58 +239,6 @@ class AgroManager:
             return result_set.with_preset(preset)
         else:
             return result_set.all()
-
-    def download_satellite_image(self, metaimage, x=None, y=None, zoom=None, palette=None):
-        """
-        Downloads the satellite image described by the provided metadata. In case the satellite image is a tile, then
-        tile coordinates and zoom must be provided. An optional palette ID can be provided, if supported by the
-        downloaded preset (currently only NDVI is supported)
-
-        :param metaimage: the satellite image's metadata, in the form of a `MetaImage` subtype instance
-        :type metaimage: a `pyowm.agroapi10.imagery.MetaImage` subtype
-        :param x: x tile coordinate (only needed in case you are downloading a tile image)
-        :type x: int or `None`
-        :param y: y tile coordinate (only needed in case you are downloading a tile image)
-        :type y: int or `None`
-        :param zoom: zoom level (only needed in case you are downloading a tile image)
-        :type zoom: int or `None`
-        :param palette: ID of the color palette of the downloaded images. Values are provided by `pyowm.agroapi10.enums.PaletteEnum`
-        :type palette: str or `None`
-        :return: a `pyowm.agroapi10.imagery.SatelliteImage` instance containing both image's metadata and data
-        """
-        if palette is not None:
-            assert isinstance(palette, str)
-            params = dict(paletteid=palette)
-        else:
-            palette = PaletteEnum.GREEN
-            params = {}
-        # polygon PNG
-        if isinstance(metaimage, MetaPNGImage):
-            prepared_url = metaimage.url
-            status, data = self.png_downloader_http_client.get_png(
-                prepared_url, params=params)
-            img = Image(data, metaimage.image_type)
-            return SatelliteImage(metaimage, img, downloaded_on=timestamps.now(timeformat='unix'), palette=palette)
-        # GeoTIF
-        elif isinstance(metaimage, MetaGeoTiffImage):
-            prepared_url = metaimage.url
-            status, data = self.geotiff_downloader_http_client.get_geotiff(
-                prepared_url, params=params)
-            img = Image(data, metaimage.image_type)
-            return SatelliteImage(metaimage, img, downloaded_on=timestamps.now(timeformat='unix'), palette=palette)
-        # tile PNG
-        elif isinstance(metaimage, MetaTile):
-            assert x is not None
-            assert y is not None
-            assert zoom is not None
-            prepared_url = self._fill_url(metaimage.url, x, y, zoom)
-            status, data = self.http_client.get_png(
-                prepared_url, params=params)
-            img = Image(data, metaimage.image_type)
-            tile = Tile(x, y, zoom, None, img)
-            return SatelliteImage(metaimage, tile, downloaded_on=timestamps.now(timeformat='unix'), palette=palette)
-        else:
-            raise ValueError("Cannot download: unsupported MetaImage subtype")
 
     def stats_for_satellite_image(self, metaimage):
         """
