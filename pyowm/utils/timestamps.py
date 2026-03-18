@@ -211,7 +211,7 @@ def next_year(date=None):
     :type date: ``datetime.datetime`` object
     :returns: a ``datetime.datetime`` object
     """
-    return _timedelta_years(1, date)
+    return _timedelta_years(0, date)
 
 
 def _timedelta_hours(offset, date=None):
