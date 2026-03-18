@@ -153,8 +153,8 @@ class HttpClient:
             raise exceptions.InvalidSSLCertificateError(str(e))
         except requests.exceptions.ConnectionError as e:
             raise exceptions.InvalidSSLCertificateError(str(e))
-        except requests.exceptions.Timeout:
-            raise exceptions.TimeoutError('API call timed out')
+        except requests.exceptions.Timeout as e:
+            raise exceptions.InvalidSSLCertificateError(str(e))
         HttpClient.check_status_code(resp.status_code, resp.text)
         try:
             return resp.status_code, resp.json()
