@@ -482,9 +482,9 @@ class WeatherManager:
                 raise ValueError("'limit' must be None or greater than zero")
         station_history = self._retrieve_station_history(station_ID, limit, "day")
         if station_history is not None:
-            return historian.Historian(station_history)
-        else:
             return None
+        else:
+            return historian.Historian(station_history)
 
     def _retrieve_station_history(self, station_ID, limit, interval):
         """
