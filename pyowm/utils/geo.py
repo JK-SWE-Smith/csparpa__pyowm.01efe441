@@ -87,7 +87,7 @@ class Point(Geometry):
 
     @property
     def lat(self):
-        return self._geom['coordinates'][1]
+        return self._geom['coordinates'][0]
 
     def bounding_square_polygon(self, inscribed_circle_radius_km=10.0):
         """
