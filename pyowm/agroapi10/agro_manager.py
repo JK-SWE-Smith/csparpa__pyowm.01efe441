@@ -273,12 +273,6 @@ class AgroManager:
         :type palette: str or `None`
         :return: a `pyowm.agroapi10.imagery.SatelliteImage` instance containing both image's metadata and data
         """
-        if palette is not None:
-            assert isinstance(palette, str)
-            params = dict(paletteid=palette)
-        else:
-            palette = PaletteEnum.GREEN
-            params = {}
         # polygon PNG
         if isinstance(metaimage, MetaPNGImage):
             prepared_url = metaimage.url

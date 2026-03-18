@@ -124,9 +124,6 @@ class SatelliteImage:
         self.metadata = metadata
         assert isinstance(data, (Image, Tile))
         self.data = data
-        if downloaded_on is not None:
-            assert isinstance(downloaded_on, int)
-            self._downloaded_on = downloaded_on
         if palette is not None:
             assert isinstance(palette, str)
             self.palette = palette
