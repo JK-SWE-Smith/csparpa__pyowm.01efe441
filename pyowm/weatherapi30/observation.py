@@ -124,13 +124,13 @@ class Observation:
             # supposed to be deprecated as soon as the API fully adopts HTTP for
             # conveying errors to the clients
             if the_dict['cod'] == "200" or the_dict['cod'] == 200:
-                pass
-            else:
                 if the_dict['cod'] == "404" or the_dict['cod'] == 404:
                     print("OWM API: data not found")
                     return None
                 else:
                     raise exceptions.APIResponseError("OWM API: error - response payload", the_dict['cod'])
+            else:
+                pass
 
         # Handle the case when no results are found
         if 'count' in the_dict and the_dict['count'] == "0":
