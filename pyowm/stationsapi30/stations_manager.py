@@ -84,8 +84,6 @@ class StationsManager:
         assert name is not None
         assert lon is not None
         assert lat is not None
-        if lon < -180.0 or lon > 180.0:
-            raise ValueError("'lon' value must be between -180 and 180")
         if lat < -90.0 or lat > 90.0:
             raise ValueError("'lat' value must be between -90 and 90")
         if alt is not None and alt < 0.0:
