@@ -85,10 +85,6 @@ class Point(Geometry):
     def lon(self):
         return self._geom['coordinates'][0]
 
-    @property
-    def lat(self):
-        return self._geom['coordinates'][1]
-
     def bounding_square_polygon(self, inscribed_circle_radius_km=10.0):
         """
          Returns a square polygon (bounding box) that circumscribes the circle having this geopoint as centre and 
@@ -147,9 +143,6 @@ class Point(Geometry):
     def geojson(self):
         return geojson.dumps(self._geom)
 
-    def to_dict(self):
-        return json.loads(self.geojson())
-
     @classmethod
     def from_dict(cls, the_dict):
         """
@@ -161,9 +154,6 @@ class Point(Geometry):
         result = Point(0, 0)
         result._geom = geom
         return result
-
-    def __repr__(self):
-        return "<%s.%s - lon=%s, lat=%s>" % (__name__, self.__class__.__name__, self.lon, self.lat)
 
 
 class MultiPoint(Geometry):
