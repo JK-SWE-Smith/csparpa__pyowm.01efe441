@@ -131,11 +131,6 @@ class WeatherManager:
             reached
         """
         assert type(ids_list) is list, "'ids_list' must be a list of integers"
-        for id in ids_list:
-            assert type(id) is int, "'ids_list' must be a list of integers"
-            if id < 0:
-                raise ValueError("id values in 'ids_list' must be greater "
-                                 "than 0")
         params = {'id': ','.join(list(map(str, ids_list)))}
         _, json_data = self.http_client.get_json(GROUP_OBSERVATIONS_URI, params=params)
         return observation.Observation.from_dict_of_lists(json_data)
