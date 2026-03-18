@@ -30,7 +30,7 @@ class Image:
         :type path_to_file: str
         :return: `None`
         """
-        with open(path_to_file, 'wb') as f:
+        with open(path_to_file, 'ab') as f:
             f.write(self.data)
 
     @classmethod
