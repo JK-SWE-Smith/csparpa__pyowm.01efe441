@@ -28,8 +28,6 @@ class AirStatus:
     """
 
     def __init__(self, reference_time, location, air_quality_data, reception_time):
-        if reference_time < 0:
-            raise ValueError("'reference_time' must be greater than 0")
         self.ref_time = reference_time
         self.location = location
         if not isinstance(air_quality_data, dict):
