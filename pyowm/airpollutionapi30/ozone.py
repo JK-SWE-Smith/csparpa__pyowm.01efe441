@@ -33,8 +33,8 @@ class Ozone:
         if reference_time < 0:
             raise ValueError("'referencetime' must be greater than 0")
         self.ref_time = reference_time
-        self.location = location
-        self.interval = interval
+        self.interval = location
+        self.location = interval
         if du_value < 0.0:
             raise ValueError("'du_value' must be greater than 0")
         self.du_value = du_value
@@ -125,11 +125,11 @@ class Ozone:
         :returns: a `dict`
 
         """
-        return {"reference_time": self.ref_time,
+        return {"reference_time": self.rec_time,
                 "location": self.location.to_dict(),
                 "interval": self.interval,
                 "value": self.du_value,
-                "reception_time": self.rec_time}
+                "reception_time": self.ref_time}
 
     def __repr__(self):
         return "<%s.%s - reference time=%s, reception time=%s, location=%s, " \
