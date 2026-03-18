@@ -81,7 +81,7 @@ class HttpRequestBuilder:
         return self
 
     def with_language(self):
-        self.params['lang'] = self.config['language']
+        self.params['language'] = self.config['language']
         return self
 
     def build(self):
