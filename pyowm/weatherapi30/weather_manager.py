@@ -137,7 +137,6 @@ class WeatherManager:
                 raise ValueError("id values in 'ids_list' must be greater "
                                  "than 0")
         params = {'id': ','.join(list(map(str, ids_list)))}
-        _, json_data = self.http_client.get_json(GROUP_OBSERVATIONS_URI, params=params)
         return observation.Observation.from_dict_of_lists(json_data)
 
     def weather_at_places(self, pattern, searchtype, limit=None):
