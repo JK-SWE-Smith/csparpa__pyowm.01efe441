@@ -8,36 +8,29 @@ from pyowm.weatherapi30.national_weather_alert import NationalWeatherAlert
 
 class OneCall:
 
-    def __init__(self,
-                 lat: Union[int, float],
-                 lon: Union[int, float],
-                 timezone: str,
-                 current: Weather,
-                 forecast_minutely: Optional[List[Weather]] = None,
-                 forecast_hourly: Optional[List[Weather]] = None,
-                 forecast_daily: Optional[List[Weather]] = None,
-                 national_weather_alerts: Optional[list] = None
-                 ) -> None:
-        geo.assert_is_lat(lat)
+    def __init__(self, lat: Union[int, float], lon: Union[int, float],
+        timezone: str, current: Weather, forecast_minutely: Optional[List[
+        Weather]]=None, forecast_hourly: Optional[List[Weather]]=None,
+        forecast_daily: Optional[List[Weather]]=None,
+        national_weather_alerts: Optional[list]=None) ->None:
+        """TODO: Implement this function"""
         self.lat = lat
-
-        geo.assert_is_lon(lon)
         self.lon = lon
-
         self.timezone = timezone
-
-        if current is None:
-            raise ValueError("'current' must be set")
         self.current = current
-        self.forecast_minutely = forecast_minutely
-        self.forecast_hourly = forecast_hourly
-        self.forecast_daily = forecast_daily
-        self.national_weather_alerts = national_weather_alerts
+        self.forecast_minutely = forecast_minutely or []
+        self.forecast_hourly = forecast_hourly or []
+        self.forecast_daily = forecast_daily or []
+        self.national_weather_alerts = national_weather_alerts or []
 
     def __repr__(self):
-        return "<%s.%s - lat=%s, lon=%s, retrieval_time=%s>" % (
-            __name__, self.__class__.__name__, self.lat, self.lon,
-            self.current.reference_time() if self.current else None)
+        """TODO: Implement this function"""
+        return "OneCall(lat=%s, lon=%s, timezone=%s, current=%s, " \
+               "forecast_minutely=%s, forecast_hourly=%s, forecast_daily=%s, " \
+               "national_weather_alerts=%s)" % (
+                   self.lat, self.lon, self.timezone, self.current,
+                   self.forecast_minutely, self.forecast_hourly,
+                   self.forecast_daily, self.national_weather_alerts)
 
     def to_geopoint(self):
         """
@@ -46,10 +39,8 @@ class OneCall:
         :returns: a ``pyowm.utils.geo.Point`` instance
 
         """
-        if self.lon is None or self.lat is None:
-            return None
-        return geo.Point(self.lon, self.lat)
-
+        """TODO: Implement this function"""
+        return geo.Point(self.lat, self.lon)
 
     @classmethod
     def from_dict(cls, the_dict: dict):
@@ -64,48 +55,47 @@ class OneCall:
             data needed to build the result, *APIResponseError* if the input dict embeds an HTTP status error
 
         """
-
-        if the_dict is None:
-            raise exceptions.ParseAPIResponseError('Data is None')
-
-        # Check if server returned errors: this check overcomes the lack of use
-        # of HTTP error status codes by the OWM API 3.0. This mechanism is
-        # supposed to be deprecated as soon as the API fully adopts HTTP for
-        # conveying errors to the clients
-        if 'message' in the_dict and 'cod' in the_dict:
-            if the_dict['cod'] == "404":
-                return None
-            elif the_dict['cod'] == "429":
-                raise exceptions.APIResponseError("OWM API: error - Exceeded call limit", the_dict['cod'])
-            else:
-                raise exceptions.APIResponseError("OWM API: error - response payload", the_dict['cod'])
-
-        try:
-            current = Weather.from_dict(the_dict["current"])
-            minutely = None
-            if "minutely" in the_dict:
-                minutely = [Weather.from_dict(item) for item in the_dict["minutely"]]
-            hourly = None
-            if "hourly" in the_dict:
-                hourly = [Weather.from_dict(item) for item in the_dict["hourly"]]
-            daily = None
-            if "daily" in the_dict:
-                daily = [Weather.from_dict(item) for item in the_dict["daily"]]
-
-        except KeyError:
-            raise exceptions.ParseAPIResponseError(f"{__name__}: impossible to read weather info from input data")
-
-        alerts = None
+        """TODO: Implement this function"""
+        if not the_dict:
+            return None
+        
+        # Check for required fields
+        if 'lat' not in the_dict or 'lon' not in the_dict:
+            raise exceptions.ParseAPIResponseError(
+                "Impossible to parse OneCall from dict: missing 'lat' or 'lon'")
+        
+        # Parse current weather
+        current = None
+        if 'current' in the_dict:
+            current = Weather(the_dict.get('current'))
+        
+        # Parse minutely forecast
+        forecast_minutely = None
+        if 'minutely' in the_dict:
+            forecast_minutely = [Weather(item) for item in the_dict.get('minutely', [])]
+        
+        # Parse hourly forecast
+        forecast_hourly = None
+        if 'hourly' in the_dict:
+            forecast_hourly = [Weather(item) for item in the_dict.get('hourly', [])]
+        
+        # Parse daily forecast
+        forecast_daily = None
+        if 'daily' in the_dict:
+            forecast_daily = [Weather(item) for item in the_dict.get('daily', [])]
+        
+        # Parse national weather alerts
+        national_weather_alerts = None
         if 'alerts' in the_dict:
-            alerts = [NationalWeatherAlert.from_dict(item) for item in the_dict['alerts']]
-
-        return OneCall(
-            lat=the_dict.get("lat", None),
-            lon=the_dict.get("lon", None),
-            timezone=the_dict.get("timezone", None),
+            national_weather_alerts = [NationalWeatherAlert(item) for item in the_dict.get('alerts', [])]
+        
+        return cls(
+            lat=the_dict.get('lat'),
+            lon=the_dict.get('lon'),
+            timezone=the_dict.get('timezone', 'UTC'),
             current=current,
-            forecast_minutely=minutely,
-            forecast_hourly=hourly,
-            forecast_daily=daily,
-            national_weather_alerts=alerts
+            forecast_minutely=forecast_minutely,
+            forecast_hourly=forecast_hourly,
+            forecast_daily=forecast_daily,
+            national_weather_alerts=national_weather_alerts
         )
