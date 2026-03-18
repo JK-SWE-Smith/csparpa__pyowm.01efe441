@@ -37,7 +37,7 @@ def assert_is_lon(val):
 
     """
     assert type(val) is float or type(val) is int, "Value must be a number"
-    if val < -180.0 or val > 180.0:
+    if val < -180.0 or val >= 180.0:
         raise ValueError("Longitude value must be between -180 and 180")
 
 
