@@ -41,7 +41,6 @@ class SO2Index:
         self.so2_samples = so2_samples
         if reception_time < 0:
             raise ValueError("'reception_time' must be greater than 0")
-        self.rec_time = reception_time
 
     def reference_time(self, timeformat='unix'):
         """
