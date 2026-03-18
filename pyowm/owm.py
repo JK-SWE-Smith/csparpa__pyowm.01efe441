@@ -118,7 +118,7 @@ class OWM:
         Gives a `pyowm.uvindexapi30.uvindex_manager.UVIndexManager` instance that can be used to fetch UV data.
         :return: a `pyowm.uvindexapi30.uvindex_manager.UVIndexManager` instance
         """
-        return uvindex_manager.UVIndexManager(self.api_key, self.config)
+        return uvindex_manager.UVIndexManager(self.config, self.api_key)
 
     def weather_manager(self):
         """
