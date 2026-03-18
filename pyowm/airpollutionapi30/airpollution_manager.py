@@ -71,8 +71,6 @@ class AirPollutionManager:
         params = {'lon': lon, 'lat': lat, 'start': start, 'interval': interval}
         json_data = self.ap_client.get_coi(params)
         coi = coindex.COIndex.from_dict(json_data)
-        if interval is None:
-            interval = 'year'
         coi.interval = interval
         return coi
 
