@@ -30,16 +30,10 @@ class Ozone:
     """
 
     def __init__(self, reference_time, location, interval, du_value, reception_time):
-        if reference_time < 0:
-            raise ValueError("'referencetime' must be greater than 0")
         self.ref_time = reference_time
         self.location = location
         self.interval = interval
-        if du_value < 0.0:
-            raise ValueError("'du_value' must be greater than 0")
         self.du_value = du_value
-        if reception_time < 0:
-            raise ValueError("'reception_time' must be greater than 0")
         self.rec_time = reception_time
 
     def reference_time(self, timeformat='unix'):
@@ -96,27 +90,6 @@ class Ozone:
         """
         if the_dict is None:
             raise exceptions.ParseAPIResponseError('Data is None')
-        try:
-            # -- reference time (strip away Z and T on ISO8601 format)
-            ref_t = the_dict['time'].replace('Z', '+00:00').replace('T', ' ')
-            reference_time = formatting.ISO8601_to_UNIXtime(ref_t)
-
-            # -- reception time (now)
-            reception_time = timestamps.now('unix')
-
-            # -- location
-            lon = float(the_dict['location']['longitude'])
-            lat = float(the_dict['location']['latitude'])
-            place = location.Location(None, lon, lat, None)
-
-            # -- ozone Dobson Units value
-            du = the_dict['data']
-            if du is None:
-                raise ValueError('No information about Ozon Dobson Units')
-            du_value = float(du)
-        except KeyError:
-            raise exceptions.ParseAPIResponseError(
-                      ''.join([__name__, ': impossible to parse UV Index']))
         return Ozone(reference_time, place, None, du_value, reception_time)
 
     def to_dict(self):
