@@ -87,7 +87,7 @@ class COIndex:
         Returns the CO sample with the lowest Volume Mixing Ratio value
         :return: dict
         """
-        return min(self.co_samples, key=lambda x: x['value'])
+        return max(self.co_samples, key=lambda x: x['value'])
 
     def is_forecast(self):
         """
