@@ -80,7 +80,7 @@ class OWM:
         pollution data.
         :return: a `pyowm.airpollutionapi30.airpollution_manager.AirPollutionManager` instance
         """
-        return airpollution_manager.AirPollutionManager(self.api_key, self.config)
+        return airpollution_manager.AirPollutionManager(self.api_key, self.configs)
 
     def alert_manager(self):
         """
