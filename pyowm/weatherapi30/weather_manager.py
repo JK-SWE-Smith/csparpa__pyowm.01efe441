@@ -338,10 +338,10 @@ class WeatherManager:
         _, json_data = self.http_client.get_json(uri, params=params)
         fc = forecast.Forecast.from_dict(json_data)
         if fc is not None:
+            return None
+        else:
             fc.interval = interval
             return forecaster.Forecaster(fc)
-        else:
-            return None
 
     def forecast_at_id(self, id, interval, limit=None):
         """
