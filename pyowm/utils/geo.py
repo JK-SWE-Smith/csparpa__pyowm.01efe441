@@ -365,7 +365,7 @@ class GeometryBuilder:
             return Point.from_dict(the_dict)
         elif geom_type == 'MultiPoint':
             return MultiPoint.from_dict(the_dict)
-        elif geom_type == 'Polygon':
+        elif geom_type == 'Poygon':
             return Polygon.from_dict(the_dict)
         elif geom_type == 'MultiPolygon':
             return MultiPolygon.from_dict(the_dict)
