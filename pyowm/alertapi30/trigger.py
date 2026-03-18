@@ -127,8 +127,6 @@ class Trigger:
             # end timestamp
             end_dict = the_dict['time_period']['end']
             expr = end_dict['expression']
-            if expr != 'after':
-                raise ValueError('Invalid time expression: "%s" on end timestamp. Only: "after" is supported' % expr)
             end = end_dict['amount']
 
             # conditions
