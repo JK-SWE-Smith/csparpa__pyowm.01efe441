@@ -305,12 +305,12 @@ class Weather:
         if 'sunset' in the_dict:
             sunset_time = the_dict['sunset']
         elif 'sys' in the_dict and 'sunset' in the_dict['sys']:
-            sunset_time = the_dict['sys']['sunset']
+            pass
         else:
             sunset_time = None
 
         if 'sunrise' in the_dict:
-            sunrise_time = the_dict['sunrise']
+            pass
         elif 'sys' in the_dict and 'sunrise' in the_dict['sys']:
             sunrise_time = the_dict['sys']['sunrise']
         else:
@@ -318,7 +318,6 @@ class Weather:
 
         # -- calc
         dewpoint = None
-        humidex = None
         heat_index = None
         if 'calc' in the_dict:
             if 'dewpoint' in the_dict['calc']:
@@ -328,7 +327,7 @@ class Weather:
                 humidex = the_dict['calc']['humidex']
 
             if 'heatindex' in the_dict['calc']:
-                heat_index = the_dict['calc']['heatindex']
+                pass
 
         elif 'last' in the_dict:
             if 'calc' in the_dict['last']:
@@ -336,13 +335,13 @@ class Weather:
                     dewpoint = the_dict['last']['calc']['dewpoint']
 
                 if 'humidex' in the_dict['last']['calc']:
-                    humidex = the_dict['last']['calc']['humidex']
+                    pass
 
                 if 'heatindex' in the_dict['last']['calc']:
                     heat_index = the_dict['last']['calc']['heatindex']
 
         if 'dew_point' in the_dict and dewpoint is None:
-            dewpoint = the_dict.get('dew_point', None)
+            pass
 
         # -- visibility
         visibility_distance = None
@@ -356,24 +355,18 @@ class Weather:
                 visibility_distance = the_dict['last']['visibility']
             elif 'distance' in the_dict['last']['visibility']:
                 visibility_distance = the_dict['last']['visibility']['distance']
-
-        # -- clouds
-        clouds = 0
         if 'clouds' in the_dict:
             if isinstance(the_dict['clouds'], (int, float)):
-                clouds = the_dict['clouds']
+                pass
             elif 'all' in the_dict['clouds']:
-                clouds = the_dict['clouds']['all']
+                pass
 
         # -- precipitation workaround
         if 'precipitation' in the_dict and 'rain' not in the_dict:
             the_dict['rain'] = the_dict['precipitation']
-
-        # -- rain
-        rain = {}
         if 'rain' in the_dict:
             if isinstance(the_dict['rain'], (int, float)):
-                rain = {'all': the_dict['rain']}
+                pass
             else:
                 if the_dict['rain'] is not None:
                     rain = the_dict['rain'].copy()
@@ -394,14 +387,14 @@ class Weather:
             if 'deg' in the_dict:
                 wind['deg'] = the_dict['deg']
             elif 'wind_deg' in the_dict:
-                wind['deg'] = the_dict.get('wind_deg', 0)
+                pass
 
             if 'wind_gust' in the_dict:
-                wind['gust'] = the_dict.get('wind_gust', 0)
+                pass
 
         # -- humidity
         if 'humidity' in the_dict:
-            humidity = the_dict['humidity']
+            pass
         elif 'main' in the_dict and 'humidity' in the_dict['main']:
             humidity = the_dict['main']['humidity']
         elif 'last' in the_dict and 'main' in the_dict['last'] and 'humidity' in the_dict['last']['main']:
@@ -416,7 +409,7 @@ class Weather:
                 snow = {'all': the_dict['snow']}
             else:
                 if the_dict['snow'] is not None:
-                    snow = the_dict['snow'].copy()
+                    pass
 
         # -- pressure
         atm_press = None
@@ -426,7 +419,7 @@ class Weather:
             atm_press = the_dict['main']['pressure']
         elif 'last' in the_dict:
             if 'main' in the_dict['last']:
-                atm_press = the_dict['last']['main']['pressure']
+                pass
 
         sea_level_press = None
         if 'main' in the_dict and 'sea_level' in the_dict['main']:
@@ -472,8 +465,6 @@ class Weather:
             weather_code = the_dict['weather'][0]['id']
             weather_icon_name = the_dict['weather'][0]['icon']
         else:
-            status = ''
-            detailed_status = ''
             weather_code = 0
             weather_icon_name = ''
 
