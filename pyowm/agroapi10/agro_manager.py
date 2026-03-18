@@ -316,11 +316,12 @@ class AgroManager:
         :type metaimage: a `pyowm.agroapi10.imagery.MetaImage` subtype
         :return: dict
         """
-        if metaimage.preset not in [PresetEnum.EVI, PresetEnum.NDVI]:
-            raise ValueError("Unsupported image preset: should be EVI or NDVI")
-        if metaimage.stats_url is None:
-            raise ValueError("URL for image statistics is not defined")
-        status, data = self.http_client.get_json(metaimage.stats_url, params={})
+        assert metaimage is not None
+        image_id = metaimage.image_id
+        status, data = self.http_client.get_json(
+            "/image/%s/stats" % image_id,
+            params={'appid': self.API_key},
+            headers={'Content-Type': 'application/json'})
         return data
 
     # Utilities
