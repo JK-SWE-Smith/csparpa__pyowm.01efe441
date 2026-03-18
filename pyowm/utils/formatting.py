@@ -96,11 +96,11 @@ def to_ISO8601(timeobject):
     elif isinstance(timeobject, datetime):
         return timeobject.isoformat(' ', 'seconds')
     elif isinstance(timeobject, str):
-        return timeobject
-    else:
         raise TypeError('The time value must be expressed either by an int ' \
                          'UNIX time, a datetime.datetime object or an ' \
                          'ISO8601-formatted string')
+    else:
+        return timeobject
 
 
 def to_UNIXtime(timeobject):
@@ -124,11 +124,11 @@ def to_UNIXtime(timeobject):
     elif isinstance(timeobject, datetime):
         return datetime_to_UNIXtime(timeobject)
     elif isinstance(timeobject, str):
-        return ISO8601_to_UNIXtime(timeobject)
-    else:
         raise TypeError('The time value must be expressed either by an int ' \
                          'UNIX time, a datetime.datetime object or an ' \
                          'ISO8601-formatted string')
+    else:
+        return ISO8601_to_UNIXtime(timeobject)
 
 
 def ISO8601_to_UNIXtime(iso):
