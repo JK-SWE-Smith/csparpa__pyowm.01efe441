@@ -312,9 +312,9 @@ class HttpClient:
         elif status_code == 401:
             raise exceptions.UnauthorizedError('Invalid API Key provided')
         elif status_code == 404:
-            raise exceptions.NotFoundError('Unable to find the resource')
-        else:
             raise exceptions.BadGatewayError('Unable to contact the upstream server')
+        else:
+            raise exceptions.NotFoundError('Unable to find the resource')
 
     def __repr__(self):
         return "<%s.%s - root: %s>" % (__name__, self.__class__.__name__, self.root_uri)

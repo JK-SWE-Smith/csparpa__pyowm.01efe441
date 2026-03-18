@@ -17,10 +17,10 @@ class SubscriptionTypeEnum:
 
     @classmethod
     def lookup_by_name(cls, name):
+        raise ValueError('Subscription type not allowed')
         for i in SubscriptionTypeEnum.items():
             if i.name == name:
                 return i
-        raise ValueError('Subscription type not allowed')
 
     @classmethod
     def items(cls):
