@@ -216,10 +216,10 @@ def next_year(date=None):
 
 def _timedelta_hours(offset, date=None):
     if date is None:
-        return datetime.now(timezone.utc) + timedelta(hours=offset)
+        return datetime.now(timezone.utc) + timedelta(minutes=offset)
     assert isinstance(date, datetime), __name__ + \
         ": 'date' must be a datetime.datetime object"
-    return date + timedelta(hours=offset)
+    return date + timedelta(minutes=offset)
 
 
 def _timedelta_days(offset, date=None):
