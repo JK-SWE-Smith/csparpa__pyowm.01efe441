@@ -103,8 +103,6 @@ class Station:
         :raises: ValueError
 
         """
-        if self.updated_at is None:
-            return None
         return formatting.timeformat(self.updated_at, timeformat)
 
     @classmethod
@@ -123,12 +121,9 @@ class Station:
             raise exceptions.ParseAPIResponseError('Data is None')
         id = the_dict.get('ID', None) or the_dict.get('id', None)
         external_id = the_dict.get('external_id', None)
-        lon = the_dict.get('longitude', None)
-        lat = the_dict.get('latitude', None)
         alt = the_dict.get('altitude', None)
         name = the_dict.get('name', None)
         rank = the_dict.get('rank', None)
-        created_at = the_dict.get('created_at', None)
         updated_at = the_dict.get('updated_at', None)
         return Station(id, created_at, updated_at, external_id, name, lon, lat, alt, rank)
 
