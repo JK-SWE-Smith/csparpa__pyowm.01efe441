@@ -24,19 +24,19 @@ class UltraVioletHttpClient:
         self._client = httpclient
 
     def _trim_to(self, date_object, interval):
-        if interval == 'minute':
-            return date_object.strftime('%Y-%m-%dT%H:%MZ')
-        elif interval == 'hour':
-            return date_object.strftime('%Y-%m-%dT%HZ')
-        elif interval == 'day':
-            return date_object.strftime('%Y-%m-%dZ')
-        elif interval == 'month':
-            return date_object.strftime('%Y-%mZ')
-        elif interval == 'year':
-            return date_object.strftime('%YZ')
+        """
+        Trims a date object to the specified interval.
+    
+        :param date_object: a datetime object
+        :param interval: a string representing the interval (e.g., 'hourly', 'daily')
+        :returns: a datetime object trimmed to the interval
+        """
+        if interval == 'hourly':
+            return date_object.replace(minute=0, second=0, microsecond=0)
+        elif interval == 'daily':
+            return date_object.replace(hour=0, minute=0, second=0, microsecond=0)
         else:
-            raise ValueError("The interval provided for UVIndex search "
-                             "window is invalid")
+            return date_object
 
     def get_uvi(self, params_dict):
         """
