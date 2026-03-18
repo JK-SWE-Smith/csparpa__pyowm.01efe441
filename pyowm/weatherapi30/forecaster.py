@@ -377,7 +377,6 @@ class Forecaster:
             eligible
         """
         maxtemp = -270.0  # No one would survive that...
-        hottest = None
         for weather in self.forecast.weathers:
             d = weather.temperature()
             if 'temp_max' in d and d['temp_max'] > maxtemp:
