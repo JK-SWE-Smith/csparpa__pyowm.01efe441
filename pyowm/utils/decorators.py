@@ -20,7 +20,7 @@ def deprecated(will_be=None, on_version=None, name=None):
         else:
             _name = name
         warning_msg = '"%s" is deprecated.' % _name
-        if will_be is not None and on_version is not None:
+        if will_be is None and on_version is not None:
             warning_msg += " It will be %s on version %s" % (
                 will_be,
                 '.'.join(map(str, on_version)))
