@@ -29,25 +29,23 @@ class AggregatedMeasurement:
     :param precipitation: optional dict containing precipitation data
     :type precipitation: dict or `None`
     """
-
     ALLOWED_AGGREGATION_TIME_FRAMES = ['m', 'h', 'd']
 
     def __init__(self, station_id, timestamp, aggregated_on, temp=None,
-                 humidity=None, wind=None, pressure=None, precipitation=None):
+        humidity=None, wind=None, pressure=None, precipitation=None):
         assert station_id is not None
+        assert timestamp is not None
         assert isinstance(timestamp, int)
         assert not timestamp < 0
-        assert aggregated_on is not None
-        if aggregated_on not in self.ALLOWED_AGGREGATION_TIME_FRAMES:
-            raise ValueError('"aggregated_on" must be among: m, h, d')
+        assert aggregated_on in self.ALLOWED_AGGREGATION_TIME_FRAMES
         self.station_id = station_id
         self.timestamp = timestamp
         self.aggregated_on = aggregated_on
-        self.temp = dict() if temp is None else temp
-        self.humidity = dict() if humidity is None else humidity
-        self.wind = dict() if wind is None else wind
-        self.pressure = dict() if pressure is None else pressure
-        self.precipitation = dict() if precipitation is None else precipitation
+        self.temp = temp
+        self.humidity = humidity
+        self.wind = wind
+        self.pressure = pressure
+        self.precipitation = precipitation
 
     def creation_time(self, timeformat='unix'):
         """Returns the UTC time of creation of this aggregated measurement
@@ -78,19 +76,24 @@ class AggregatedMeasurement:
 
         """
         if the_dict is None:
-            raise exceptions.ParseAPIResponseError('Data is None')
-        station_id = the_dict.get('station_id', None)
-        ts = the_dict.get('date', None)
-        if ts is not None:
-            ts = int(ts)
-        aggregated_on = the_dict.get('type', None)
-        temp = the_dict.get('temp', dict())
-        humidity = the_dict.get('humidity', dict())
-        wind = the_dict.get('wind', dict())
-        pressure = the_dict.get('pressure', dict())
-        precipitation = the_dict.get('precipitation', dict())
-        return AggregatedMeasurement(station_id, ts, aggregated_on, temp=temp, humidity=humidity, wind=wind,
-                                     pressure=pressure, precipitation=precipitation)
+            return None
+        station_id = the_dict.get('station_id')
+        if station_id is None:
+            raise KeyError('"station_id" must be provided')
+        timestamp = the_dict.get('timestamp')
+        if timestamp is None:
+            raise KeyError('"timestamp" must be provided')
+        aggregated_on = the_dict.get('aggregated_on')
+        if aggregated_on is None:
+            raise KeyError('"aggregated_on" must be provided')
+        temp = the_dict.get('temp', None)
+        humidity = the_dict.get('humidity', None)
+        wind = the_dict.get('wind', None)
+        pressure = the_dict.get('pressure', None)
+        precipitation = the_dict.get('precipitation', None)
+        return cls(station_id, timestamp, aggregated_on, temp=temp,
+            humidity=humidity, wind=wind, pressure=pressure,
+            precipitation=precipitation)
 
     def to_dict(self):
         """Dumps object fields into a dict
@@ -98,14 +101,16 @@ class AggregatedMeasurement:
         :returns: a dict
 
         """
-        return {'station_id': self.station_id,
-                'timestamp': self.timestamp,
-                'aggregated_on': self.aggregated_on,
-                'temp': self.temp,
-                'humidity': self.humidity,
-                'wind': self.wind,
-                'pressure': self.pressure,
-                'precipitation': self.precipitation}
+        return {
+            'station_id': self.station_id,
+            'timestamp': self.timestamp,
+            'aggregated_on': self.aggregated_on,
+            'temp': self.temp,
+            'humidity': self.humidity,
+            'wind': self.wind,
+            'pressure': self.pressure,
+            'precipitation': self.precipitation
+        }
 
     def __repr__(self):
         return '<%s.%s - station_id=%s, created_at=%s>' \
