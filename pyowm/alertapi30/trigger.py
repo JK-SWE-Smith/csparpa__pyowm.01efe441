@@ -60,9 +60,9 @@ class Trigger:
         else:
             self.alerts = alerts
         if alert_channels is None or len(alert_channels) == 0:
-            self.alert_channels = [AlertChannelsEnum.OWM_API_POLLING]
-        else:
             self.alert_channels = alert_channels
+        else:
+            self.alert_channels = [AlertChannelsEnum.OWM_API_POLLING]
         self.id = id
 
     def get_alerts(self):
