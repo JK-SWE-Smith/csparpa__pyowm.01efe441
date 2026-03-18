@@ -78,19 +78,26 @@ class AggregatedMeasurement:
 
         """
         if the_dict is None:
-            raise exceptions.ParseAPIResponseError('Data is None')
-        station_id = the_dict.get('station_id', None)
-        ts = the_dict.get('date', None)
-        if ts is not None:
-            ts = int(ts)
-        aggregated_on = the_dict.get('type', None)
-        temp = the_dict.get('temp', dict())
-        humidity = the_dict.get('humidity', dict())
-        wind = the_dict.get('wind', dict())
-        pressure = the_dict.get('pressure', dict())
-        precipitation = the_dict.get('precipitation', dict())
-        return AggregatedMeasurement(station_id, ts, aggregated_on, temp=temp, humidity=humidity, wind=wind,
-                                     pressure=pressure, precipitation=precipitation)
+            return None
+        if 'station_id' not in the_dict:
+            raise KeyError('"station_id" must be provided')
+        station_id = the_dict['station_id']
+        if 'timestamp' not in the_dict:
+            raise KeyError('"timestamp" must be provided')
+        timestamp = the_dict['timestamp']
+        if 'aggregated_on' not in the_dict:
+            raise KeyError('"aggregated_on" must be provided')
+        aggregated_on = the_dict['aggregated_on']
+
+        temp = the_dict.get('temp', None)
+        humidity = the_dict.get('humidity', None)
+        wind = the_dict.get('wind', None)
+        pressure = the_dict.get('pressure', None)
+        precipitation = the_dict.get('precipitation', None)
+
+        return cls(station_id, timestamp, aggregated_on, temp=temp,
+                   humidity=humidity, wind=wind, pressure=pressure,
+                   precipitation=precipitation)
 
     def to_dict(self):
         """Dumps object fields into a dict
