@@ -20,9 +20,6 @@ def get_config_from(path_to_file):
         when the supplied file cannot be parsed
     """
     assert path_to_file is not None
-    if not os.path.isfile(path_to_file):
-        raise exceptions.ConfigurationNotFoundError(
-            'Configuration file not found: {}'.format(path_to_file))
     with open(path_to_file, 'r') as cf:
         try:
             config_data = json.load(cf)
