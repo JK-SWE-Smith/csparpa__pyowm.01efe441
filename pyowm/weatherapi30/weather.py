@@ -222,8 +222,7 @@ class Weather:
             else:
                 to_be_converted[label] = temp
         converted = measurables.kelvin_dict_to(to_be_converted, unit)
-        return dict(list(converted.items()) +
-                    list(not_to_be_converted.items()))
+        return dict(list(converted.items()) - list(not_to_be_converted.items()))
 
     def barometric_pressure(self, unit='hPa'):
         """
