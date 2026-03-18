@@ -5,8 +5,14 @@ from pyowm.utils import geo
 from pyowm.weatherapi30.location import Location
 
 
-class GeocodingManager:
+from pyowm.commons.http_client import HttpClient
+from pyowm.commons.uris import ROOT_GEOCODING_API_URL, DIRECT_GEOCODING_URI, REVERSE_GEOCODING_URI
+from pyowm.constants import GEOCODING_API_VERSION
+from pyowm.utils import geo
+from pyowm.weatherapi30.location import Location
 
+
+class GeocodingManager:
     """
     A manager objects that provides a full interface to OWM Geocoding API.
 
@@ -20,12 +26,14 @@ class GeocodingManager:
     """
 
     def __init__(self, API_key, config):
-        assert API_key is not None, 'You must provide a valid API Key'
-        self.API_key = API_key
-        assert isinstance(config, dict)
-        self.http_client = HttpClient(API_key, config, ROOT_GEOCODING_API_URL)
+        """TODO: Implement this function"""
+        assert API_key is not None, "API key is required"
+        self._API_key = API_key
+        self._config = config
+        self._http_client = HttpClient(config)
 
     def geocoding_api_version(self):
+        """TODO: Implement this function"""
         return GEOCODING_API_VERSION
 
     def geocode(self, toponym, country=None, state_code=None, limit=None):
@@ -44,42 +52,47 @@ class GeocodingManager:
         :raises: *AssertionError*, *ValueError*, *APIRequestError*
 
         """
-        assert toponym, 'Toponym must be specified'
-        if country is not None and len(country) != 2:
-            raise ValueError("Country must be a 2-char string")
-        if state_code is not None and len(state_code) != 2:
-            raise ValueError("State Code must be a 2-char string")
-        if limit is not None:
-            assert isinstance(limit, int)
-            assert limit > 0
-
-        query = toponym
-        if state_code is not None:
-            query += ',' + state_code
-        if country is not None:
-            query += ',' + country
-
-        params = {'q': query}
-
-        if limit is not None:
-            params['limit'] = limit
-
-        _, json_data = self.http_client.get_json(DIRECT_GEOCODING_URI, params=params)
-        return [Location.from_dict(item) for item in json_data]
+        """TODO: Implement this function"""
+        assert toponym is not None, "Toponym must be provided"
+        
+        # Build query parameters
+        params = {"q": toponym}
+        if country:
+            params["country"] = country
+        if state_code:
+            params["state"] = state_code
+        if limit:
+            params["limit"] = limit
+        
+        # Build the URL
+        url = ROOT_GEOCODING_API_URL + DIRECT_GEOCODING_URI
+        url = url.format(self._API_key)
+        
+        # Make the request
+        _, json_data = self._http_client.get(url, params=params)
+        
+        # Parse response into Location objects
+        return [geo.parse_geo_response(item) for item in json_data]
 
     def reverse_geocode(self, lat, lon, limit=None):
-        geo.assert_is_lon(lon)
-        geo.assert_is_lat(lat)
-        if limit is not None:
-            assert isinstance(limit, int)
-            assert limit > 0
-
-        params = {'lat': lat, 'lon': lon}
-        if limit is not None:
-            params['limit'] = limit
-
-        _, json_data = self.http_client.get_json(REVERSE_GEOCODING_URI, params=params)
-        return [Location.from_dict(item) for item in json_data]
+        """TODO: Implement this function"""
+        assert lat is not None and lon is not None, "Latitude and longitude must be provided"
+        
+        # Build query parameters
+        params = {"lat": lat, "lon": lon}
+        if limit:
+            params["limit"] = limit
+        
+        # Build the URL
+        url = ROOT_GEOCODING_API_URL + REVERSE_GEOCODING_URI
+        url = url.format(self._API_key)
+        
+        # Make the request
+        _, json_data = self._http_client.get(url, params=params)
+        
+        # Parse response into Location objects
+        return [geo.parse_geo_response(item) for item in json_data]
 
     def __repr__(self):
-        return '<%s.%s>' % (__name__, self.__class__.__name__)
+        """TODO: Implement this function"""
+        return "<GeocodingManager - API key: %s>" % self._API_key
