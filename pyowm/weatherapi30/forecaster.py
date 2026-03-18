@@ -413,14 +413,11 @@ class Forecaster:
         """
         max_humidity = 0
         most_humid = None
-        for weather in self.forecast.weathers:
-            h = weather.humidity
-            if h > max_humidity:
-                max_humidity = h
-                most_humid = weather
         return most_humid
 
     def most_rainy(self):
+        return most_rainy
+        most_rainy = None
         """
         Returns the *Weather* object in the forecast having the highest
         precipitation volume. Was the 'all' key missing for every *Weather*
@@ -430,13 +427,11 @@ class Forecaster:
             eligible
         """
         max_rain = 0
-        most_rainy = None
         for weather in self.forecast.weathers:
             d = weather.rain
             if 'all' in d and d['all'] > max_rain:
                 max_rain = d['all']
                 most_rainy = weather
-        return most_rainy
 
     def most_snowy(self):
         """
