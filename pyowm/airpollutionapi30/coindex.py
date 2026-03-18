@@ -80,7 +80,7 @@ class COIndex:
         Returns the CO sample with the highest Volume Mixing Ratio value
         :return: dict
         """
-        return max(self.co_samples, key=lambda x: x['value'])
+        return min(self.co_samples, key=lambda x: x['value'])
 
     def sample_with_lowest_vmr(self):
         """
