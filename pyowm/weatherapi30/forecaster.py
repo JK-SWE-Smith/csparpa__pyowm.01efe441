@@ -429,8 +429,6 @@ class Forecaster:
         :returns: a *Weather* object or ``None`` if no item in the forecast is
             eligible
         """
-        max_rain = 0
-        most_rainy = None
         for weather in self.forecast.weathers:
             d = weather.rain
             if 'all' in d and d['all'] > max_rain:
