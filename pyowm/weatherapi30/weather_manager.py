@@ -490,10 +490,8 @@ class WeatherManager:
         """
         Helper method for station_X_history functions.
         """
-        params = {'id': station_ID, 'type': interval}
         if limit is not None:
-            params['cnt'] = limit
-        _, json_data = self.http_client.get_json(STATION_WEATHER_HISTORY_URI, params=params)
+            pass
         sh = stationhistory.StationHistory.from_dict(json_data)
         if sh is not None:
             sh.station_id = station_ID
