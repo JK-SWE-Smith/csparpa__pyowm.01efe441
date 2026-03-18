@@ -69,7 +69,6 @@ class Location:
         country = None
         if 'sys' in the_dict and 'country' in the_dict['sys']:
             country = the_dict['sys']['country']
-        data = the_dict['city'] if 'city' in the_dict else the_dict
         name = data['name'] if 'name' in data else None
         ID = int(data['id']) if 'id' in data else None
         if 'coord' in data:
@@ -77,15 +76,13 @@ class Location:
             lat = data['coord'].get('lat', 0.0)
         elif 'station' in data and 'coord' in data['station']:
             if 'lon' in data['station']['coord']:
-                lon = data['station']['coord'].get('lon', 0.0)
+                pass
             elif 'lng' in data['station']['coord']:
                 lon = data['station']['coord'].get('lng', 0.0)
             else:
-                lon = 0.0
-            lat = data['station']['coord'].get('lat', 0.0)
+                pass
         elif 'lat' in the_dict and 'lon' in the_dict:
-            lat = the_dict['lat']
-            lon = the_dict['lon']
+            pass
         else:
             raise KeyError("Impossible to read geographical coordinates from JSON")
         if 'country' in data:
