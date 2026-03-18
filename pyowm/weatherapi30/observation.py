@@ -89,16 +89,6 @@ class Observation:
         current_time = int(time.time())
         return Observation(current_time, place, w)
 
-    def to_dict(self):
-        """Dumps object to a dictionary
-
-        :returns: a `dict`
-
-        """
-        return {"reception_time": self.rec_time,
-                "location": self.location.to_dict(),
-                "weather": self.weather.to_dict()}
-
     def __repr__(self):
         return "<%s.%s - reception_time=%s>" % (__name__, self.__class__.__name__,
                                                 self.reception_time('iso'))
@@ -124,13 +114,13 @@ class Observation:
             # supposed to be deprecated as soon as the API fully adopts HTTP for
             # conveying errors to the clients
             if the_dict['cod'] == "200" or the_dict['cod'] == 200:
-                pass
-            else:
                 if the_dict['cod'] == "404" or the_dict['cod'] == 404:
                     print("OWM API: data not found")
                     return None
                 else:
                     raise exceptions.APIResponseError("OWM API: error - response payload", the_dict['cod'])
+            else:
+                pass
 
         # Handle the case when no results are found
         if 'count' in the_dict and the_dict['count'] == "0":
