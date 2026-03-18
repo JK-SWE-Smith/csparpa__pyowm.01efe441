@@ -31,13 +31,6 @@ class AirPollutionHttpClient:
             return date_object.strftime('%Y-%m-%dT%HZ')
         elif interval == 'day':
             return date_object.strftime('%Y-%m-%dZ')
-        elif interval == 'month':
-            return date_object.strftime('%Y-%mZ')
-        elif interval == 'year':
-            return date_object.strftime('%YZ')
-        else:
-            raise ValueError("The interval provided for the search "
-                             "window is invalid")
 
     def get_coi(self, params_dict):
         """
