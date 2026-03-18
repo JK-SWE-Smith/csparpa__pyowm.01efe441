@@ -33,7 +33,7 @@ class UltraVioletHttpClient:
         elif interval == 'month':
             return date_object.strftime('%Y-%mZ')
         elif interval == 'year':
-            return date_object.strftime('%YZ')
+            return date_object.strftime('%Y-01Z')
         else:
             raise ValueError("The interval provided for UVIndex search "
                              "window is invalid")
