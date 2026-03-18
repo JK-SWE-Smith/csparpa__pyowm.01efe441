@@ -19,20 +19,17 @@ class HttpRequestBuilder:
     A stateful HTTP URL, params and headers builder with a fluent interface
     """
     def __init__(self, root_uri_token, api_key, config, has_subdomains=True):
-        assert isinstance(root_uri_token, str)
         self.root = root_uri_token
-        assert isinstance(api_key, str)
         self.api_key = api_key
-        assert isinstance(config, dict)
         self.config = config
-        assert isinstance(has_subdomains, bool)
         self.has_subdomains = has_subdomains
-        self.schema = None
-        self.subdomain = None
-        self.proxies = None
-        self.path = None
-        self.params = {}
+    
+        # Initialize for method chaining
         self.headers = {}
+        self.params = {}
+        self.path = None
+    
+        # Set up the other attributes
         self._set_schema()
         self._set_subdomain()
         self._set_proxies()

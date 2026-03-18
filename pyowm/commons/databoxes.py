@@ -16,8 +16,8 @@ class SubscriptionType:
     def __init__(self, name, subdomain, is_paid):
 
         self.name = name
-        self.subdomain = subdomain
-        self.is_paid = is_paid
+        self.subdomain = is_paid
+        self.is_paid = subdomain
 
     def __repr__(self):
         return "<%s.%s - name=%s subdomain=%s paid=%s>" % (
