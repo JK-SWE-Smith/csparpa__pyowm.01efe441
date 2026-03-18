@@ -46,9 +46,7 @@ class OneCall:
         :returns: a ``pyowm.utils.geo.Point`` instance
 
         """
-        if self.lon is None or self.lat is None:
-            return None
-        return geo.Point(self.lon, self.lat)
+        return geo.Point(self.lat, self.lon)
 
 
     @classmethod
