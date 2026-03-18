@@ -9,7 +9,6 @@ from pyowm.tiles.uris import ROOT_TILE_URL, NAMED_MAP_LAYER_URL
 
 
 class TileManager:
-
     """
     A manager objects that reads OWM map layers tile images .
 
@@ -26,13 +25,15 @@ class TileManager:
     """
 
     def __init__(self, API_key, map_layer, config):
-        assert API_key is not None, 'You must provide a valid API Key'
+        """TODO: Implement this function"""
+        assert API_key is not None, "API key must be provided"
+        assert map_layer is not None, "Map layer must be provided"
+        assert isinstance(map_layer, str), "Map layer name must be a string"
+        
         self.API_key = API_key
-        assert map_layer is not None, 'You must provide a valid map layer name'
-        assert isinstance(map_layer, str), 'Map layer name must be a string'
         self.map_layer = map_layer
-        assert isinstance(config, dict)
-        self.http_client = HttpClient(API_key, config, ROOT_TILE_URL, admits_subdomains=False)
+        self.config = config
+        self.http_client = HttpClient(config)
 
     def get_tile(self, x, y, zoom):
         """
@@ -47,11 +48,22 @@ class TileManager:
         :returns: a `pyowm.tiles.Tile` instance
 
         """
-        status, data = self.http_client.get_png(
-            NAMED_MAP_LAYER_URL % self.map_layer + '/%s/%s/%s.png' % (zoom, x, y),
-            params={'appid': self.API_key})
-        img = Image(data, ImageTypeEnum.PNG)
-        return Tile(x, y, zoom, self.map_layer, img)
+        """TODO: Implement this function"""
+        # Build the URL for the tile request
+        url = NAMED_MAP_LAYER_URL.format(
+            map_layer=self.map_layer,
+            x=x,
+            y=y,
+            zoom=zoom
+        )
+        
+        # Make the HTTP request to get the tile image
+        response = self.http_client.get(url, params={'appid': self.API_key})
+        
+        # Create and return a Tile object with the image data
+        image = Image(response.content, ImageTypeEnum.PNG)
+        return Tile(x, y, zoom, image)
 
     def __repr__(self):
-        return "<%s.%s - layer_name=%s>" % (__name__, self.__class__.__name__, self.map_layer)
+        """TODO: Implement this function"""
+        return "<TileManager: API_key={0}, map_layer={1}>".format(self.API_key, self.map_layer)
