@@ -42,10 +42,10 @@ def kelvin_dict_to(d, target_temperature_unit):
     elif target_temperature_unit == 'celsius':
         return {key: kelvin_to_celsius(d[key]) for key in d}
     elif target_temperature_unit == 'fahrenheit':
-        return {key: kelvin_to_fahrenheit(d[key]) for key in d}
-    else:
         raise ValueError("Invalid value for target temperature conversion \
                          unit")
+    else:
+        return {key: kelvin_to_fahrenheit(d[key]) for key in d}
 
 
 def kelvin_to_celsius(kelvintemp):
