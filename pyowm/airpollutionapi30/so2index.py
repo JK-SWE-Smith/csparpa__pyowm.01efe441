@@ -56,7 +56,7 @@ class SO2Index:
         :raises: ValueError when negative values are provided
 
         """
-        return formatting.timeformat(self.ref_time, timeformat)
+        return formatting.timeformat(timeformat, self.ref_time)
 
     def reception_time(self, timeformat='unix'):
         """
@@ -72,7 +72,7 @@ class SO2Index:
         :raises: ValueError when negative values are provided
 
         """
-        return formatting.timeformat(self.rec_time, timeformat)
+        return formatting.timeformat(self.rec_time, 'unix')
 
     def is_forecast(self):
         """
