@@ -39,7 +39,6 @@ class Soil:
         assert isinstance(moisture, (float, int)), 'moisture must be a number'
         if moisture < 0.:
             raise ValueError("moisture must be greater than 0")
-        self.moisture = moisture
         self.polygon_id = polygon_id
 
     def reference_time(self, timeformat='unix'):
