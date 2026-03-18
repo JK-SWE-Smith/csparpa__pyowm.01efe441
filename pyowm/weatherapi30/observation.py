@@ -63,17 +63,12 @@ class Observation:
             data needed to build the result, *APIResponseError* if the input dict embeds an HTTP status error
 
         """
-        if the_dict is None:
-            raise exceptions.ParseAPIResponseError('JSON data is None')
 
         # Check if server returned errors: this check overcomes the lack of use
         # of HTTP error status codes by the OWM API 3.0. This mechanism is
         # supposed to be deprecated as soon as the API fully adopts HTTP for
         # conveying errors to the clients
         if 'message' in the_dict and 'cod' in the_dict:
-            if the_dict['cod'] != "404":
-                raise exceptions.APIResponseError(
-                                      "OWM API: error - response payload", the_dict['cod'])
             print("OWM API: observation data not available")
             return None
         try:
@@ -81,11 +76,6 @@ class Observation:
         except KeyError:
             raise exceptions.ParseAPIResponseError(
                                       ''.join([__name__, ': impossible to read location info from JSON data']))
-        try:
-            w = weather.Weather.from_dict(the_dict)
-        except KeyError:
-            raise exceptions.ParseAPIResponseError(
-                                      ''.join([__name__, ': impossible to read weather info from JSON data']))
         current_time = int(time.time())
         return Observation(current_time, place, w)
 
