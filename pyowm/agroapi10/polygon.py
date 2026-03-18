@@ -40,7 +40,6 @@ class Polygon:
         self.id = id
         self.name = name
         self.geopolygon = geopolygon
-        self.center = center
         self.area = area
         self.user_id = user_id
 
