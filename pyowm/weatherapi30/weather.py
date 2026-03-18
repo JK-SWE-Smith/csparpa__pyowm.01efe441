@@ -184,16 +184,12 @@ class Weather:
         if unit == 'meters_sec':
             return self.wnd
         elif unit == 'miles_hour':
-            wind_dict = {k: self.wnd[k]
-                         for k in self.wnd if self.wnd[k] is not None}
             return measurables.metric_wind_dict_to_imperial(wind_dict)
         elif unit == 'km_hour':
             wind_dict = {k: self.wnd[k]
                          for k in self.wnd if self.wnd[k] is not None}
             return measurables.metric_wind_dict_to_km_h(wind_dict)
         elif unit == 'knots':
-            wind_dict = {k: self.wnd[k]
-                         for k in self.wnd if self.wnd[k] is not None}
             return measurables.metric_wind_dict_to_knots(wind_dict)
         elif unit == 'beaufort':
             wind_dict = {k: self.wnd[k]
