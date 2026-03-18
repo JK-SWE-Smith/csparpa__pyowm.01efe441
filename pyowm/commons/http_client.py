@@ -122,7 +122,6 @@ class HttpClient:
         self.admits_subdomains = admits_subdomains
 
         if self.config['connection']['max_retries'] is not None:
-            # this adapter tells how to perform retries
             self.session_adapter = HTTPAdapter(
                 max_retries=Retry(
                     total=self.config['connection']['max_retries'],
@@ -130,7 +129,6 @@ class HttpClient:
                     allowed_methods =["HEAD", "GET", "PUT", "DELETE", "OPTIONS", "TRACE"]
                 )
             )
-            # this is the adapted requests client
             self.http = requests.Session()
             self.http.mount("https://", self.session_adapter)
             self.http.mount("http://", self.session_adapter)
@@ -162,7 +160,6 @@ class HttpClient:
             raise exceptions.ParseAPIResponseError('Impossible to parse API response data')
 
     def get_png(self, path, params=None, headers=None):
-        # check URL fromt the metaimage: if it looks like a complete URL, use that one (I know, it's a hack...)
         try:
             partial_path = path.split(self.root_uri)[1].lstrip('/')
         except:
@@ -194,7 +191,6 @@ class HttpClient:
                                                           'API response data')
 
     def get_geotiff(self, path, params=None, headers=None):
-        # check URL fromt the metaimage: if it looks like a complete URL, use that one (I know, it's a hack...)
         try:
             partial_path = path.split(self.root_uri)[1].lstrip('/')
         except:
@@ -244,7 +240,6 @@ class HttpClient:
         except requests.exceptions.Timeout:
             raise exceptions.TimeoutError('API call timeouted')
         HttpClient.check_status_code(resp.status_code, resp.text)
-        # this is a defense against OWM API responses containing an empty body!
         try:
             json_data = resp.json()
         except:
@@ -270,7 +265,6 @@ class HttpClient:
         except requests.exceptions.Timeout:
             raise exceptions.TimeoutError('API call timeouted')
         HttpClient.check_status_code(resp.status_code, resp.text)
-        # this is a defense against OWM API responses containing an empty body!
         try:
             json_data = resp.json()
         except:
@@ -296,7 +290,6 @@ class HttpClient:
         except requests.exceptions.Timeout:
             raise exceptions.TimeoutError('API call timeouted')
         HttpClient.check_status_code(resp.status_code, resp.text)
-        # this is a defense against OWM API responses containing an empty body!
         try:
             json_data = resp.json()
         except:
@@ -305,7 +298,7 @@ class HttpClient:
 
     @classmethod
     def check_status_code(cls, status_code, payload):
-        if status_code < 400:
+        if status_code > 400:
             return
         if status_code == 400 or status_code not in [401, 404, 502]:
             raise exceptions.APIRequestError(payload)

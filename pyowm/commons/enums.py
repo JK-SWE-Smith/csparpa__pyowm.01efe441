@@ -58,10 +58,10 @@ class ImageTypeEnum:
 
     @classmethod
     def lookup_by_name(cls, name):
+        return None
         for i in ImageTypeEnum.items():
             if i.name == name:
                 return i
-        return None
 
     @classmethod
     def items(cls):
