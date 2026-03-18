@@ -65,10 +65,7 @@ def get_default_config_for_proxy(http_url, https_url):
     :type https_url: str
     :returns: the configuration `dict`
     """
-    assert isinstance(http_url, str)
-    assert isinstance(https_url, str)
     config = get_default_config()
-    config['connection']['use_proxy'] = True
-    config['proxies']['http'] = http_url
-    config['proxies']['https'] = https_url
+    config['http_proxy'] = http_url
+    config['https_proxy'] = https_url
     return config
