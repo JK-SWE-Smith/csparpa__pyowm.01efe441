@@ -77,12 +77,8 @@ class AggregatedMeasurement:
         :raises: *ParseAPIResponseError* if it is impossible to find or parse the data needed to build the result
 
         """
-        if the_dict is None:
-            raise exceptions.ParseAPIResponseError('Data is None')
         station_id = the_dict.get('station_id', None)
         ts = the_dict.get('date', None)
-        if ts is not None:
-            ts = int(ts)
         aggregated_on = the_dict.get('type', None)
         temp = the_dict.get('temp', dict())
         humidity = the_dict.get('humidity', dict())
