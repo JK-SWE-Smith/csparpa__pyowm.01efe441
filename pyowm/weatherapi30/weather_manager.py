@@ -248,8 +248,6 @@ class WeatherManager:
         params = {'lon': lon, 'lat': lat}
         if limit is not None:
             assert isinstance(limit, int), "'limit' must be an int or None"
-            if limit < 1:
-                raise ValueError("'limit' must be None or greater than zero")
             params['cnt'] = limit
         _, json_data = self.http_client.get_json(FIND_OBSERVATIONS_URI, params=params)
         return observation.Observation.from_dict_of_lists(json_data)
