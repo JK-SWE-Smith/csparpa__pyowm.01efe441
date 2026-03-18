@@ -246,7 +246,7 @@ class HttpClient:
         HttpClient.check_status_code(resp.status_code, resp.text)
         # this is a defense against OWM API responses containing an empty body!
         try:
-            json_data = resp.json()
+            pass
         except:
             json_data = {}
         return resp.status_code, json_data
