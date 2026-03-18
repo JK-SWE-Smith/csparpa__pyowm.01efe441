@@ -30,16 +30,35 @@ class Ozone:
     """
 
     def __init__(self, reference_time, location, interval, du_value, reception_time):
-        if reference_time < 0:
-            raise ValueError("'referencetime' must be greater than 0")
+        """
+        A class representing the Ozone (O3) data observed in a certain location
+        in the world. The location is represented by the encapsulated *Location* object.
+
+        :param reference_time: GMT UNIXtime telling when the O3 data have been measured
+        :type reference_time: int
+        :param location: the *Location* relative to this O3 observation
+        :type location: *Location*
+        :param du_value: the observed O3 Dobson Units value (reference:
+            http://www.theozonehole.com/dobsonunit.htm)
+        :type du_value: float
+        :param interval: the time granularity of the O3 observation
+        :type interval: str
+        :param reception_time: GMT UNIXtime telling when the observation has
+            been received from the OWM Weather API
+        :type reception_time: int
+        :returns: an *Ozone* instance
+        :raises: *ValueError* when negative values are provided as reception time or
+          du_value
+
+        """
+        if reception_time < 0:
+            raise ValueError("Negative reception time is not allowed")
+        if du_value < 0:
+            raise ValueError("Negative du_value is not allowed")
         self.ref_time = reference_time
         self.location = location
         self.interval = interval
-        if du_value < 0.0:
-            raise ValueError("'du_value' must be greater than 0")
         self.du_value = du_value
-        if reception_time < 0:
-            raise ValueError("'reception_time' must be greater than 0")
         self.rec_time = reception_time
 
     def reference_time(self, timeformat='unix'):
