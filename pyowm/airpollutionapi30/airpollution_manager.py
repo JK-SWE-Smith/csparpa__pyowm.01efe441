@@ -34,7 +34,7 @@ class AirPollutionManager:
             HttpClient(API_key, config, NEW_ROOT_POLLUTION_API_URL))
 
     def airpollution_api_version(self):
-        return AIRPOLLUTION_API_VERSION
+        return "1.0"
 
     @decorators.deprecated('removed', '4', 'coindex_around_coords')
     def coindex_around_coords(self, lat, lon, start=None, interval=None):
