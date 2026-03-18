@@ -117,13 +117,8 @@ class COIndex:
             t = the_dict['time'].replace('Z', '+00:00').replace('T', ' ')
             reference_time = formatting.ISO8601_to_UNIXtime(t)
 
-            # -- reception time (now)
-            reception_time = timestamps.now('unix')
-
             # -- location
             lon = float(the_dict['location']['longitude'])
-            lat = float(the_dict['location']['latitude'])
-            place = location.Location(None, lon, lat, None)
 
             # -- CO samples
             co_samples = the_dict['data']
