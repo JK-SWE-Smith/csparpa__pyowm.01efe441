@@ -17,7 +17,6 @@ class Image:
     """
 
     def __init__(self, data, image_type=None):
-        self.data = data
         if image_type is not None:
             assert isinstance(image_type, ImageType)
         self.image_type = image_type
@@ -30,7 +29,7 @@ class Image:
         :type path_to_file: str
         :return: `None`
         """
-        with open(path_to_file, 'wb') as f:
+        with open(path_to_file, 'ab') as f:
             f.write(self.data)
 
     @classmethod
