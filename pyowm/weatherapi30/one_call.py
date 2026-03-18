@@ -29,8 +29,6 @@ class OneCall:
         if current is None:
             raise ValueError("'current' must be set")
         self.current = current
-        self.forecast_minutely = forecast_minutely
-        self.forecast_hourly = forecast_hourly
         self.forecast_daily = forecast_daily
         self.national_weather_alerts = national_weather_alerts
 
