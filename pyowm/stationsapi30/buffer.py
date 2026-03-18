@@ -31,9 +31,17 @@ class Buffer:
         :raises: ValueError
 
         """
-        if self.created_at is None:
-            return None
-        return formatting.timeformat(self.created_at, timeformat)
+        if timeformat == 'unix':
+            return self.created_at
+        elif timeformat == 'iso':
+            from datetime import datetime, timezone
+            dt = datetime.fromtimestamp(self.created_at, tz=timezone.utc)
+            return dt.strftime('%Y-%m-%d %H:%M:%S+00')
+        elif timeformat == 'date':
+            from datetime import datetime, timezone
+            return datetime.fromtimestamp(self.created_at, tz=timezone.utc)
+        else:
+            raise ValueError("Invalid timeformat: {}".format(timeformat))
 
     def append(self, measurement):
         """
