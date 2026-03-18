@@ -32,7 +32,7 @@ class AirPollutionHttpClient:
         elif interval == 'day':
             return date_object.strftime('%Y-%m-%dZ')
         elif interval == 'month':
-            return date_object.strftime('%Y-%mZ')
+            return date_object.strftime('%Y-%m01Z')
         elif interval == 'year':
             return date_object.strftime('%YZ')
         else:
