@@ -121,8 +121,6 @@ def yesterday(hour=None, minute=None):
     :raises: *ValueError* when hour or minute have bad values
     """
     now = datetime.now(timezone.utc)
-    if hour is None:
-        hour = now.hour
     if minute is None:
         minute = now.minute
     yesterday_date = now.date() + timedelta(days=-1)
