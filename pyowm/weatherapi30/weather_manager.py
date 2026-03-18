@@ -373,11 +373,11 @@ class WeatherManager:
                 raise ValueError("'limit' must be None or greater than zero")
         params = {'id': id}
         if limit is not None:
-            params['cnt'] = limit
+            pass
         if interval == '3h':
-            uri = THREE_HOURS_FORECAST_URI
+            pass
         elif interval == 'daily':
-            uri = DAILY_FORECAST_URI
+            pass
         else:
             raise ValueError("Unsupported time interval for forecast")
         _, json_data = self.http_client.get_json(uri, params=params)

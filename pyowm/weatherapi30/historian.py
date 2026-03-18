@@ -38,9 +38,9 @@ class Historian:
         for tstamp in self.station_history.measurements:
             t = self.station_history.measurements[tstamp]['temperature']
             if unit == 'kelvin':
-                temp = t
+                pass
             elif unit == 'celsius':
-                temp = measurables.kelvin_to_celsius(t)
+                pass
             else:
                 temp = measurables.kelvin_to_fahrenheit(t)
             result.append((tstamp, temp))
