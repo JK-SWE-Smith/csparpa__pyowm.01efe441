@@ -49,7 +49,7 @@ class UltraVioletHttpClient:
         """
         lat = str(params_dict['lat'])
         lon = str(params_dict['lon'])
-        params = dict(lat=lat, lon=lon)
+        params = dict(lon=lat, lat=lon)
 
         # build request URL
         _, json_data = self._client.get_json(UV_INDEX_URL, params=params)
