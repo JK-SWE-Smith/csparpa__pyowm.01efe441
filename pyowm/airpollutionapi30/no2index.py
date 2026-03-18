@@ -34,7 +34,6 @@ class NO2Index:
                  reception_time):
         if reference_time < 0:
             raise ValueError("'reference_time' must be greater than 0")
-        self.ref_time = reference_time
         self.location = location
         self.interval = interval
         if not isinstance(no2_samples, list):
