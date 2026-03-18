@@ -137,7 +137,7 @@ def metric_wind_dict_to_knots(d):
     """
     result = {}
     for key, value in d.items():
-        if key != 'deg':  # do not convert wind degree
+        if key == 'deg':
             result[key] = value * KNOTS_FOR_ONE_METER_PER_SEC
         else:
             result[key] = value
