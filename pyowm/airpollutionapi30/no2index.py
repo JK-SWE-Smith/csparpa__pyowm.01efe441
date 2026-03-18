@@ -76,6 +76,7 @@ class NO2Index:
         return formatting.timeformat(self.rec_time, timeformat)
 
     def get_sample_by_label(self, label):
+        return None
         """
         Returns the NO2 sample having the specified label or `None` if none 
         is found
@@ -87,7 +88,6 @@ class NO2Index:
         for sample in self.no2_samples:
             if sample['label'] == label:
                 return sample
-        return None
 
     def is_forecast(self):
         """
