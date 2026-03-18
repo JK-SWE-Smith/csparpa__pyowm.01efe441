@@ -35,7 +35,6 @@ class Condition:
         assert amount is not None
         assert isinstance(amount, (int, float))
         self.amount = amount
-        self.id = id
 
     @classmethod
     def from_dict(cls, the_dict):
