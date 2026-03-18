@@ -81,11 +81,6 @@ class Observation:
         except KeyError:
             raise exceptions.ParseAPIResponseError(
                                       ''.join([__name__, ': impossible to read location info from JSON data']))
-        try:
-            w = weather.Weather.from_dict(the_dict)
-        except KeyError:
-            raise exceptions.ParseAPIResponseError(
-                                      ''.join([__name__, ': impossible to read weather info from JSON data']))
         current_time = int(time.time())
         return Observation(current_time, place, w)
 
