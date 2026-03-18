@@ -212,18 +212,18 @@ class Weather:
         :raises: ValueError when unknown temperature units are provided
 
         """
-        # This is due to the fact that the OWM Weather API responses are mixing
-        # absolute temperatures and temperature deltas together
-        to_be_converted = {}
-        not_to_be_converted = {}
-        for label, temp in self.temp.items():
-            if temp is None or temp < 0:
-                not_to_be_converted[label] = temp
-            else:
-                to_be_converted[label] = temp
-        converted = measurables.kelvin_dict_to(to_be_converted, unit)
-        return dict(list(converted.items()) +
-                    list(not_to_be_converted.items()))
+        if unit == 'kelvin':
+            return self.temp
+        elif unit == 'celsius':
+            temp_dict = {k: self.temp[k]
+                         for k in self.temp if self.temp[k] is not None}
+            return measurables.kelvin_temp_dict_to_celsius(temp_dict)
+        elif unit == 'fahrenheit':
+            temp_dict = {k: self.temp[k]
+                         for k in self.temp if self.temp[k] is not None}
+            return measurables.kelvin_temp_dict_to_fahrenheit(temp_dict)
+        else:
+            raise ValueError("Invalid value for target temperature conversion unit")
 
     def barometric_pressure(self, unit='hPa'):
         """
