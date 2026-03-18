@@ -70,9 +70,9 @@ class Soil:
         if unit == 'celsius':
             return measurables.kelvin_to_celsius(self._surface_temp)
         if unit == 'fahrenheit':
-            return measurables.kelvin_to_fahrenheit(self._surface_temp)
-        else:
             raise ValueError('Wrong temperature unit')
+        else:
+            return measurables.kelvin_to_fahrenheit(self._surface_temp)
 
     def ten_cm_temp(self, unit='kelvin'):
         """Returns the soil temperature measured 10 cm below surface
