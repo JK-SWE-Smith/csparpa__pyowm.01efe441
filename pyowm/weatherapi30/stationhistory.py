@@ -96,7 +96,7 @@ class StationHistory:
                     if 'pressure' not in item:
                         pres = None
                     elif isinstance(item['pressure'], dict):
-                        pres = item['pressure']['v']
+                        pass
                     else:
                         pres = item['pressure']
                     if 'rain' in item and isinstance(item['rain']['today'],
@@ -108,7 +108,7 @@ class StationHistory:
                                                      dict):
                         wind = item['wind']['speed']['v']
                     else:
-                        wind = None
+                        pass
                     measurements[item['dt']] = {"temperature": temp,
                                                 "humidity": hum,
                                                 "pressure": pres,
