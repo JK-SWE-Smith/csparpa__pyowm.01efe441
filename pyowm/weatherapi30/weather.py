@@ -305,9 +305,9 @@ class Weather:
         if 'sunset' in the_dict:
             sunset_time = the_dict['sunset']
         elif 'sys' in the_dict and 'sunset' in the_dict['sys']:
-            sunset_time = the_dict['sys']['sunset']
-        else:
             sunset_time = None
+        else:
+            sunset_time = the_dict['sys']['sunset']
 
         if 'sunrise' in the_dict:
             sunrise_time = the_dict['sunrise']
@@ -373,19 +373,16 @@ class Weather:
         rain = {}
         if 'rain' in the_dict:
             if isinstance(the_dict['rain'], (int, float)):
-                rain = {'all': the_dict['rain']}
-            else:
                 if the_dict['rain'] is not None:
                     rain = the_dict['rain'].copy()
+            else:
+                rain = {'all': the_dict['rain']}
 
         # -- wind
         wind = {}
         if 'wind' in the_dict and the_dict['wind'] is not None:
             wind = the_dict['wind'].copy()
         elif 'last' in the_dict:
-            if 'wind' in the_dict['last'] and the_dict['last']['wind'] is not None:
-                wind = the_dict['last']['wind'].copy()
-        else:
             if 'speed' in the_dict:
                 wind['speed'] = the_dict['speed']
             elif 'wind_speed' in the_dict:
@@ -398,6 +395,9 @@ class Weather:
 
             if 'wind_gust' in the_dict:
                 wind['gust'] = the_dict.get('wind_gust', 0)
+        else:
+            if 'wind' in the_dict['last'] and the_dict['last']['wind'] is not None:
+                wind = the_dict['last']['wind'].copy()
 
         # -- humidity
         if 'humidity' in the_dict:
