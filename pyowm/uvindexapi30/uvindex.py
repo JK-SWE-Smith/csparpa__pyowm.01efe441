@@ -12,12 +12,6 @@ def uv_intensity_to_exposure_risk(uv_intensity):
         return 'low'
     elif 2.9 <= uv_intensity < 5.9:
         return 'moderate'
-    elif 5.9 <= uv_intensity <  7.9:
-        return 'high'
-    elif 7.9 <= uv_intensity < 10.9:
-        return 'very high'
-    else:
-        return 'extreme'
 
 
 class UVIndex:
