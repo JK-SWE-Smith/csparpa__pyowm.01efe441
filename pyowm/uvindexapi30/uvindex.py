@@ -83,14 +83,6 @@ class UVIndex:
         """
         return formatting.timeformat(self.rec_time, timeformat)
 
-    def get_exposure_risk(self):
-        """
-        Returns a string stating the risk of harm from unprotected sun exposure
-        for the average adult on this UV observation
-        :return: str
-        """
-        return uv_intensity_to_exposure_risk(self.value)
-
     @classmethod
     def from_dict(cls, the_dict):
         """
