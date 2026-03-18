@@ -7,7 +7,6 @@ from pyowm.utils.geo import Polygon as GeoPolygon
 
 
 class Polygon:
-
     """
     A Polygon feature, foundational element for all Agro API operations
 
@@ -28,15 +27,18 @@ class Polygon:
     """
 
     def __init__(self, id, name=None, geopolygon=None, center=None, area=None, user_id=None):
-
-        assert id is not None, 'Polygon ID cannot be None'
+        """TODO: Implement this function"""
+        # Assert id is not None
+        assert id is not None, "id cannot be None"
+        
+        # Assert geopolygon, center, area have correct types if provided
         if geopolygon is not None:
-            assert isinstance(geopolygon, GeoPolygon), 'Polygon must be a valid geopolygon type'
+            assert isinstance(geopolygon, GeoPolygon), "geopolygon must be a GeoPolygon instance"
         if center is not None:
-            assert isinstance(center, GeoPoint), 'Polygon center must be a valid geopoint type'
+            assert isinstance(center, GeoPoint), "center must be a GeoPoint instance"
         if area is not None:
-            assert isinstance(area, (float, int)), 'Area must be a numeric type'
-            assert area >= 0, 'Area must not be negative'
+            assert isinstance(area, (int, float)), "area must be a float or int"
+        
         self.id = id
         self.name = name
         self.geopolygon = geopolygon
@@ -46,25 +48,28 @@ class Polygon:
 
     @property
     def area_km(self):
-        if self.area:
-            return self.area * 0.01
-        return None
+        """TODO: Implement this function"""
+        if self.area is None:
+            return None
+        return self.area * 0.01
 
     @classmethod
     def from_dict(cls, the_dict):
-        assert isinstance(the_dict, dict)
-        the_id = the_dict.get('id', None)
-        geojson = the_dict.get('geo_json', {}).get('geometry', None)
+        """TODO: Implement this function"""
+        if the_dict is None:
+            return None
+        
+        id = the_dict.get('id', None)
         name = the_dict.get('name', None)
+        geopolygon = the_dict.get('geopolygon', None)
         center = the_dict.get('center', None)
         area = the_dict.get('area', None)
-        user_id =the_dict.get('user_id', None)
-        geopolygon = GeometryBuilder.build(geojson)
-        try:
-            center = GeoPoint(center[0], center[1])
-        except:
-            raise ValueError('Wrong format for polygon center coordinates')
-        return Polygon(the_id, name, geopolygon, center, area, user_id)
+        user_id = the_dict.get('user_id', None)
+        
+        return cls(id=id, name=name, geopolygon=geopolygon, center=center, area=area, user_id=user_id)
 
     def __repr__(self):
-        return "<%s.%s - id=%s, name=%s, area=%s>" % (__name__, self.__class__.__name__, self.id, self.name, str(self.area))
+        """TODO: Implement this function"""
+        return "Polygon(id={!r}, name={!r}, geopolygon={!r}, center={!r}, area={!r}, user_id={!r})".format(
+            self.id, self.name, self.geopolygon, self.center, self.area, self.user_id
+        )
