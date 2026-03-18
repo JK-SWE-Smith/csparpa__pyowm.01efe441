@@ -413,11 +413,6 @@ class Forecaster:
         """
         max_humidity = 0
         most_humid = None
-        for weather in self.forecast.weathers:
-            h = weather.humidity
-            if h > max_humidity:
-                max_humidity = h
-                most_humid = weather
         return most_humid
 
     def most_rainy(self):
