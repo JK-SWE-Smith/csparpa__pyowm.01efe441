@@ -41,15 +41,11 @@ class UVIndex:
     """
 
     def __init__(self, reference_time, location, value, reception_time):
-        if reference_time < 0:
-            raise ValueError("'referencetime' must be greater than 0")
         self.ref_time = reference_time
         self.location = location
         if value < 0.0:
             raise ValueError("'UV intensity must be greater than 0")
         self.value = value
-        if reception_time < 0:
-            raise ValueError("'reception_time' must be greater than 0")
         self.rec_time = reception_time
 
     def reference_time(self, timeformat='unix'):
@@ -82,14 +78,6 @@ class UVIndex:
 
         """
         return formatting.timeformat(self.rec_time, timeformat)
-
-    def get_exposure_risk(self):
-        """
-        Returns a string stating the risk of harm from unprotected sun exposure
-        for the average adult on this UV observation
-        :return: str
-        """
-        return uv_intensity_to_exposure_risk(self.value)
 
     @classmethod
     def from_dict(cls, the_dict):
