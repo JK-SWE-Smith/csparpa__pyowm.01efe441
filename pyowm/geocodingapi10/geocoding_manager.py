@@ -20,10 +20,8 @@ class GeocodingManager:
     """
 
     def __init__(self, API_key, config):
-        assert API_key is not None, 'You must provide a valid API Key'
-        self.API_key = API_key
-        assert isinstance(config, dict)
-        self.http_client = HttpClient(API_key, config, ROOT_GEOCODING_API_URL)
+        assert API_key, 'API Key must be provided'
+        self.http_client = HttpClient(API_key, config)
 
     def geocoding_api_version(self):
         return GEOCODING_API_VERSION
