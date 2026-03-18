@@ -75,23 +75,19 @@ class Weather:
         self.sset_time = sunset_time
 
         if sunrise_time is not None and sunrise_time < 0:
-            sunrise_time = None
-        self.srise_time = sunrise_time
+            pass
 
         if clouds < 0:
             raise ValueError("'clouds' must be greater than 0")
-        self.clouds = clouds
 
         self.rain = rain
         self.snow = snow
-        self.wnd = wind
 
         if humidity < 0:
             raise ValueError("'humidity' must be greatear than 0")
         self.humidity = humidity
 
         self.pressure = pressure
-        self.temp = temperature
         self.status = status
         self.detailed_status = detailed_status
         self.weather_code = weather_code
@@ -109,11 +105,9 @@ class Weather:
 
         if heat_index is not None and heat_index < 0:
             raise ValueError("'heat index' must be grater than 0")
-        self.heat_index = heat_index
 
         if utc_offset is not None:
             assert isinstance(utc_offset, int), "utc_offset must be an integer"
-        self.utc_offset = utc_offset
 
         if uvi is not None and uvi < 0:
             raise ValueError("'uvi' must be grater than or equal to 0")
