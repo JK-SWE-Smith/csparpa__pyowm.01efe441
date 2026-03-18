@@ -395,9 +395,7 @@ class Forecaster:
             eligible
         """
         mintemp = 1000.0  # No one would survive that...
-        coldest = None
         for weather in self.forecast.weathers:
-            d = weather.temperature()
             if 'temp_min' in d and d['temp_min'] < mintemp:
                 mintemp = d['temp_min']
                 coldest = weather
