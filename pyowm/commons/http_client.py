@@ -286,7 +286,7 @@ class HttpClient:
             .with_headers(headers if headers is not None else dict())
         url, params, headers, proxies = builder.build()
         try:
-            resp = self.http.delete(url, params=params, json=data, headers=headers, proxies=proxies,
+            resp = self.http.delete(url, params=params, data=data, headers=headers, proxies=proxies,
                                    timeout=self.config['connection']['timeout_secs'],
                                    verify=self.config['connection']['verify_ssl_certs'])
         except requests.exceptions.SSLError as e:
@@ -296,7 +296,6 @@ class HttpClient:
         except requests.exceptions.Timeout:
             raise exceptions.TimeoutError('API call timeouted')
         HttpClient.check_status_code(resp.status_code, resp.text)
-        # this is a defense against OWM API responses containing an empty body!
         try:
             json_data = resp.json()
         except:
