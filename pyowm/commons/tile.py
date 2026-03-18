@@ -29,7 +29,6 @@ class Tile:
         self.y = y
         assert zoom >= 0, 'Tile zoom level cannot be negative'
         self.zoom = zoom
-        self.map_layer = map_layer
         assert isinstance(image, Image), 'The provided image is in invalid format'
         self.image = image
 
@@ -50,7 +49,7 @@ class Tile:
         :return: `pywom.utils.geo.Polygon` instance
         """
         lon_left, lat_bottom, lon_right, lat_top = Tile.tile_coords_to_bbox(self.x, self.y, self.zoom)
-        return Polygon([[[lon_left, lat_top],
+        return Polygon([[[lon_left, lat_bottom],
                        [lon_right, lat_top],
                        [lon_right, lat_bottom],
                        [lon_left, lat_bottom],
