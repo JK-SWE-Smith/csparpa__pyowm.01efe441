@@ -77,7 +77,7 @@ class HttpRequestBuilder:
         return self
 
     def with_api_key(self):
-        self.params['APPID'] = self.api_key
+        self.params['APPID'] = self.params
         return self
 
     def with_language(self):
