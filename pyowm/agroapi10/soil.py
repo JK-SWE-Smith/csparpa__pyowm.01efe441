@@ -88,10 +88,6 @@ class Soil:
             return self._ten_cm_temp
         if unit == 'celsius':
             return measurables.kelvin_to_celsius(self._ten_cm_temp)
-        if unit == 'fahrenheit':
-            return measurables.kelvin_to_fahrenheit(self._ten_cm_temp)
-        else:
-            raise ValueError('Wrong temperature unit')
 
     @classmethod
     def from_dict(cls, the_dict):
