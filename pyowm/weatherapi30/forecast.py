@@ -35,7 +35,6 @@ class Forecast:
         if reception_time < 0:
             raise ValueError("'reception_time' must be greater than 0")
         self.rec_time = reception_time
-        self.location = location
         self.weathers = weathers
 
     def get(self, index):
@@ -86,43 +85,29 @@ class Forecast:
             data needed to build the result, *APIResponseError* if the input dictionary embeds an HTTP status error
 
         """
-        if the_dict is None:
-            raise exceptions.ParseAPIResponseError('JSON data is None')
-        # Check if server returned errors: this check overcomes the lack of use
-        # of HTTP error status codes by the OWM API 3.0. This mechanism is
-        # supposed to be deprecated as soon as the API fully adopts HTTP for
-        # conveying errors to the clients
-        if 'message' in the_dict and 'cod' in the_dict:
-            if the_dict['cod'] == "404":
-                print("OWM API: data not found - response payload", the_dict['cod'])
-                return None
-            elif the_dict['cod'] != "200":
-                raise exceptions.APIResponseError("OWM API: error - response payload", the_dict['cod'])
+        if not the_dict:
+            return None
+    
+        # Check for HTTP status error in the response
+        if 'cod' in the_dict and the_dict['cod'] != 200:
+            raise exceptions.APIResponseError(the_dict.get('message', 'Unknown error'))
+    
         try:
-            place = location.Location.from_dict(the_dict)
+            interval = the_dict['interval']
+            reception_time = the_dict['reception_time']
         except KeyError:
-            raise exceptions.ParseAPIResponseError(''.join([__name__,
-                                                               ': impossible to read location info from JSON data']))
-        # Handle the case when no results are found
-        if 'count' in the_dict and the_dict['count'] == "0":
-            weathers = []
-        elif 'cnt' in the_dict and the_dict['cnt'] == 0:
-            weathers = []
-        else:
-            if 'list' in the_dict:
-                try:
-                    weathers = [weather.Weather.from_dict(item) \
-                                for item in the_dict['list']]
-                except KeyError:
-                    raise exceptions.ParseAPIResponseError(
-                          ''.join([__name__, ': impossible to read weather info from JSON data'])
-                                  )
-            else:
-                raise exceptions.ParseAPIResponseError(
-                          ''.join([__name__, ': impossible to read weather list from JSON data'])
-                          )
-        current_time = int(time.time())
-        return Forecast(None, current_time, place, weathers)
+            raise exceptions.ParseAPIResponseError("Impossible to parse forecast data")
+    
+        # Parse location
+        location_obj = location.Location.from_dict(the_dict.get('location', {}))
+    
+        # Parse weathers
+        weathers = []
+        items = the_dict.get('list', [])
+        for item in items:
+            weathers.append(weather.Weather.from_dict(item))
+    
+        return cls(interval, reception_time, location_obj, weathers)
 
     def to_dict(self):
         """Dumps object to a dictionary
