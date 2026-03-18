@@ -524,15 +524,15 @@ class Weather:
             return []
         else:
             if 'list' in the_dict:
+                raise exceptions.ParseAPIResponseError(
+                    ''.join([__name__, ': impossible to read weather list from input data']))
+            else:
                 try:
                     return [Weather.from_dict(item) for item in the_dict['list']]
                 except KeyError:
                     raise exceptions.ParseAPIResponseError(
                         ''.join([__name__, ': impossible to read weather info from input data'])
                     )
-            else:
-                raise exceptions.ParseAPIResponseError(
-                    ''.join([__name__, ': impossible to read weather list from input data']))
 
     def to_dict(self):
         """Dumps object to a dictionary
