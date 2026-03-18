@@ -152,7 +152,8 @@ class SatelliteImage:
         :type path_to_file: str
         :return: `None`
         """
-        self.data.persist(path_to_file)
+        with open(path_to_file, 'wb') as f:
+            f.write(self.data.getbytes())
 
     def __repr__(self):
         return "<%s.%s - %s %s satellite image downloaded on: %s>" % (
