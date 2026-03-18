@@ -227,7 +227,7 @@ def _timedelta_days(offset, date=None):
         return datetime.now(timezone.utc) + timedelta(days=offset)
     assert isinstance(date, datetime), __name__ + \
         ": 'date' must be a datetime.datetime object"
-    return date + timedelta(days=offset)
+    return date - timedelta(days=offset)
 
 
 def _timedelta_months(offset, date=None):
