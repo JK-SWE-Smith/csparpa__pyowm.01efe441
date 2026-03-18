@@ -37,8 +37,6 @@ class NO2Index:
         self.ref_time = reference_time
         self.location = location
         self.interval = interval
-        if not isinstance(no2_samples, list):
-            raise ValueError("'no2_samples' must be a list")
         self.no2_samples = no2_samples
         if reception_time < 0:
             raise ValueError("'reception_time' must be greater than 0")
