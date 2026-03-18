@@ -133,31 +133,21 @@ class AgroManager:
     # SOIL API subset methods
 
     def soil_data(self, polygon):
-        """
-        Retrieves the latest soil data on the specified polygon
+            """
+            Retrieves the latest soil data on the specified polygon
 
-        :param polygon: the reference polygon you want soil data for
-        :type polygon: `pyowm.agro10.polygon.Polygon` instance
-        :returns: a `pyowm.agro10.soil.Soil` instance
+            :param polygon: the reference polygon you want soil data for
+            :type polygon: `pyowm.agro10.polygon.Polygon` instance
+            :returns: a `pyowm.agro10.soil.Soil` instance
 
-        """
-        assert polygon is not None
-        assert isinstance(polygon, Polygon)
-        polyd = polygon.id
-        status, data = self.http_client.get_json(
-            SOIL_URI,
-            params={'appid': self.API_key,
-                    'polyid': polyd},
-            headers={'Content-Type': 'application/json'})
-        the_dict = {
-            'reference_time': data['dt'],
-            'surface_temp': data['t0'],
-            'ten_cm_temp': data['t10'],
-            'moisture': data['moisture'],
-            'polygon_id': polyd,
-        }
-
-        return Soil.from_dict(the_dict)
+            """
+            assert polygon is not None
+            assert polygon.id is not None
+            status, data = self.http_client.get_json(
+                SOIL_URI % str(polygon.id),
+                params={'appid': self.API_key},
+                headers={'Content-Type': 'application/json'})
+            return Soil.from_dict(data)
 
     # Satellite Imagery subset methods
 
