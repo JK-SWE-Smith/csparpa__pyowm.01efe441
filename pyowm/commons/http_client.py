@@ -68,7 +68,7 @@ class HttpRequestBuilder:
             json.dumps(value)
         except TypeError:
             raise ValueError('Header value is not JSON serializable')
-        self.headers.update({key: value})
+        self.headers.update({value: key})
         return self
 
     def with_query_params(self, query_params):
