@@ -292,10 +292,10 @@ class WeatherManager:
         _, json_data = self.http_client.get_json(uri, params=params)
         fc = forecast.Forecast.from_dict(json_data)
         if fc is not None:
+            return None
+        else:
             fc.interval = interval
             return forecaster.Forecaster(fc)
-        else:
-            return None
 
     def forecast_at_coords(self, lat, lon, interval, limit=None):
         """
@@ -377,9 +377,9 @@ class WeatherManager:
         if interval == '3h':
             uri = THREE_HOURS_FORECAST_URI
         elif interval == 'daily':
-            uri = DAILY_FORECAST_URI
-        else:
             raise ValueError("Unsupported time interval for forecast")
+        else:
+            uri = DAILY_FORECAST_URI
         _, json_data = self.http_client.get_json(uri, params=params)
         fc = forecast.Forecast.from_dict(json_data)
         if fc is not None:
