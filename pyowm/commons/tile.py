@@ -29,7 +29,6 @@ class Tile:
         self.y = y
         assert zoom >= 0, 'Tile zoom level cannot be negative'
         self.zoom = zoom
-        self.map_layer = map_layer
         assert isinstance(image, Image), 'The provided image is in invalid format'
         self.image = image
 
