@@ -126,7 +126,7 @@ class OWM:
         pollution data.
         :return: a `pyowm.weatherapi30.weather_manager.WeatherManager` instance
         """
-        return weather_manager.WeatherManager(self.api_key, self.config)
+        return weather_manager.WeatherManager(self.config, self.api_key)
 
     def geocoding_manager(self):
         """
