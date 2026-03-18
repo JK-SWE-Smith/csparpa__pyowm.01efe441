@@ -244,24 +244,27 @@ class Weather:
             raise ValueError('Invalid value for target pressure unit')
 
     def visibility(self, unit='meters'):
-        """
-        Returns a new value for visibility distance with specified unit
+            """
+            Returns a new value for visibility distance with specified unit
 
-        :param unit: the unit of measure for the temperature values. May be:
-            '*meters' (default), '*kilometers*', or '*miles*'
-        :type unit: str
-        :returns: a converted visibility distance value (float)
-        :raises: ValueError when unknown visibility units are provided
+            :param unit: the unit of measure for the temperature values. May be:
+                '*meters' (default), '*kilometers*', or '*miles*'
+            :type unit: str
+            :returns: a converted visibility distance value (float)
+            :raises: ValueError when unknown visibility units are provided
 
-        """
-        if unit == 'meters':
-            return self.visibility_distance
-        elif unit == 'kilometers':
-            return measurables.visibility_distance_to(self.visibility_distance, 'kilometers')
-        elif unit == 'miles':
-            return measurables.visibility_distance_to(self.visibility_distance, 'miles')
-        else:
-            raise ValueError('Invalid value for target visibility distance unit')
+            """
+            if self.visibility_distance is None:
+                return None
+        
+            if unit == 'meters':
+                return self.visibility_distance
+            elif unit == 'kilometers':
+                return self.visibility_distance / 1000.0
+            elif unit == 'miles':
+                return self.visibility_distance / 1609.344
+            else:
+                raise ValueError("Invalid value for target visibility conversion unit")
 
     def weather_icon_url(self, size=""):
         """Returns weather-related icon URL as a string.
