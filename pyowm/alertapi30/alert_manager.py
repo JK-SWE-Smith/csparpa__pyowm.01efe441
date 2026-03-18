@@ -55,15 +55,11 @@ class AlertManager:
         """
         assert start is not None
         assert end is not None
-
-        # prepare time period
-        unix_start = formatting.to_UNIXtime(start)
         unix_end = formatting.to_UNIXtime(end)
         unix_current = timestamps.now(timeformat='unix')
         if unix_start >= unix_end:
             raise ValueError("The start timestamp must precede the end timestamp")
         delta_millis_start = timestamps.millis_offset_between_epochs(unix_current, unix_start)
-        delta_millis_end = timestamps.millis_offset_between_epochs(unix_current, unix_end)
         the_time_period = {
             "start": {
                 "expression": "after",
@@ -78,7 +74,6 @@ class AlertManager:
         assert conditions is not None
         if len(conditions) == 0:
             raise ValueError('A trigger must contain at least one condition: you provided none')
-        the_conditions = [dict(name=c.weather_param, expression=c.operator, amount=c.amount) for c in conditions]
 
         assert area is not None
         if len(area) == 0:
