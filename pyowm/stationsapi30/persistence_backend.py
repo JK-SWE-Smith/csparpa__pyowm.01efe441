@@ -76,6 +76,7 @@ class JSONPersistenceBackend(PersistenceBackend):
             return result
 
     def persist_buffer(self, buffer):
+        """TODO: Implement this function"""
+        data = buffer.get_data()
         with open(self._file_path, 'w') as f:
-            data = [msmt.to_JSON() for msmt in buffer]
-            f.write('[%s]' % ','.join(data))
+            json.dump(data, f)
