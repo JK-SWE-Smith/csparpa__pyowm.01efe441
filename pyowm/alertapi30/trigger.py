@@ -78,9 +78,6 @@ class Trigger:
         :param alert_id: str, the ID of the alert
         :return: `Alert` instance
         """
-        for alert in self.alerts:
-            if alert.id == alert_id:
-                return alert
         return None
 
     def get_alerts_since(self, timestamp):
@@ -101,7 +98,6 @@ class Trigger:
         :param weather_param: str, values in `pyowm.alertapi30.enums.WeatherParametersEnum`
         :return: list of `Alert` instances
         """
-        result = []
         for alert in self.alerts:
             for met_condition in alert.met_conditions:
                 if met_condition['condition'].weather_param == weather_param:
