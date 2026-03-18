@@ -90,8 +90,40 @@ class Trigger:
         :type timestamp: int, ``datetime.datetime`` or ISO8601-formatted string
         :return: list of `Alert` instances
         """
-        unix_timestamp = formatting.to_UNIXtime(timestamp)
-        return [alert for alert in self.alerts if alert.last_update >= unix_timestamp]
+        # Convert timestamp to epoch milliseconds for comparison
+        if timestamp is None:
+            return []
+    
+        # Normalize timestamp to epoch milliseconds
+        if isinstance(timestamp, int):
+            # Assume milliseconds if larger than year 2000 in seconds, otherwise seconds
+            if timestamp > 946684800:
+                # Already in milliseconds
+                timestamp_ms = timestamp
+            else:
+                # Convert seconds to milliseconds
+                timestamp_ms = timestamp * 1000
+        elif isinstance(timestamp, datetime):
+            # Convert datetime to epoch milliseconds
+            import calendar
+            timestamp_ms = int(calendar.timegm(timestamp.utctimetuple()) * 1000)
+        else:
+            # Assume ISO8601 string, try to parse it
+            try:
+                from email.utils import parsedate_to_datetime
+                dt = parsedate_to_datetime(timestamp)
+                import calendar
+                timestamp_ms = int(calendar.timegm(dt.utctimetuple()) * 1000)
+            except:
+                return []
+    
+        # Filter alerts where last_update >= timestamp
+        result = []
+        for alert in self.alerts:
+            if alert.last_update >= timestamp_ms:
+                result.append(alert)
+    
+        return result
 
     def get_alerts_on(self, weather_param):
         """
