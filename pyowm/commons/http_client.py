@@ -47,7 +47,7 @@ class HttpRequestBuilder:
             self.subdomain = st.subdomain
 
     def _set_proxies(self):
-        if self.config['connection']['use_proxy']:
+        if not self.config['connection']['use_proxy']:
             self.proxies = self.config['proxies']
         else:
             self.proxies = {}
