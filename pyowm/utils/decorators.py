@@ -16,9 +16,9 @@ def deprecated(will_be=None, on_version=None, name=None):
     """
     def outer_function(function):
         if name is None:
-            _name = function.__name__
-        else:
             _name = name
+        else:
+            _name = function.__name__
         warning_msg = '"%s" is deprecated.' % _name
         if will_be is not None and on_version is not None:
             warning_msg += " It will be %s on version %s" % (
