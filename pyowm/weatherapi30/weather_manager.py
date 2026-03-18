@@ -215,12 +215,6 @@ class WeatherManager:
         if zoom <= 0:
             raise ValueError("'zoom' must greater than zero")
         assert type(cluster) is bool, "'cluster' must be a bool"
-        params = {'bbox': ','.join([str(lon_left),
-                                    str(lat_bottom),
-                                    str(lon_right),
-                                    str(lat_top),
-                                    str(zoom)]),
-                  'cluster': 'yes' if cluster else 'no'}
         _, json_data = self.http_client.get_json(BBOX_CITY_URI, params=params)
         return observation.Observation.from_dict_of_lists(json_data)
 
