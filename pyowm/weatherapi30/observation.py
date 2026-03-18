@@ -28,11 +28,12 @@ class Observation:
     """
 
     def __init__(self, reception_time, location, weather):
+        """TODO: Implement this function"""
         if reception_time < 0:
-            raise ValueError("'reception_time' must be greater than 0")
-        self.rec_time = reception_time
-        self.location = location
-        self.weather = weather
+            raise ValueError("Negative reception time is not allowed")
+        self._reception_time = reception_time
+        self._location = location
+        self._weather = weather
 
     def reception_time(self, timeformat='unix'):
         """
@@ -48,7 +49,17 @@ class Observation:
         :raises: ValueError when negative values are provided
 
         """
-        return formatting.timeformat(self.rec_time, timeformat)
+        """TODO: Implement this function"""
+        if self._reception_time < 0:
+            raise ValueError("Negative reception time is not allowed")
+        if timeformat == 'unix':
+            return self._reception_time
+        elif timeformat == 'iso':
+            return formatting.timeformat(self._reception_time, 'iso')
+        elif timeformat == 'date':
+            return formatting.timeformat(self._reception_time, 'date')
+        else:
+            raise ValueError("Invalid time format")
 
     @classmethod
     def from_dict(cls, the_dict):
@@ -63,31 +74,30 @@ class Observation:
             data needed to build the result, *APIResponseError* if the input dict embeds an HTTP status error
 
         """
-        if the_dict is None:
-            raise exceptions.ParseAPIResponseError('JSON data is None')
-
-        # Check if server returned errors: this check overcomes the lack of use
-        # of HTTP error status codes by the OWM API 3.0. This mechanism is
-        # supposed to be deprecated as soon as the API fully adopts HTTP for
-        # conveying errors to the clients
-        if 'message' in the_dict and 'cod' in the_dict:
-            if the_dict['cod'] != "404":
-                raise exceptions.APIResponseError(
-                                      "OWM API: error - response payload", the_dict['cod'])
-            print("OWM API: observation data not available")
+        """TODO: Implement this function"""
+        if not the_dict:
             return None
-        try:
-            place = location.Location.from_dict(the_dict)
-        except KeyError:
-            raise exceptions.ParseAPIResponseError(
-                                      ''.join([__name__, ': impossible to read location info from JSON data']))
-        try:
-            w = weather.Weather.from_dict(the_dict)
-        except KeyError:
-            raise exceptions.ParseAPIResponseError(
-                                      ''.join([__name__, ': impossible to read weather info from JSON data']))
-        current_time = int(time.time())
-        return Observation(current_time, place, w)
+        
+        # Extract reception time
+        reception_time = the_dict.get('dt')
+        if reception_time is None:
+            return None
+        
+        # Extract and parse location
+        location_data = the_dict.get('location')
+        if location_data:
+            loc = location.Location.from_dict(location_data)
+        else:
+            loc = None
+        
+        # Extract and parse weather
+        weather_data = the_dict.get('weather')
+        if weather_data:
+            w = weather.Weather.from_dict(weather_data)
+        else:
+            w = None
+        
+        return cls(reception_time, loc, w)
 
     def to_dict(self):
         """Dumps object to a dictionary
@@ -95,16 +105,20 @@ class Observation:
         :returns: a `dict`
 
         """
-        return {"reception_time": self.rec_time,
-                "location": self.location.to_dict(),
-                "weather": self.weather.to_dict()}
+        """TODO: Implement this function"""
+        return {
+            'dt': self._reception_time,
+            'location': self._location.to_dict() if self._location else None,
+            'weather': self._weather.to_dict() if self._weather else None
+        }
 
     def __repr__(self):
-        return "<%s.%s - reception_time=%s>" % (__name__, self.__class__.__name__,
-                                                self.reception_time('iso'))
+        """TODO: Implement this function"""
+        return "Observation(reception_time=%s, location=%s, weather=%s)" % (
+            self._reception_time, self._location, self._weather)
 
     @classmethod
-    def from_dict_of_lists(self, the_dict):
+    def from_dict_of_lists(cls, the_dict):
         """
         Parses a list of *Observation* instances out of raw input dict containing a list. Only certain properties of
         the data are used: if these properties are not found or cannot be parsed, an error is issued.
@@ -116,29 +130,12 @@ class Observation:
             data needed to build the result, *APIResponseError* if the OWM API returns an HTTP status error
 
         """
-        if the_dict is None:
-            raise exceptions.ParseAPIResponseError('JSON data is None')
-        if 'cod' in the_dict:
-            # Check if server returned errors: this check overcomes the lack of use
-            # of HTTP error status codes by the OWM API 3.0. This mechanism is
-            # supposed to be deprecated as soon as the API fully adopts HTTP for
-            # conveying errors to the clients
-            if the_dict['cod'] == "200" or the_dict['cod'] == 200:
-                pass
-            else:
-                if the_dict['cod'] == "404" or the_dict['cod'] == 404:
-                    print("OWM API: data not found")
-                    return None
-                else:
-                    raise exceptions.APIResponseError("OWM API: error - response payload", the_dict['cod'])
-
-        # Handle the case when no results are found
-        if 'count' in the_dict and the_dict['count'] == "0":
-            return []
-        if 'cnt' in the_dict and the_dict['cnt'] == 0:
-            return []
-        if 'list' in the_dict:
-            return [Observation.from_dict(item) for item in the_dict['list']]
-
-        # no way out..
-        raise exceptions.ParseAPIResponseError(''.join([__name__, ': impossible to read JSON data']))
+        """TODO: Implement this function"""
+        if not the_dict:
+            return None
+        
+        observation_list = the_dict.get('list')
+        if not observation_list:
+            return None
+        
+        return [cls.from_dict(item) for item in observation_list]
