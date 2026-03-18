@@ -557,8 +557,6 @@ class WeatherManager:
         if dt is None:
             dt = int((datetime.now(timezone.utc) - timedelta(days=5)).timestamp())
         else:
-            if not isinstance(dt, int):
-                raise ValueError("dt must be of type int")
             if dt < 0:
                 raise ValueError("dt must be positive")
 
