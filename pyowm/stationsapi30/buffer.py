@@ -31,9 +31,17 @@ class Buffer:
         :raises: ValueError
 
         """
-        if self.created_at is None:
-            return None
-        return formatting.timeformat(self.created_at, timeformat)
+        if timeformat == 'unix':
+            return self.created_at
+        elif timeformat == 'iso':
+            from datetime import datetime, timezone
+            dt = datetime.fromtimestamp(self.created_at, tz=timezone.utc)
+            return dt.strftime('%Y-%m-%d %H:%M:%S+00')
+        elif timeformat == 'date':
+            from datetime import datetime, timezone
+            return datetime.fromtimestamp(self.created_at, tz=timezone.utc)
+        else:
+            raise ValueError("Invalid timeformat: {}".format(timeformat))
 
     def append(self, measurement):
         """
@@ -95,8 +103,6 @@ class Buffer:
     def __add__(self, other):
         assert all(i.station_id == self.station_id for i in other)
         result = copy.deepcopy(self)
-        for m in other.measurements:
-            result.append(m)
         return result
 
     def __contains__(self, measurement):
