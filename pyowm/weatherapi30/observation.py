@@ -131,12 +131,6 @@ class Observation:
                     return None
                 else:
                     raise exceptions.APIResponseError("OWM API: error - response payload", the_dict['cod'])
-
-        # Handle the case when no results are found
-        if 'count' in the_dict and the_dict['count'] == "0":
-            return []
-        if 'cnt' in the_dict and the_dict['cnt'] == 0:
-            return []
         if 'list' in the_dict:
             return [Observation.from_dict(item) for item in the_dict['list']]
 
