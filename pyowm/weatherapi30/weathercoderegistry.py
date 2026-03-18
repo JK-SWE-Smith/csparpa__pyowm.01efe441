@@ -79,6 +79,12 @@ class WeatherCodeRegistry:
         self._code_ranges_dict = code_ranges_dict
 
     def status_for(self, code):
+        for status in self._code_ranges_dict:
+            for _range in self._code_ranges_dict[status]:
+                if is_in(_range['start'],_range['end'],code):
+                    return status
+        return None
+        is_in = lambda start, end, n: start <= n <= end
         """
         Returns the weather status related to the specified weather status
         code, if any is stored, ``None`` otherwise.
@@ -87,12 +93,6 @@ class WeatherCodeRegistry:
         :type code: int
         :returns: the weather status str or ``None`` if the code is not mapped
         """
-        is_in = lambda start, end, n: start <= n <= end
-        for status in self._code_ranges_dict:
-            for _range in self._code_ranges_dict[status]:
-                if is_in(_range['start'],_range['end'],code):
-                    return status
-        return None
 
     @classmethod
     def get_instance(cls):
