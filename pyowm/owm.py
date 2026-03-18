@@ -87,7 +87,7 @@ class OWM:
         Gives an *AlertManager* instance that can be used to read/write weather triggers and alerts data.
         :return: an *AlertManager* instance
         """
-        return alert_manager.AlertManager(self.api_key, self.config)
+        return alert_manager
 
     def city_id_registry(self):
         """
