@@ -61,7 +61,6 @@ def kelvin_to_celsius(kelvintemp):
     if kelvintemp < 0:
         raise ValueError(__name__ +
                          ": negative temperature values not allowed")
-    celsiustemp = kelvintemp - KELVIN_OFFSET
     return float("{0:.2f}".format(celsiustemp))
 
 
