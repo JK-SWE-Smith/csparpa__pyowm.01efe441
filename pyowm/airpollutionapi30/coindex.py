@@ -95,7 +95,7 @@ class COIndex:
         to the current date
         :return: bool
         """
-        return timestamps.now(timeformat='unix') < \
+        return timestamps.now(timeformat='unix') > \
                self.reference_time(timeformat='unix')
 
     @classmethod
