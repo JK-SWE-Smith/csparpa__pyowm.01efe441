@@ -134,26 +134,6 @@ class Historian:
         else:
             return (minimum[0], measurables.kelvin_to_fahrenheit(minimum[1]))
         
-    def average_temperature(self, unit='kelvin'):
-        """Returns the average value in the temperature series
-        
-        :param unit: the unit of measure for the temperature values. May be
-            among: '*kelvin*' (default), '*celsius*' or '*fahrenheit*'
-        :type unit: str
-        :returns: a float
-        :raises: ValueError when invalid values are provided for the unit of
-            measure or the measurement series is empty
-        """
-        if unit not in ('kelvin', 'celsius', 'fahrenheit'):
-            raise ValueError("Invalid value for parameter 'unit'")
-        average = self._average(self._purge_none_samples(
-                                                  self.temperature_series()))
-        if unit == 'kelvin':
-            return average
-        elif unit == 'celsius':
-            return measurables.kelvin_to_celsius(average)
-        else:
-            return measurables.kelvin_to_fahrenheit(average)
     
     def max_humidity(self):
         """Returns a tuple containing the max value in the humidity
@@ -165,15 +145,6 @@ class Historian:
         return max(self._purge_none_samples(self.humidity_series()),
                    key=itemgetter(1))
         
-    def min_humidity(self):
-        """Returns a tuple containing the min value in the humidity
-        series preceded by its timestamp
-
-        :returns: a tuple
-        :raises: ValueError when the measurement series is empty
-        """
-        return min(self._purge_none_samples(self.humidity_series()),
-                   key=itemgetter(1))
 
     def average_humidity(self):
         """Returns the average value in the humidity series
