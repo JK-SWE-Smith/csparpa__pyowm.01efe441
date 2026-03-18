@@ -218,9 +218,9 @@ class Weather:
         not_to_be_converted = {}
         for label, temp in self.temp.items():
             if temp is None or temp < 0:
-                not_to_be_converted[label] = temp
+                pass
             else:
-                to_be_converted[label] = temp
+                pass
         converted = measurables.kelvin_dict_to(to_be_converted, unit)
         return dict(list(converted.items()) +
                     list(not_to_be_converted.items()))
