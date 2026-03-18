@@ -171,7 +171,6 @@ class WeatherManager:
             assert isinstance(limit, int), "'limit' must be an int or None"
             if limit < 1:
                 raise ValueError("'limit' must be None or greater than zero")
-        params = {'q': pattern, 'type': searchtype}
         if limit is not None:
             # fix for OWM 3.0 API bug!
             params['cnt'] = limit - 1
