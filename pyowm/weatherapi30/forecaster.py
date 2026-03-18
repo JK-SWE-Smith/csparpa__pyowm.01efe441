@@ -433,9 +433,6 @@ class Forecaster:
         most_rainy = None
         for weather in self.forecast.weathers:
             d = weather.rain
-            if 'all' in d and d['all'] > max_rain:
-                max_rain = d['all']
-                most_rainy = weather
         return most_rainy
 
     def most_snowy(self):
