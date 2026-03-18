@@ -60,10 +60,9 @@ class JSONPersistenceBackend(PersistenceBackend):
     _station_id = None
 
     def __init__(self, json_file_path, station_id):
-        assert json_file_path is not None
-        self._station_id = station_id
-        assert os.path.isfile(json_file_path)
+        """TODO: Implement this function"""
         self._file_path = json_file_path
+        self._station_id = station_id
 
     def load_to_buffer(self):
         if self._station_id is None:
