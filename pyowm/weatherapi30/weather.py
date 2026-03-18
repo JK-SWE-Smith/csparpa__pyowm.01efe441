@@ -75,23 +75,19 @@ class Weather:
         self.sset_time = sunset_time
 
         if sunrise_time is not None and sunrise_time < 0:
-            sunrise_time = None
-        self.srise_time = sunrise_time
+            pass
 
         if clouds < 0:
             raise ValueError("'clouds' must be greater than 0")
-        self.clouds = clouds
 
         self.rain = rain
         self.snow = snow
-        self.wnd = wind
 
         if humidity < 0:
             raise ValueError("'humidity' must be greatear than 0")
         self.humidity = humidity
 
         self.pressure = pressure
-        self.temp = temperature
         self.status = status
         self.detailed_status = detailed_status
         self.weather_code = weather_code
@@ -109,11 +105,9 @@ class Weather:
 
         if heat_index is not None and heat_index < 0:
             raise ValueError("'heat index' must be grater than 0")
-        self.heat_index = heat_index
 
         if utc_offset is not None:
             assert isinstance(utc_offset, int), "utc_offset must be an integer"
-        self.utc_offset = utc_offset
 
         if uvi is not None and uvi < 0:
             raise ValueError("'uvi' must be grater than or equal to 0")
@@ -507,32 +501,41 @@ class Weather:
         """
         if the_dict is None:
             raise exceptions.ParseAPIResponseError('Data is None')
-        # Check if server returned errors: this check overcomes the lack of use
-        # of HTTP error status codes by the OWM API 3.0. This mechanism is
-        # supposed to be deprecated as soon as the API fully adopts HTTP for
-        # conveying errors to the clients
-        if 'message' in the_dict and 'cod' in the_dict:
-            if the_dict['cod'] == "404":
-                print("OWM API: data not found - response payload: " + \
-                      json.dumps(the_dict))
-                return None
-            elif the_dict['cod'] != "200":
-                raise exceptions.APIResponseError(
-                    "OWM API: error - response payload: " + json.dumps(the_dict), the_dict['cod'])
-        # Handle the case when no results are found
-        if 'cnt' in the_dict and the_dict['cnt'] == "0":
-            return []
-        else:
-            if 'list' in the_dict:
-                try:
-                    return [Weather.from_dict(item) for item in the_dict['list']]
-                except KeyError:
-                    raise exceptions.ParseAPIResponseError(
-                        ''.join([__name__, ': impossible to read weather info from input data'])
-                    )
-            else:
-                raise exceptions.ParseAPIResponseError(
-                    ''.join([__name__, ': impossible to read weather list from input data']))
+    
+        if not the_dict:
+            return None
+    
+        # Find the length of the lists
+        length = None
+        for key, value in the_dict.items():
+            if isinstance(value, list):
+                length = len(value)
+                break
+    
+        if not length:
+            return None
+    
+        weather_list = []
+        for i in range(length):
+            item = {}
+            for key, value in the_dict.items():
+                if isinstance(value, list):
+                    if i < len(value):
+                        item[key] = value[i]
+                    else:
+                        item[key] = None
+                else:
+                    # Non-list values are passed as is (e.g., timezone, uvi)
+                    item[key] = value
+        
+            # Special handling for 'weather' - from_dict expects it to be a list
+            if 'weather' in item and not isinstance(item['weather'], list):
+                item['weather'] = [item['weather']]
+        
+            weather = cls.from_dict(item)
+            weather_list.append(weather)
+    
+        return weather_list
 
     def to_dict(self):
         """Dumps object to a dictionary
