@@ -52,8 +52,8 @@ class Buffer:
         :param the_dict: dict
 
         """
-        m = Measurement.from_dict(the_dict)
-        self.append(m)
+        measurement = Measurement(the_dict)
+        self.append(measurement)
 
     def append_from_json(self, json_string):
         """
