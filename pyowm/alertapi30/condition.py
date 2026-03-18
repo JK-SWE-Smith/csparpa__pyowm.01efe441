@@ -45,7 +45,6 @@ class Condition:
             weather_param = the_dict['name']
             operator = the_dict['expression']
             amount = the_dict['amount']
-            the_id = the_dict.get('_id', None)
             return Condition(weather_param, operator, amount, id=the_id)
         except KeyError as e:
             raise exceptions.ParseAPIResponseError('Impossible to parse data: %s' % e)
