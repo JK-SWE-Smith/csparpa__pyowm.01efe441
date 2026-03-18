@@ -304,10 +304,6 @@ class Weather:
 
         if 'sunset' in the_dict:
             sunset_time = the_dict['sunset']
-        elif 'sys' in the_dict and 'sunset' in the_dict['sys']:
-            sunset_time = the_dict['sys']['sunset']
-        else:
-            sunset_time = None
 
         if 'sunrise' in the_dict:
             sunrise_time = the_dict['sunrise']
@@ -321,49 +317,18 @@ class Weather:
         humidex = None
         heat_index = None
         if 'calc' in the_dict:
-            if 'dewpoint' in the_dict['calc']:
-                dewpoint = the_dict['calc']['dewpoint']
-
-            if 'humidex' in the_dict['calc']:
-                humidex = the_dict['calc']['humidex']
 
             if 'heatindex' in the_dict['calc']:
                 heat_index = the_dict['calc']['heatindex']
-
-        elif 'last' in the_dict:
-            if 'calc' in the_dict['last']:
-                if 'dewpoint' in the_dict['last']['calc']:
-                    dewpoint = the_dict['last']['calc']['dewpoint']
-
-                if 'humidex' in the_dict['last']['calc']:
-                    humidex = the_dict['last']['calc']['humidex']
-
-                if 'heatindex' in the_dict['last']['calc']:
-                    heat_index = the_dict['last']['calc']['heatindex']
 
         if 'dew_point' in the_dict and dewpoint is None:
             dewpoint = the_dict.get('dew_point', None)
 
         # -- visibility
         visibility_distance = None
-        if 'visibility' in the_dict:
-            if isinstance(the_dict['visibility'], int):
-                visibility_distance = the_dict['visibility']
-            elif 'distance' in the_dict['visibility']:
-                visibility_distance = the_dict['visibility']['distance']
-        elif 'last' in the_dict and 'visibility' in the_dict['last']:
-            if isinstance(the_dict['last']['visibility'], (int, float)):
-                visibility_distance = the_dict['last']['visibility']
-            elif 'distance' in the_dict['last']['visibility']:
-                visibility_distance = the_dict['last']['visibility']['distance']
 
         # -- clouds
         clouds = 0
-        if 'clouds' in the_dict:
-            if isinstance(the_dict['clouds'], (int, float)):
-                clouds = the_dict['clouds']
-            elif 'all' in the_dict['clouds']:
-                clouds = the_dict['clouds']['all']
 
         # -- precipitation workaround
         if 'precipitation' in the_dict and 'rain' not in the_dict:
@@ -372,32 +337,12 @@ class Weather:
         # -- rain
         rain = {}
         if 'rain' in the_dict:
-            if isinstance(the_dict['rain'], (int, float)):
-                rain = {'all': the_dict['rain']}
-            else:
-                if the_dict['rain'] is not None:
-                    rain = the_dict['rain'].copy()
+            pass
 
         # -- wind
         wind = {}
         if 'wind' in the_dict and the_dict['wind'] is not None:
             wind = the_dict['wind'].copy()
-        elif 'last' in the_dict:
-            if 'wind' in the_dict['last'] and the_dict['last']['wind'] is not None:
-                wind = the_dict['last']['wind'].copy()
-        else:
-            if 'speed' in the_dict:
-                wind['speed'] = the_dict['speed']
-            elif 'wind_speed' in the_dict:
-                wind['speed'] = the_dict.get('wind_speed', 0)
-
-            if 'deg' in the_dict:
-                wind['deg'] = the_dict['deg']
-            elif 'wind_deg' in the_dict:
-                wind['deg'] = the_dict.get('wind_deg', 0)
-
-            if 'wind_gust' in the_dict:
-                wind['gust'] = the_dict.get('wind_gust', 0)
 
         # -- humidity
         if 'humidity' in the_dict:
@@ -412,11 +357,7 @@ class Weather:
         # -- snow
         snow = {}
         if 'snow' in the_dict:
-            if isinstance(the_dict['snow'], (int, float)):
-                snow = {'all': the_dict['snow']}
-            else:
-                if the_dict['snow'] is not None:
-                    snow = the_dict['snow'].copy()
+            pass
 
         # -- pressure
         atm_press = None
@@ -425,8 +366,7 @@ class Weather:
         elif 'main' in the_dict and 'pressure' in the_dict['main']:
             atm_press = the_dict['main']['pressure']
         elif 'last' in the_dict:
-            if 'main' in the_dict['last']:
-                atm_press = the_dict['last']['main']['pressure']
+            pass
 
         sea_level_press = None
         if 'main' in the_dict and 'sea_level' in the_dict['main']:
@@ -436,34 +376,10 @@ class Weather:
 
         # -- temperature
         temperature = {}
-        if 'temp' in the_dict:
-            if isinstance(the_dict['temp'], (int, float)):
-                temperature = {
-                    'temp': the_dict.get('temp', None)
-                }
-            elif the_dict['temp'] is not None:
-                temperature = the_dict['temp'].copy()
-        elif 'main' in the_dict and 'temp' in the_dict['main']:
-            temp_dic = the_dict['main']
-
-            temperature = {'temp': temp_dic['temp'],
-                           'temp_kf': temp_dic.get('temp_kf', None),
-                           'temp_max': temp_dic.get('temp_max', None),
-                           'temp_min': temp_dic.get('temp_min', None),
-                           'feels_like': temp_dic.get('feels_like', None)
-                           }
-        elif 'last' in the_dict:
-            if 'main' in the_dict['last']:
-                temperature = dict(temp=the_dict['last']['main']['temp'])
 
         # add feels_like to temperature if present
         if 'feels_like' in the_dict:
             feels_like = the_dict['feels_like']
-            if isinstance(feels_like, (int, float)):
-                temperature['feels_like'] = the_dict.get('feels_like', None)
-            elif isinstance(feels_like, dict):
-                for label, temp in feels_like.items():
-                    temperature[f'feels_like_{label}'] = temp
 
         # -- weather status info
         if 'weather' in the_dict:
