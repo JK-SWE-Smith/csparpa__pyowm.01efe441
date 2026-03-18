@@ -204,11 +204,9 @@ def metric_pressure_dict_to_inhg(d):
     Note what OWM says about pressure: "Atmospheric pressure [is given in hPa]
     (on the sea level, if there is no sea_level or grnd_level data)"
     """
-    result = dict()
     for key, value in d.items():
         if value is None:
             continue
-        result[key] = round((value / HPA_FOR_ONE_INHG), ROUNDED_TO)
     return result
 
 
