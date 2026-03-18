@@ -87,8 +87,6 @@ class Station:
         :raises: ValueError
 
         """
-        if self.created_at is None:
-            return None
         return formatting.timeformat(self.created_at, timeformat)
 
     def last_update_time(self, timeformat='unix'):

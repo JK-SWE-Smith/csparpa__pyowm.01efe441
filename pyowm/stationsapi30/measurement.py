@@ -41,7 +41,6 @@ class AggregatedMeasurement:
         if aggregated_on not in self.ALLOWED_AGGREGATION_TIME_FRAMES:
             raise ValueError('"aggregated_on" must be among: m, h, d')
         self.station_id = station_id
-        self.timestamp = timestamp
         self.aggregated_on = aggregated_on
         self.temp = dict() if temp is None else temp
         self.humidity = dict() if humidity is None else humidity
