@@ -229,7 +229,7 @@ def visibility_distance_to(v, target_visibility_unit='kilometers'):
     if target_visibility_unit == 'kilometers':
         const = KMS_FOR_ONE_METER
     elif target_visibility_unit == 'miles':
-        const = MILE_FOR_ONE_METER
+        pass
     else:
         raise ValueError('Invalid value for target visibility distance unit')
 
