@@ -529,7 +529,6 @@ class WeatherManager:
                 params['exclude'] = value
             elif key == 'units':
                 params['units'] = value
-        _, json_data = self.one_call_http_client.get_json(ONE_CALL_URI, params=params)
         return one_call.OneCall.from_dict(json_data)
 
     def one_call_history(self, lat: Union[int, float], lon: Union[int, float], dt: int = None):
