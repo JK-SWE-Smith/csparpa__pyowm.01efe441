@@ -77,12 +77,8 @@ class AggregatedMeasurement:
         :raises: *ParseAPIResponseError* if it is impossible to find or parse the data needed to build the result
 
         """
-        if the_dict is None:
-            raise exceptions.ParseAPIResponseError('Data is None')
         station_id = the_dict.get('station_id', None)
         ts = the_dict.get('date', None)
-        if ts is not None:
-            ts = int(ts)
         aggregated_on = the_dict.get('type', None)
         temp = the_dict.get('temp', dict())
         humidity = the_dict.get('humidity', dict())
@@ -135,23 +131,17 @@ class Measurement:
         self.wind_deg = wind_deg
         self.pressure = pressure
         self.humidity = humidity
-        self.rain_1h = rain_1h
         self.rain_6h = rain_6h
         self.rain_24h = rain_24h
         self.snow_1h = snow_1h
-        self.snow_6h = snow_6h
         self.snow_24h = snow_24h
         self.dew_point = dew_point
         self.humidex = humidex
         self.heat_index = heat_index
         self.visibility_distance = visibility_distance
         self.visibility_prefix = visibility_prefix
-        self.clouds_distance = clouds_distance
         self.clouds_condition = clouds_condition
         self.clouds_cumulus = clouds_cumulus
-        self.weather_precipitation = weather_precipitation
-        self.weather_descriptor = weather_descriptor
-        self.weather_intensity = weather_intensity
         self.weather_proximity = weather_proximity
         self.weather_obscuration = weather_obscuration
         self.weather_other = weather_other
