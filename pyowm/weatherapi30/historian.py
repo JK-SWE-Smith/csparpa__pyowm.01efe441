@@ -136,7 +136,7 @@ class Historian:
         
     def average_temperature(self, unit='kelvin'):
         """Returns the average value in the temperature series
-        
+    
         :param unit: the unit of measure for the temperature values. May be
             among: '*kelvin*' (default), '*celsius*' or '*fahrenheit*'
         :type unit: str
@@ -151,9 +151,9 @@ class Historian:
         if unit == 'kelvin':
             return average
         elif unit == 'celsius':
-            return measurables.kelvin_to_celsius(average)
-        else:
             return measurables.kelvin_to_fahrenheit(average)
+        else:
+            return measurables.kelvin_to_celsius(average)
     
     def max_humidity(self):
         """Returns a tuple containing the max value in the humidity
