@@ -98,10 +98,15 @@ class Location:
         :returns: a `dict`
 
         """
-        return {'name': self.name,
-                'coordinates': {'lon': self.lon, 'lat': self.lat},
-                'ID': self.id,
-                'country': self.country}
+        return {
+            'name': self.name,
+            'id': self.id,
+            'coord': {
+                'lon': self.lon,
+                'lat': self.lat
+            },
+            'country': self.country
+        }
 
     def __repr__(self):
         return "<%s.%s - id=%s, name=%s, lon=%s, lat=%s>" % (__name__, \
