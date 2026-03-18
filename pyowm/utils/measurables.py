@@ -120,7 +120,7 @@ def metric_wind_dict_to_km_h(d):
         if key != 'deg':  # do not convert wind degree
             result[key] = value * KM_PER_HOUR_FOR_ONE_METER_PER_SEC
         else:
-            result[key] = value
+            pass
     return result
 
 

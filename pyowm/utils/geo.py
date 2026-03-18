@@ -76,18 +76,21 @@ class Point(Geometry):
     :raises: *ValueError* when negative values are provided
 
     """
+
     def __init__(self, lon, lat):
         assert_is_lon(lon)
         assert_is_lat(lat)
+        self._lon = lon
+        self._lat = lat
         self._geom = geojson.Point((lon, lat))
 
     @property
     def lon(self):
-        return self._geom['coordinates'][0]
+        return self._lon
 
     @property
     def lat(self):
-        return self._geom['coordinates'][1]
+        return self._lat
 
     def bounding_square_polygon(self, inscribed_circle_radius_km=10.0):
         """
@@ -103,46 +106,54 @@ class Point(Geometry):
          :type inscribed_circle_radius_km: int or float
          :return: a `pyowm.utils.geo.Polygon` instance
          """
-        assert isinstance(inscribed_circle_radius_km, (int, float))
-        assert inscribed_circle_radius_km > 0., 'Radius must be greater than zero'
-
-        # turn metric distance to radians on the approximated local sphere
-        rad_distance = float(inscribed_circle_radius_km) / EARTH_RADIUS_KM
-
-        # calculating min/max lat for bounding box
-        bb_min_lat_deg = self.lat * math.pi/180. - rad_distance
-        bb_max_lat_deg = self.lat * math.pi/180. + rad_distance
-
-        # now checking for poles...
-        if bb_min_lat_deg > math.radians(-90) and bb_max_lat_deg < math.radians(90):  # no poles in the bounding box
-            delta_lon = math.asin(math.sin(rad_distance) / math.cos(math.radians(self.lat)))
-
-            bb_min_lon_deg = math.radians(self.lon) - delta_lon
-            if bb_min_lon_deg < math.radians(-180):
-                bb_min_lon_deg += 2 * math.pi
-
-            bb_max_lon_deg = math.radians(self.lon) + delta_lon
-            if bb_max_lon_deg > math.radians(180):
-                bb_max_lon_deg -= 2 * math.pi
-        else:   # a pole is contained in the bounding box
-            bb_min_lat_deg = max(bb_min_lat_deg, math.radians(-90))
-            bb_max_lat_deg = min(bb_max_lat_deg, math.radians(90))
-            bb_min_lon_deg = math.radians(-180)
-            bb_max_lon_deg = math.radians(180)
-
-        # turn back from radians to decimal
-        bb_min_lat = bb_min_lat_deg * 180./math.pi
-        bb_max_lat = bb_max_lat_deg * 180./math.pi
-        bb_min_lon = bb_min_lon_deg * 180./math.pi
-        bb_max_lon = bb_max_lon_deg * 180./math.pi
-
-        return Polygon([[
-            [bb_min_lon, bb_max_lat],
-            [bb_max_lon, bb_max_lat],
-            [bb_max_lon, bb_min_lat],
-            [bb_min_lon, bb_min_lat],
-            [bb_min_lon, bb_max_lat]
-        ]])
+        # Angular distance in radians
+        d = inscribed_circle_radius_km / EARTH_RADIUS_KM
+        
+        # Convert to radians
+        lat_rad = math.radians(self._lat)
+        lon_rad = math.radians(self._lon)
+        
+        # Calculate bounding latitude
+        min_lat_rad = lat_rad - d
+        max_lat_rad = lat_rad + d
+        
+        # Calculate bounding longitude
+        # Using the approximation: d / cos(lat)
+        # Handle edge case when cos(lat) is close to 0 (near poles)
+        cos_lat = math.cos(lat_rad)
+        if abs(cos_lat) < 1e-10:
+            # Near the poles, longitude is undefined/irrelevant
+            min_lon_rad = -math.pi
+            max_lon_rad = math.pi
+        else:
+            min_lon_rad = lon_rad - d / cos_lat
+            max_lon_rad = lon_rad + d / cos_lat
+        
+        # Convert back to degrees
+        min_lat = math.degrees(min_lat_rad)
+        max_lat = math.degrees(max_lat_rad)
+        min_lon = math.degrees(min_lon_rad)
+        max_lon = math.degrees(max_lon_rad)
+        
+        # Normalize longitude to -180 to 180
+        min_lon = ((min_lon + 180) % 360) - 180
+        max_lon = ((max_lon + 180) % 360) - 180
+        
+        # Clamp latitude to valid range
+        min_lat = max(min_lat, -90.0)
+        max_lat = min(max_lat, 90.0)
+        
+        # Create polygon points (closed polygon)
+        # Square polygon corners
+        polygon_coords = [
+            [min_lon, min_lat],
+            [max_lon, min_lat],
+            [max_lon, max_lat],
+            [min_lon, max_lat],
+            [min_lon, min_lat]  # closing point
+        ]
+        
+        return Polygon([polygon_coords])
 
     def geojson(self):
         return geojson.dumps(self._geom)
@@ -158,12 +169,11 @@ class Point(Geometry):
         :return: `pyowm.utils.geo.Point` instance
         """
         geom = geojson.loads(json.dumps(the_dict))
-        result = Point(0, 0)
-        result._geom = geom
-        return result
+        coords = geom['coordinates']
+        return cls(coords[0], coords[1])
 
     def __repr__(self):
-        return "<%s.%s - lon=%s, lat=%s>" % (__name__, self.__class__.__name__, self.lon, self.lat)
+        return "Point(lon={}, lat={})".format(self._lon, self._lat)
 
 
 class MultiPoint(Geometry):
