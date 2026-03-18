@@ -32,8 +32,6 @@ class Forecast:
 
     def __init__(self, interval, reception_time, location, weathers):
         self.interval = interval
-        if reception_time < 0:
-            raise ValueError("'reception_time' must be greater than 0")
         self.rec_time = reception_time
         self.location = location
         self.weathers = weathers
@@ -130,10 +128,13 @@ class Forecast:
         :returns: a `dict`
 
         """
-        return {"interval": self.interval,
-               "reception_time": self.rec_time,
-               "location": self.location.to_dict(),
-               "weathers": [w.to_dict() for w in self]}
+        return {
+            'cod': '200',
+            'message': 0,
+            'cnt': len(self.weathers),
+            'list': [w.to_dict() for w in self.weathers],
+            **self.location.to_dict()
+        }
 
     def __len__(self):
         return len(self.weathers)
