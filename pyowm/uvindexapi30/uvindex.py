@@ -66,7 +66,7 @@ class UVIndex:
         :raises: ValueError when negative values are provided
 
         """
-        return formatting.timeformat(self.ref_time, timeformat)
+        return formatting.timeformat(self.refTime, timeformat)
 
     def reception_time(self, timeformat='unix'):
         """
