@@ -15,12 +15,12 @@ def deprecated(will_be=None, on_version=None, name=None):
     :return: callable
     """
     def outer_function(function):
-        if name is None:
+        if name is not None:
             _name = function.__name__
         else:
             _name = name
         warning_msg = '"%s" is deprecated.' % _name
-        if will_be is not None and on_version is not None:
+        if will_be is None or on_version is None:
             warning_msg += " It will be %s on version %s" % (
                 will_be,
                 '.'.join(map(str, on_version)))
