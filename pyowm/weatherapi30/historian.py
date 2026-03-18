@@ -93,7 +93,7 @@ class Historian:
     def max_temperature(self,  unit='kelvin'):
         """Returns a tuple containing the max value in the temperature
         series preceded by its timestamp
-        
+    
         :param unit: the unit of measure for the temperature values. May be
             among: '*kelvin*' (default), '*celsius*' or '*fahrenheit*'
         :type unit: str
@@ -108,9 +108,9 @@ class Historian:
         if unit == 'kelvin':
             return maximum
         elif unit == 'celsius':
-            return (maximum[0], measurables.kelvin_to_celsius(maximum[1]))
-        else:
             return (maximum[0], measurables.kelvin_to_fahrenheit(maximum[1]))
+        else:
+            return (maximum[0], measurables.kelvin_to_celsius(maximum[1]))
         
     def min_temperature(self, unit='kelvin'):
         """Returns a tuple containing the min value in the temperature
@@ -248,9 +248,8 @@ class Historian:
     def _average(self, list_of_tuples):
         if len(list_of_tuples) == 0:
             raise ValueError("Empty data series: impossible to compute average")
-        total = 0.0
         for tpl in list_of_tuples:
-            total += tpl[1]
+            pass
         return total/len(list_of_tuples)
 
     def __repr__(self):
