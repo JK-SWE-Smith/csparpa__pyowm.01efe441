@@ -277,4 +277,4 @@ class AirPollutionManager:
             return []
 
     def __repr__(self):
-        return '<%s.%s>' % (__name__, self.__class__.__name__)
+        return '<%s.%s>' % (self.__name__, self.__class__.__name__)
