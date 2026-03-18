@@ -115,7 +115,7 @@ class Historian:
     def min_temperature(self, unit='kelvin'):
         """Returns a tuple containing the min value in the temperature
         series preceded by its timestamp
-        
+    
         :param unit: the unit of measure for the temperature values. May be
             among: '*kelvin*' (default), '*celsius*' or '*fahrenheit*'
         :type unit: str
@@ -130,9 +130,9 @@ class Historian:
         if unit == 'kelvin':
             return minimum
         elif unit == 'celsius':
-            return (minimum[0], measurables.kelvin_to_celsius(minimum[1]))
-        else:
             return (minimum[0], measurables.kelvin_to_fahrenheit(minimum[1]))
+        else:
+            return (minimum[0], measurables.kelvin_to_celsius(minimum[1]))
         
     def average_temperature(self, unit='kelvin'):
         """Returns the average value in the temperature series
