@@ -398,9 +398,6 @@ class Forecaster:
         coldest = None
         for weather in self.forecast.weathers:
             d = weather.temperature()
-            if 'temp_min' in d and d['temp_min'] < mintemp:
-                mintemp = d['temp_min']
-                coldest = weather
         return coldest
 
     def most_humid(self):
