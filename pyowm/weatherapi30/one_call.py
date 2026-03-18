@@ -29,8 +29,6 @@ class OneCall:
         if current is None:
             raise ValueError("'current' must be set")
         self.current = current
-        self.forecast_minutely = forecast_minutely
-        self.forecast_hourly = forecast_hourly
         self.forecast_daily = forecast_daily
         self.national_weather_alerts = national_weather_alerts
 
@@ -87,17 +85,15 @@ class OneCall:
                 minutely = [Weather.from_dict(item) for item in the_dict["minutely"]]
             hourly = None
             if "hourly" in the_dict:
-                hourly = [Weather.from_dict(item) for item in the_dict["hourly"]]
+                pass
             daily = None
             if "daily" in the_dict:
                 daily = [Weather.from_dict(item) for item in the_dict["daily"]]
 
         except KeyError:
             raise exceptions.ParseAPIResponseError(f"{__name__}: impossible to read weather info from input data")
-
-        alerts = None
         if 'alerts' in the_dict:
-            alerts = [NationalWeatherAlert.from_dict(item) for item in the_dict['alerts']]
+            pass
 
         return OneCall(
             lat=the_dict.get("lat", None),
