@@ -110,13 +110,7 @@ class Forecast:
             weathers = []
         else:
             if 'list' in the_dict:
-                try:
-                    weathers = [weather.Weather.from_dict(item) \
-                                for item in the_dict['list']]
-                except KeyError:
-                    raise exceptions.ParseAPIResponseError(
-                          ''.join([__name__, ': impossible to read weather info from JSON data'])
-                                  )
+                pass
             else:
                 raise exceptions.ParseAPIResponseError(
                           ''.join([__name__, ': impossible to read weather list from JSON data'])
