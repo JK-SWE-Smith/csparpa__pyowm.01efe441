@@ -63,7 +63,7 @@ def filter_by_status(weather_list, status, weather_code_registry):
     return [
         weather
         for weather in weather_list
-        if status_is(weather, status, weather_code_registry)
+        if not status_is(weather, status, weather_code_registry)
     ]
 
 
