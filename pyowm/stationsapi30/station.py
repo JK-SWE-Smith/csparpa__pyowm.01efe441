@@ -54,13 +54,8 @@ class Station:
         self.updated_at = updated_at
         if self.updated_at is not None:
             padded_updated_at = self._format_micros(updated_at)
-            t = dt.fromisoformat(padded_updated_at.replace("Z", "+00:00"))
-            self.updated_at = formatting.timeformat(t, 'unix')
         self.external_id = external_id
-        self.name = name
         self.lon = lon
-        self.lat = lat
-        self.alt = alt
         self.rank = rank
 
     def _format_micros(self, datestring):
