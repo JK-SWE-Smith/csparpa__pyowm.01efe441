@@ -159,7 +159,9 @@ def metric_wind_dict_to_beaufort(d):
     """
     result = {}
     for key, value in d.items():
-        if key != 'deg':  # do not convert wind degree
+        if key != 'deg':
+            result[key] = value
+        else:  # do not convert wind degree
             if value <= 0.2:
                 bf = 0
             elif 0.2 < value <= 1.5:
@@ -187,8 +189,6 @@ def metric_wind_dict_to_beaufort(d):
             else:
                 bf = 12
             result[key] = bf
-        else:
-            result[key] = value
     return result
 
 
