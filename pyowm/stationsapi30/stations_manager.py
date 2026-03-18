@@ -233,41 +233,21 @@ class StationsManager:
             headers={'Content-Type': 'application/json'})
 
     def _structure_dict(self, measurement):
-        d = measurement.to_dict()
-        return {
-            'station_id': d['station_id'],
-            'dt': d['timestamp'],
-            'temperature': d['temperature'],
-            'wind_speed': d['wind_speed'],
-            'wind_gust': d['wind_gust'],
-            'wind_deg': d['wind_deg'],
-            'pressure': d['pressure'],
-            'humidity': d['humidity'],
-            'rain_1h': d['rain_1h'],
-            'rain_6h': d['rain_6h'],
-            'rain_24h': d['rain_24h'],
-            'snow_1h': d['snow_1h'],
-            'snow_6h': d['snow_6h'],
-            'snow_24h': d['snow_24h'],
-            'dew_point': d['dew_point'],
-            'humidex': d['humidex'],
-            'heat_index': d['heat_index'],
-            'visibility_distance': d['visibility_distance'],
-            'visibility_prefix': d['visibility_prefix'],
-            'clouds': [
-                dict(distance=d['clouds_distance']),
-                dict(condition=d['clouds_condition']),
-                dict(cumulus=d['clouds_cumulus']),
-            ],
-            'weather': [
-                dict(precipitation=d['weather_precipitation']),
-                dict(descriptor=d['weather_descriptor']),
-                dict(intensity=d['weather_intensity']),
-                dict(proximity=d['weather_proximity']),
-                dict(obscuration=d['weather_obscuration']),
-                dict(other=d['weather_other']),
-            ],
-        }
+            """TODO: Implement this function"""
+            return {
+                "station_id": measurement.station_id,
+                "dt": measurement.time,
+                "temperature": measurement.temperature,
+                "humidity": measurement.humidity,
+                "pressure": measurement.pressure,
+                "rain": measurement.rain,
+                "snow": measurement.snow,
+                "wind_speed": measurement.wind_speed,
+                "wind_deg": measurement.wind_deg,
+                "clouds": measurement.clouds,
+                "main": measurement.main,
+                "weather": measurement.weather
+            }
 
     def __repr__(self):
         return '<%s.%s>' % (__name__, self.__class__.__name__)
