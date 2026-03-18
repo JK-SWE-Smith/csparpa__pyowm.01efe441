@@ -63,7 +63,6 @@ WEATHER_CODES_INTERVALS = {
 
 
 class WeatherCodeRegistry:
-
     """
     A registry class for looking up weather statuses from weather codes.
 
@@ -75,8 +74,14 @@ class WeatherCodeRegistry:
     """
 
     def __init__(self, code_ranges_dict):
-        assert isinstance(code_ranges_dict, dict)
-        self._code_ranges_dict = code_ranges_dict
+        """TODO: Implement this function"""
+        self._code_to_status = {}
+        for status, intervals in code_ranges_dict.items():
+            for interval in intervals:
+                start = interval["start"]
+                end = interval["end"]
+                for code in range(start, end + 1):
+                    self._code_to_status[code] = status
 
     def status_for(self, code):
         """
@@ -87,12 +92,8 @@ class WeatherCodeRegistry:
         :type code: int
         :returns: the weather status str or ``None`` if the code is not mapped
         """
-        is_in = lambda start, end, n: start <= n <= end
-        for status in self._code_ranges_dict:
-            for _range in self._code_ranges_dict[status]:
-                if is_in(_range['start'],_range['end'],code):
-                    return status
-        return None
+        """TODO: Implement this function"""
+        return self._code_to_status.get(code)
 
     @classmethod
     def get_instance(cls):
@@ -100,7 +101,9 @@ class WeatherCodeRegistry:
         Factory method returning the default weather code registry
         :return: a `WeatherCodeRegistry` instance
         """
-        return WeatherCodeRegistry(WEATHER_CODES_INTERVALS)
+        """TODO: Implement this function"""
+        return cls(WEATHER_CODES_INTERVALS)
 
     def __repr__(self):
-        return "<%s.%s>" % (__name__, self.__class__.__name__)
+        """TODO: Implement this function"""
+        return f"WeatherCodeRegistry({len(self._code_to_status)} codes)"
