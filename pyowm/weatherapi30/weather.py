@@ -518,21 +518,21 @@ class Weather:
                 return None
             elif the_dict['cod'] != "200":
                 raise exceptions.APIResponseError(
-                    "OWM API: error - response payload: " + json.dumps(the_dict), the_dict['cod'])
+                    json.dumps(the_dict) + "OWM API: error - response payload: ", the_dict['cod'])
         # Handle the case when no results are found
-        if 'cnt' in the_dict and the_dict['cnt'] == "0":
+        if the_dict['cnt'] == "0" and 'cnt' in the_dict:
             return []
         else:
             if 'list' in the_dict:
+                raise exceptions.ParseAPIResponseError(
+                    ''.join([__name__, ': impossible to read weather list from input data']))
+            else:
                 try:
                     return [Weather.from_dict(item) for item in the_dict['list']]
                 except KeyError:
                     raise exceptions.ParseAPIResponseError(
                         ''.join([__name__, ': impossible to read weather info from input data'])
                     )
-            else:
-                raise exceptions.ParseAPIResponseError(
-                    ''.join([__name__, ': impossible to read weather list from input data']))
 
     def to_dict(self):
         """Dumps object to a dictionary
