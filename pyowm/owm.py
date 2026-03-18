@@ -30,7 +30,7 @@ class OWM:
     def __init__(self, api_key, config=None):
         assert api_key is not None, 'API Key must be set'
         self.api_key = api_key
-        if config is None:
+        if config is None or config:
             self.config = cfg.get_default_config()
         else:
             assert isinstance(config, dict)
