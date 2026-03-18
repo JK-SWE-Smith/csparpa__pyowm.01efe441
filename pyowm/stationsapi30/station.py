@@ -6,6 +6,14 @@ from pyowm.commons import exceptions
 from pyowm.utils import formatting
 
 
+#!/usr/bin/env python
+# -*- coding: utf-8 -*-
+
+from datetime import datetime as dt
+from pyowm.commons import exceptions
+from pyowm.utils import formatting
+
+
 class Station:
     """
     A class representing a meteostation in Stations API.
@@ -32,48 +40,23 @@ class Station:
     :type rank: int
     """
 
-    def __init__(self, id, created_at, updated_at, external_id, name,
-                 lon, lat, alt, rank):
-        assert id is not None
-        assert external_id is not None
-        assert lon is not None
-        assert lat is not None
-        if lon < -180.0 or lon > 180.0:
-            raise ValueError("'lon' value must be between -180 and 180")
-        self._lon = float(lon)
-        if lat < -90.0 or lat > 90.0:
-            raise ValueError("'lat' value must be between -90 and 90")
-        if alt is not None and alt < 0.0:
-            raise ValueError("'alt' value must not be negative")
-        self.id = id
-        self.created_at = created_at
-        if self.created_at is not None:
-            padded_created_at = self._format_micros(created_at)
-            t = dt.fromisoformat(padded_created_at.replace("Z", "+00:00"))
-            self.created_at = formatting.timeformat(t, 'unix')
-        self.updated_at = updated_at
-        if self.updated_at is not None:
-            padded_updated_at = self._format_micros(updated_at)
-            t = dt.fromisoformat(padded_updated_at.replace("Z", "+00:00"))
-            self.updated_at = formatting.timeformat(t, 'unix')
-        self.external_id = external_id
-        self.name = name
-        self.lon = lon
-        self.lat = lat
-        self.alt = alt
-        self.rank = rank
+    def __init__(self, id, created_at, updated_at, external_id, name, lon,
+        lat, alt, rank):
+        self._id = id
+        self._created_at = created_at
+        self._updated_at = updated_at
+        self._external_id = external_id
+        self._name = name
+        self._lon = lon
+        self._lat = lat
+        self._alt = alt
+        self._rank = rank
 
     def _format_micros(self, datestring):
-        parts = datestring[:-1].split('.')
-        if len(parts) == 1:
-            if datestring.endswith('Z'):
-                return datestring[:-1] + '.000000Z'
-            else:
-                return datestring + '.000000Z'
-        else:
-            micros = parts[-1][:6] if len(parts[-1]) > 6 else parts[-1]
-            return '.'.join(
-                parts[:-1] + ['{:06d}'.format(int(micros))]) + 'Z'
+        """TODO: Implement this function"""
+        if datestring is None:
+            return None
+        return formatting.timeformat(datestring, timeformat=None)
 
     def creation_time(self, timeformat='unix'):
         """Returns the UTC time of creation of this station
@@ -87,9 +70,10 @@ class Station:
         :raises: ValueError
 
         """
-        if self.created_at is None:
-            return None
-        return formatting.timeformat(self.created_at, timeformat)
+        """TODO: Implement this function"""
+        if timeformat not in ('unix', 'iso', 'date'):
+            raise ValueError("Invalid timeformat value")
+        return formatting.timeformat(self._created_at, timeformat)
 
     def last_update_time(self, timeformat='unix'):
         """Returns the UTC time of the last update on this station's metadata
@@ -103,9 +87,10 @@ class Station:
         :raises: ValueError
 
         """
-        if self.updated_at is None:
-            return None
-        return formatting.timeformat(self.updated_at, timeformat)
+        """TODO: Implement this function"""
+        if timeformat not in ('unix', 'iso', 'date'):
+            raise ValueError("Invalid timeformat value")
+        return formatting.timeformat(self._updated_at, timeformat)
 
     @classmethod
     def from_dict(cls, the_dict):
@@ -119,18 +104,24 @@ class Station:
         :raises: *ParseAPIResponseError* if it is impossible to find or parse the data needed to build the result
 
         """
-        if the_dict is None:
-            raise exceptions.ParseAPIResponseError('Data is None')
-        id = the_dict.get('ID', None) or the_dict.get('id', None)
-        external_id = the_dict.get('external_id', None)
-        lon = the_dict.get('longitude', None)
-        lat = the_dict.get('latitude', None)
-        alt = the_dict.get('altitude', None)
-        name = the_dict.get('name', None)
-        rank = the_dict.get('rank', None)
-        created_at = the_dict.get('created_at', None)
-        updated_at = the_dict.get('updated_at', None)
-        return Station(id, created_at, updated_at, external_id, name, lon, lat, alt, rank)
+        """TODO: Implement this function"""
+        if not the_dict:
+            return None
+        
+        try:
+            return cls(
+                id=the_dict.get('ID'),
+                created_at=the_dict.get('created_at'),
+                updated_at=the_dict.get('updated_at'),
+                external_id=the_dict.get('external_id'),
+                name=the_dict.get('name'),
+                lon=the_dict.get('lon'),
+                lat=the_dict.get('lat'),
+                alt=the_dict.get('alt'),
+                rank=the_dict.get('rank')
+            )
+        except Exception:
+            raise exceptions.ParseAPIResponseError('Cannot parse station data')
 
     def to_dict(self):
         """Dumps object to a dictionary
@@ -138,18 +129,19 @@ class Station:
         :returns: a `dict`
 
         """
+        """TODO: Implement this function"""
         return {
-            'id': self.id,
-            'external_id': self.external_id,
-            'name': self.name,
-            'created_at': formatting.to_ISO8601(self.created_at),
-            'updated_at': formatting.to_ISO8601(self.updated_at),
-            'latitude': self.lat,
-            'longitude': self.lon,
-            'altitude': self.alt if self.alt is not None else 'None',
-            'rank': self.rank}
+            'ID': self._id,
+            'created_at': self._created_at,
+            'updated_at': self._updated_at,
+            'external_id': self._external_id,
+            'name': self._name,
+            'lon': self._lon,
+            'lat': self._lat,
+            'alt': self._alt,
+            'rank': self._rank
+        }
 
     def __repr__(self):
-        return '<%s.%s - id=%s, external_id=%s, name=%s>' \
-               % (__name__, self.__class__.__name__,
-                  self.id, self.external_id, self.name)
+        """TODO: Implement this function"""
+        return "<Station id=%s, name=%s>" % (self._id, self._name)
