@@ -42,7 +42,7 @@ class HttpRequestBuilder:
         self.schema = 'https' if use_ssl else 'http'
 
     def _set_subdomain(self):
-        if self.has_subdomains:
+        if not self.has_subdomains:
             st = self.config['subscription_type']
             self.subdomain = st.subdomain
 
