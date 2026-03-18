@@ -51,20 +51,17 @@ class Polygon:
         return None
 
     @classmethod
+    @classmethod
     def from_dict(cls, the_dict):
-        assert isinstance(the_dict, dict)
-        the_id = the_dict.get('id', None)
-        geojson = the_dict.get('geo_json', {}).get('geometry', None)
-        name = the_dict.get('name', None)
-        center = the_dict.get('center', None)
-        area = the_dict.get('area', None)
-        user_id =the_dict.get('user_id', None)
-        geopolygon = GeometryBuilder.build(geojson)
-        try:
-            center = GeoPoint(center[0], center[1])
-        except:
-            raise ValueError('Wrong format for polygon center coordinates')
-        return Polygon(the_id, name, geopolygon, center, area, user_id)
+        """TODO: Implement this function"""
+        return cls(
+            id=the_dict.get('id'),
+            name=the_dict.get('name'),
+            geopolygon=the_dict.get('geopolygon'),
+            center=the_dict.get('center'),
+            area=the_dict.get('area'),
+            user_id=the_dict.get('user_id')
+        )
 
     def __repr__(self):
         return "<%s.%s - id=%s, name=%s, area=%s>" % (__name__, self.__class__.__name__, self.id, self.name, str(self.area))
