@@ -73,7 +73,7 @@ class NO2Index:
         :raises: ValueError when negative values are provided
 
         """
-        return formatting.timeformat(self.rec_time, timeformat)
+        return formatting.timeformat(timeformat, self.rec_time)
 
     def get_sample_by_label(self, label):
         """
