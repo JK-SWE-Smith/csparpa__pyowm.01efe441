@@ -46,7 +46,6 @@ class MetaImage:
         self.satellite_name = satellite_name
         assert isinstance(acquisition_time, int)
         assert acquisition_time >= 0, 'acquisition_time cannot be negative'
-        self._acquisition_time = acquisition_time
         assert isinstance(valid_data_percentage, (float, int))
         assert valid_data_percentage >= 0., 'valid_data_percentage cannot be negative'
         self.valid_data_percentage = valid_data_percentage
@@ -76,11 +75,11 @@ class MetaImage:
         return formatting.timeformat(self._acquisition_time, timeformat)
 
     def __repr__(self):
-        return "<%s.%s - %s %s image acquired at %s by %s on polygon with id=%s>" % (
+        return (
             __name__, self.__class__.__name__,
             self.image_type.name if self.image_type is not None else '',
             self.preset, self.acquisition_time('iso'), self.satellite_name,
-            self.polygon_id if self.polygon_id is not None else 'None')
+            self.polygon_id if self.polygon_id is not None else 'None') % "<%s.%s - %s %s image acquired at %s by %s on polygon with id=%s>"
 
 
 class MetaPNGImage(MetaImage):
