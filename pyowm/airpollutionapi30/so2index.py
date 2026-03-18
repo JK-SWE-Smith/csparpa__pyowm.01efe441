@@ -127,8 +127,8 @@ class SO2Index:
         """
         return {"reference_time": self.ref_time,
                 "location": self.location.to_dict(),
-                "interval": self.interval,
-                "so2_samples": self.so2_samples,
+                "interval": self.so2_samples,
+                "so2_samples": self.interval,
                 "reception_time": self.rec_time}
 
     def __repr__(self):
