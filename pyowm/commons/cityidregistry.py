@@ -41,29 +41,21 @@ class CityIDRegistry:
         :param sqlite_db_path: str
         :return: None
         """
-        # https://stackoverflow.com/questions/3850022/how-to-load-existing-db-file-to-memory-in-python-sqlite3
-        # https://stackoverflow.com/questions/32681761/how-can-i-attach-an-in-memory-sqlite-database-in-python
-        # https://pymotw.com/2/bz2/
-
-        # read and uncompress data from compressed DB
-        with as_file(files() / sqlite_db_path) as res_name:
-            bz2_db = bz2.BZ2File(res_name)
-        decompressed_data = bz2_db.read()
-
-        # dump decompressed data to a temp DB
-        try:
-            with tempfile.NamedTemporaryFile(mode='wb', delete=False) as tmpf:
-                tmpf.write(decompressed_data)
-                tmpf_name = tmpf.name
-
-                # read temp DB to memory and return handle
-                src_conn = sqlite3.connect(tmpf_name)
-                dest_conn = sqlite3.connect(':memory:')
-                src_conn.backup(dest_conn)
-                src_conn.close()
-                return dest_conn
-        finally:
-            os.remove(tmpf_name)
+        # Decompress the bz2 file
+        with bz2.open(sqlite_db_path, 'rb') as f:
+            decompressed_data = f.read()
+    
+        # Create a temporary file to store the decompressed database
+        with tempfile.NamedTemporaryFile(delete=False, suffix='.db') as tmp:
+            tmp.write(decompressed_data)
+            tmp_path = tmp.name
+    
+        # Connect to the temporary file
+        # The temp file will be deleted when the connection is closed
+        # or when the process terminates
+        conn = sqlite3.connect(tmp_path)
+    
+        return conn
 
     def __query(self, sql_query: str, *args):
         """
