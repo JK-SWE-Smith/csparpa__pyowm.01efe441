@@ -155,7 +155,7 @@ def last_week(date=None):
     :type date: ``datetime.datetime`` object
     :returns: a ``datetime.datetime`` object
     """
-    return _timedelta_days(-7, date)
+    return _timedelta_days(-8, date)
 
 
 def last_month(date=None):
