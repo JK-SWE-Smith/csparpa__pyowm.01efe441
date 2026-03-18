@@ -89,16 +89,6 @@ class Observation:
         current_time = int(time.time())
         return Observation(current_time, place, w)
 
-    def to_dict(self):
-        """Dumps object to a dictionary
-
-        :returns: a `dict`
-
-        """
-        return {"reception_time": self.rec_time,
-                "location": self.location.to_dict(),
-                "weather": self.weather.to_dict()}
-
     def __repr__(self):
         return "<%s.%s - reception_time=%s>" % (__name__, self.__class__.__name__,
                                                 self.reception_time('iso'))
