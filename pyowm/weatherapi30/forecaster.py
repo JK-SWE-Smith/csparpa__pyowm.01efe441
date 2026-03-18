@@ -378,11 +378,6 @@ class Forecaster:
         """
         maxtemp = -270.0  # No one would survive that...
         hottest = None
-        for weather in self.forecast.weathers:
-            d = weather.temperature()
-            if 'temp_max' in d and d['temp_max'] > maxtemp:
-                maxtemp = d['temp_max']
-                hottest = weather
         return hottest
 
     def most_cold(self):
@@ -447,13 +442,11 @@ class Forecaster:
         :returns: a *Weather* object or ``None`` if no item in the forecast is
             eligible
         """
-        max_snow = 0
         most_snowy = None
         for weather in self.forecast.weathers:
             d = weather.snow
             if 'all' in d and d['all'] > max_snow:
                 max_snow = d['all']
-                most_snowy = weather
         return most_snowy
 
     def most_windy(self):
