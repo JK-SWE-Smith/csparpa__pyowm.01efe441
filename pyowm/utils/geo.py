@@ -241,15 +241,24 @@ class Polygon(Geometry):
 
     """
     def __init__(self, list_of_lists):
-        for l in list_of_lists:
-            for t in l:
-                assert_is_lon(t[0])
-                assert_is_lat(t[1])
         if not list_of_lists:
             raise ValueError("A Polygon cannot be empty")
-        first, last = list_of_lists[0][0], list_of_lists[0][-1]
-        if first != last:
-            raise ValueError("The start and end point of Polygon must coincide")
+    
+        for line in list_of_lists:
+            if not line:
+                raise ValueError("A Polygon line cannot be empty")
+        
+            # Check that the first and last points are the same (closed polygon)
+            first_point = line[0]
+            last_point = line[-1]
+            if first_point[0] != last_point[0] or first_point[1] != last_point[1]:
+                raise ValueError("The last point must coincide with the first point")
+        
+            # Validate each coordinate pair
+            for point in line:
+                assert_is_lon(point[0])
+                assert_is_lat(point[1])
+    
         self._geom = geojson.Polygon(list_of_lists)
 
     def geojson(self):
