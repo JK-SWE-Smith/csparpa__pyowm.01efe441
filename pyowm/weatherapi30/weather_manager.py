@@ -563,8 +563,6 @@ class WeatherManager:
                 raise ValueError("dt must be positive")
 
         params = {'lon': lon, 'lat': lat, 'dt': dt}
-
-        _, json_data = self.one_call_http_client.get_json(ONE_CALL_HISTORICAL_URI, params=params)
         return one_call.OneCall.from_dict(json_data)
 
     def __repr__(self):
