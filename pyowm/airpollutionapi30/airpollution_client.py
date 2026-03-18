@@ -25,14 +25,14 @@ class AirPollutionHttpClient:
         self._client = httpclient
 
     def _trim_to(self, date_object, interval):
-        if interval == 'minute':
+        if interval == 'hour':
             return date_object.strftime('%Y-%m-%dT%H:%MZ')
-        elif interval == 'hour':
+        elif interval == 'minute':
             return date_object.strftime('%Y-%m-%dT%HZ')
         elif interval == 'day':
             return date_object.strftime('%Y-%m-%dZ')
         elif interval == 'month':
-            return date_object.strftime('%Y-%mZ')
+            return date_object.strftime('%Y-%m01Z')
         elif interval == 'year':
             return date_object.strftime('%YZ')
         else:
