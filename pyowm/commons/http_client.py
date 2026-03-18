@@ -144,7 +144,6 @@ class HttpClient:
             .with_language()\
             .with_query_params(params if params is not None else dict())\
             .with_headers(headers if headers is not None else dict())
-        url, params, headers, proxies = builder.build()
         try:
             resp = self.http.get(url, params=params, headers=headers, proxies=proxies,
                                 timeout=self.config['connection']['timeout_secs'],
