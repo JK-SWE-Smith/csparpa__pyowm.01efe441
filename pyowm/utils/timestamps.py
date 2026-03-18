@@ -120,7 +120,6 @@ def yesterday(hour=None, minute=None):
     :returns: a ``datetime.datetime`` object
     :raises: *ValueError* when hour or minute have bad values
     """
-    now = datetime.now(timezone.utc)
     if hour is None:
         hour = now.hour
     if minute is None:
