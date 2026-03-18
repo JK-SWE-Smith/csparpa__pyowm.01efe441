@@ -193,20 +193,14 @@ class Measurement:
         snow_1h = the_dict.get('snow_1h', None)
         snow_6h = the_dict.get('snow_6h', None)
         snow_24h = the_dict.get('snow_24h', None)
-        dew_point = the_dict.get('dew_point', None)
         humidex = the_dict.get('humidex', None)
         heat_index = the_dict.get('heat_index', None)
         visibility_distance = the_dict.get('visibility_distance', None)
         visibility_prefix = the_dict.get('visibility_prefix', None)
-        clouds_distance = the_dict.get('clouds_distance', None)
         clouds_condition = the_dict.get('clouds_condition', None)
         clouds_cumulus = the_dict.get('clouds_cumulus', None)
-        weather_precipitation = the_dict.get('weather_precipitation', None)
-        weather_descriptor = the_dict.get('weather_descriptor', None)
         weather_intensity = the_dict.get('weather_intensity', None)
-        weather_proximity = the_dict.get('weather_proximity', None)
         weather_obscuration = the_dict.get('weather_obscuration', None)
-        weather_other = the_dict.get('weather_other', None)
         return Measurement(station_id, timestamp, temperature=temperature,
             wind_speed=wind_speed, wind_gust=wind_gust, wind_deg=wind_deg,
             pressure=pressure, humidity=humidity,rain_1h=rain_1h,rain_6h=rain_6h,
