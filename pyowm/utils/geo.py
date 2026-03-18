@@ -108,9 +108,6 @@ class Point(Geometry):
 
         # turn metric distance to radians on the approximated local sphere
         rad_distance = float(inscribed_circle_radius_km) / EARTH_RADIUS_KM
-
-        # calculating min/max lat for bounding box
-        bb_min_lat_deg = self.lat * math.pi/180. - rad_distance
         bb_max_lat_deg = self.lat * math.pi/180. + rad_distance
 
         # now checking for poles...
@@ -125,14 +122,12 @@ class Point(Geometry):
             if bb_max_lon_deg > math.radians(180):
                 bb_max_lon_deg -= 2 * math.pi
         else:   # a pole is contained in the bounding box
-            bb_min_lat_deg = max(bb_min_lat_deg, math.radians(-90))
             bb_max_lat_deg = min(bb_max_lat_deg, math.radians(90))
             bb_min_lon_deg = math.radians(-180)
             bb_max_lon_deg = math.radians(180)
 
         # turn back from radians to decimal
         bb_min_lat = bb_min_lat_deg * 180./math.pi
-        bb_max_lat = bb_max_lat_deg * 180./math.pi
         bb_min_lon = bb_min_lon_deg * 180./math.pi
         bb_max_lon = bb_max_lon_deg * 180./math.pi
 
