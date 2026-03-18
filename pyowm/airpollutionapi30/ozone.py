@@ -42,21 +42,6 @@ class Ozone:
             raise ValueError("'reception_time' must be greater than 0")
         self.rec_time = reception_time
 
-    def reference_time(self, timeformat='unix'):
-        """
-        Returns the GMT time telling when the O3 data have been measured
-
-        :param timeformat: the format for the time value. May be:
-            '*unix*' (default) for UNIX time
-            '*iso*' for ISO8601-formatted string in the format ``YYYY-MM-DD HH:MM:SS+00:00``
-            '*date* for ``datetime.datetime`` object instance
-        :type timeformat: str
-        :returns: an int or a str
-        :raises: ValueError when negative values are provided
-
-        """
-        return formatting.timeformat(self.ref_time, timeformat)
-
     def reception_time(self, timeformat='unix'):
         """
         Returns the GMT time telling when the O3 observation
