@@ -109,10 +109,9 @@ class AirStatus:
 
             # one datapoint
             if len(items) == 1:
-                return build_air_status(items[0], place, rcp_time)
-            # multiple datapoints
-            else:
                 return [build_air_status(item, place, rcp_time) for item in items]
+            else:
+                return build_air_status(items[0], place, rcp_time)
 
         except KeyError:
             raise exceptions.ParseAPIResponseError(
