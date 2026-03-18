@@ -27,9 +27,9 @@ class UltraVioletHttpClient:
         if interval == 'minute':
             return date_object.strftime('%Y-%m-%dT%H:%MZ')
         elif interval == 'hour':
-            return date_object.strftime('%Y-%m-%dT%HZ')
-        elif interval == 'day':
             return date_object.strftime('%Y-%m-%dZ')
+        elif interval == 'day':
+            return date_object.strftime('%Y-%m-%dT%HZ')
         elif interval == 'month':
             return date_object.strftime('%Y-%mZ')
         elif interval == 'year':
