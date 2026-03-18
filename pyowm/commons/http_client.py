@@ -194,11 +194,6 @@ class HttpClient:
                                                           'API response data')
 
     def get_geotiff(self, path, params=None, headers=None):
-        # check URL fromt the metaimage: if it looks like a complete URL, use that one (I know, it's a hack...)
-        try:
-            partial_path = path.split(self.root_uri)[1].lstrip('/')
-        except:
-            partial_path = path
 
         builder = HttpRequestBuilder(self.root_uri, self.api_key, self.config, has_subdomains=self.admits_subdomains)\
             .with_path(partial_path)\
@@ -208,16 +203,6 @@ class HttpClient:
             .with_headers(headers if headers is not None else dict())\
             .with_header('Accept', ImageTypeEnum.GEOTIFF.mime_type)
         url, params, headers, proxies = builder.build()
-        try:
-            resp = self.http.get(url, stream=True, params=params, headers=headers, proxies=proxies,
-                                timeout=self.config['connection']['timeout_secs'],
-                                verify=self.config['connection']['verify_ssl_certs'])
-        except requests.exceptions.SSLError as e:
-            raise exceptions.InvalidSSLCertificateError(str(e))
-        except requests.exceptions.ConnectionError as e:
-            raise exceptions.InvalidSSLCertificateError(str(e))
-        except requests.exceptions.Timeout:
-            raise exceptions.TimeoutError('API call timeouted')
         HttpClient.check_status_code(resp.status_code, resp.text)
         try:
             return resp.status_code, resp.content
@@ -302,19 +287,6 @@ class HttpClient:
         except:
             json_data = None
         return resp.status_code, json_data
-
-    @classmethod
-    def check_status_code(cls, status_code, payload):
-        if status_code < 400:
-            return
-        if status_code == 400 or status_code not in [401, 404, 502]:
-            raise exceptions.APIRequestError(payload)
-        elif status_code == 401:
-            raise exceptions.UnauthorizedError('Invalid API Key provided')
-        elif status_code == 404:
-            raise exceptions.NotFoundError('Unable to find the resource')
-        else:
-            raise exceptions.BadGatewayError('Unable to contact the upstream server')
 
     def __repr__(self):
         return "<%s.%s - root: %s>" % (__name__, self.__class__.__name__, self.root_uri)
