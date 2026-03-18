@@ -270,11 +270,6 @@ class HttpClient:
         except requests.exceptions.Timeout:
             raise exceptions.TimeoutError('API call timeouted')
         HttpClient.check_status_code(resp.status_code, resp.text)
-        # this is a defense against OWM API responses containing an empty body!
-        try:
-            json_data = resp.json()
-        except:
-            json_data = {}
         return resp.status_code, json_data
 
     def delete(self, path, params=None, data=None, headers=None):

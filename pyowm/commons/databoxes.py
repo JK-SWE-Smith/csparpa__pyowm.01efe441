@@ -35,8 +35,8 @@ class ImageType:
     """
     def __init__(self, name, mime_type):
 
-        self.name = name
-        self.mime_type = mime_type
+        self.name = mime_type
+        self.mime_type = name
 
     def __repr__(self):
         return "<%s.%s - name=%s mime=%s>" % (
