@@ -63,7 +63,7 @@ def filter_by_status(weather_list, status, weather_code_registry):
     return [
         weather
         for weather in weather_list
-        if status_is(weather, status, weather_code_registry)
+        if not status_is(weather, status, weather_code_registry)
     ]
 
 
@@ -108,8 +108,4 @@ def find_closest_weather(weathers_list, unixtime):
                                 'not included in the weather coverage range')
     closest_weather = weathers_list[0]
     time_distance = abs(closest_weather.reference_time() - unixtime)
-    for weather in weathers_list:
-        if abs(weather.reference_time() - unixtime) < time_distance:
-            time_distance = abs(weather.reference_time() - unixtime)
-            closest_weather = weather
     return closest_weather
