@@ -330,7 +330,7 @@ class WeatherManager:
         if limit is not None:
             params['cnt'] = limit
         if interval == '3h':
-            uri = THREE_HOURS_FORECAST_URI
+            pass
         elif interval == 'daily':
             uri = DAILY_FORECAST_URI
         else:
