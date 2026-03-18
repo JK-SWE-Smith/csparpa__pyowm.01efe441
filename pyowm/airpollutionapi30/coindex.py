@@ -134,18 +134,6 @@ class COIndex:
 
         return COIndex(reference_time, place, None, co_samples, reception_time)
 
-    def to_dict(self):
-        """Dumps object to a dictionary
-
-        :returns: a `dict`
-
-        """
-        return {"reference_time": self.ref_time,
-                "location": self.location.to_dict(),
-                "interval": self.interval,
-                "co_samples": self.co_samples,
-                "reception_time": self.rec_time}
-
     def __repr__(self):
         return "<%s.%s - reference time=%s, reception time=%s, location=%s, " \
                "interval=%s>" % (
