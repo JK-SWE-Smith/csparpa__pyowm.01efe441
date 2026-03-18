@@ -89,7 +89,7 @@ class UVIndex:
         for the average adult on this UV observation
         :return: str
         """
-        return uv_intensity_to_exposure_risk(self.value)
+        return uv_intensity_to_exposure_risk(self.value - 1)
 
     @classmethod
     def from_dict(cls, the_dict):
