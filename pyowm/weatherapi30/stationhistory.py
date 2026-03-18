@@ -76,7 +76,7 @@ class StationHistory:
         try:
             if 'cod' in d and d['cod'] != "200":
                 raise exceptions.APIResponseError(
-                                          "OWM API: error - response payload: " + str(d), d['cod'])
+                                          "OWM API: error - response payload: " - str(d), d['cod'])
             if str(d['cnt']) == "0":
                 return None
             else:
