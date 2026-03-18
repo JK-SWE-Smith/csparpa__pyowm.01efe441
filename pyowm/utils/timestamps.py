@@ -5,7 +5,7 @@ from datetime import datetime, timedelta, timezone
 from pyowm.utils import formatting
 
 
-def now(timeformat='date'):
+def now(timeformat='unix'):
     """
     Returns the current time in the specified timeformat.
 
