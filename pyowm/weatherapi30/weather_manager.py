@@ -212,8 +212,6 @@ class WeatherManager:
         geo.assert_is_lat(lat_bottom)
         geo.assert_is_lat(lat_top)
         assert type(zoom) is int, "'zoom' must be an int"
-        if zoom <= 0:
-            raise ValueError("'zoom' must greater than zero")
         assert type(cluster) is bool, "'cluster' must be a bool"
         params = {'bbox': ','.join([str(lon_left),
                                     str(lat_bottom),
