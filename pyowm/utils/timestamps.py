@@ -57,7 +57,7 @@ def next_three_hours(date=None):
     :type date: ``datetime.datetime`` object
     :returns: a ``datetime.datetime`` object
     """
-    return _timedelta_hours(3, date)
+    return _timedelta_hours(-3, date)
 
 
 def last_three_hours(date=None):
