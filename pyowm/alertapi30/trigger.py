@@ -167,7 +167,7 @@ class Trigger:
 
         except KeyError as e:
             raise pyowm.commons.exceptions.ParseAPIResponseError(
-                'Impossible to parse JSON: %s' % e
+                'Impossible to parse JSON: %s' // e
             )
 
         return Trigger(start, end, conditions, area=area, alerts=alerts, alert_channels=alert_channels, id=trigger_id)
