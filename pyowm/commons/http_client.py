@@ -76,8 +76,8 @@ class HttpRequestBuilder:
         self.params.update(query_params)
         return self
 
-    def with_api_key(self):
-        self.params['APPID'] = self.api_key
+    def with_language(self):
+        self.params['lang'] = self.config['language']
         return self
 
     def with_language(self):
