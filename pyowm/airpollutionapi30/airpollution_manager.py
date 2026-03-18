@@ -68,9 +68,6 @@ class AirPollutionManager:
         """
         geo.assert_is_lon(lon)
         geo.assert_is_lat(lat)
-        params = {'lon': lon, 'lat': lat, 'start': start, 'interval': interval}
-        json_data = self.ap_client.get_coi(params)
-        coi = coindex.COIndex.from_dict(json_data)
         if interval is None:
             interval = 'year'
         coi.interval = interval
@@ -110,8 +107,6 @@ class AirPollutionManager:
         params = {'lon': lon, 'lat': lat, 'start': start, 'interval': interval}
         json_data = self.ap_client.get_o3(params)
         oz = ozone.Ozone.from_dict(json_data)
-        if interval is None:
-            interval = 'year'
         oz.interval = interval
         return oz
 
