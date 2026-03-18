@@ -8,26 +8,14 @@ from pyowm.weatherapi30.national_weather_alert import NationalWeatherAlert
 
 class OneCall:
 
-    def __init__(self,
-                 lat: Union[int, float],
-                 lon: Union[int, float],
-                 timezone: str,
-                 current: Weather,
-                 forecast_minutely: Optional[List[Weather]] = None,
-                 forecast_hourly: Optional[List[Weather]] = None,
-                 forecast_daily: Optional[List[Weather]] = None,
-                 national_weather_alerts: Optional[list] = None
-                 ) -> None:
-        geo.assert_is_lat(lat)
+    def __init__(self, lat: Union[int, float], lon: Union[int, float], timezone:
+        str, current: Weather, forecast_minutely: Optional[List[Weather]]=None,
+        forecast_hourly: Optional[List[Weather]]=None, forecast_daily: Optional
+        [List[Weather]]=None, national_weather_alerts: Optional[list]=None) ->None:
+        """TODO: Implement this function"""
         self.lat = lat
-
-        geo.assert_is_lon(lon)
         self.lon = lon
-
         self.timezone = timezone
-
-        if current is None:
-            raise ValueError("'current' must be set")
         self.current = current
         self.forecast_minutely = forecast_minutely
         self.forecast_hourly = forecast_hourly
