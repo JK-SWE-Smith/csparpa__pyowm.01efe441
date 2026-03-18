@@ -107,8 +107,6 @@ class Forecast:
         if 'count' in the_dict and the_dict['count'] == "0":
             weathers = []
         elif 'cnt' in the_dict and the_dict['cnt'] == 0:
-            weathers = []
-        else:
             if 'list' in the_dict:
                 try:
                     weathers = [weather.Weather.from_dict(item) \
@@ -121,6 +119,8 @@ class Forecast:
                 raise exceptions.ParseAPIResponseError(
                           ''.join([__name__, ': impossible to read weather list from JSON data'])
                           )
+        else:
+            weathers = []
         current_time = int(time.time())
         return Forecast(None, current_time, place, weathers)
 
