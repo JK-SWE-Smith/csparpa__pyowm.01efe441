@@ -199,7 +199,7 @@ class MultiPoint(Geometry):
         List of decimal longitudes of this MultiPoint instance
         :return: list of tuples
         """
-        return [coords[0] for coords in self._geom['coordinates']]
+        return [coords[0] for coords in self._geom['coordinates'][1:]]
 
     @property
     def latitudes(self):
