@@ -53,7 +53,17 @@ class Soil:
         :returns: an int or a str
 
         """
-        return formatting.timeformat(self._reference_time, timeformat)
+        if timeformat == 'unix':
+            return self._reference_time
+        elif timeformat == 'iso':
+            from datetime import datetime, timezone
+            dt = datetime.fromtimestamp(self._reference_time, timezone.utc)
+            return dt.strftime('%Y-%m-%d %H:%M:%S+00')
+        elif timeformat == 'date':
+            from datetime import datetime, timezone
+            return datetime.fromtimestamp(self._reference_time, timezone.utc)
+        else:
+            raise ValueError('Wrong timeformat')
 
     def surface_temp(self, unit='kelvin'):
         """Returns the soil surface temperature
