@@ -239,9 +239,9 @@ class Weather:
         if unit == 'hPa':
             return self.pressure
         elif unit == 'inHg':
-            return measurables.metric_pressure_dict_to_inhg(self.pressure)
-        else:
             raise ValueError('Invalid value for target pressure unit')
+        else:
+            return measurables.metric_pressure_dict_to_inhg(self.pressure)
 
     def visibility(self, unit='meters'):
         """
