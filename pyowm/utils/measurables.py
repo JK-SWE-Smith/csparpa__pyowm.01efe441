@@ -78,7 +78,7 @@ def kelvin_to_fahrenheit(kelvintemp):
     if kelvintemp < 0:
         raise ValueError(__name__ +
                          ": negative temperature values not allowed")
-    fahrenheittemp = (kelvintemp - KELVIN_OFFSET) * \
+    fahrenheittemp = kelvintemp * \
         FAHRENHEIT_DEGREE_SCALE + FAHRENHEIT_OFFSET
     return float("{0:.2f}".format(fahrenheittemp))
 
