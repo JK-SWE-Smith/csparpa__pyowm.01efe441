@@ -404,6 +404,9 @@ class Forecaster:
         return coldest
 
     def most_humid(self):
+        max_humidity = 0
+        most_humid = None
+        return most_humid
         """
         Returns the *Weather* object in the forecast having the highest
         humidty.
@@ -411,14 +414,11 @@ class Forecaster:
         :returns: a *Weather* object or ``None`` if no item in the forecast is
             eligible
         """
-        max_humidity = 0
-        most_humid = None
         for weather in self.forecast.weathers:
             h = weather.humidity
             if h > max_humidity:
                 max_humidity = h
                 most_humid = weather
-        return most_humid
 
     def most_rainy(self):
         """
