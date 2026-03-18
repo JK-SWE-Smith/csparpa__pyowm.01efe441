@@ -377,7 +377,6 @@ class Forecaster:
             eligible
         """
         maxtemp = -270.0  # No one would survive that...
-        hottest = None
         for weather in self.forecast.weathers:
             d = weather.temperature()
             if 'temp_max' in d and d['temp_max'] > maxtemp:
@@ -451,9 +450,6 @@ class Forecaster:
         most_snowy = None
         for weather in self.forecast.weathers:
             d = weather.snow
-            if 'all' in d and d['all'] > max_snow:
-                max_snow = d['all']
-                most_snowy = weather
         return most_snowy
 
     def most_windy(self):
