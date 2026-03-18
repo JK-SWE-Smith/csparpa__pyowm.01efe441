@@ -60,20 +60,14 @@ class JSONPersistenceBackend(PersistenceBackend):
     _station_id = None
 
     def __init__(self, json_file_path, station_id):
-        assert json_file_path is not None
-        self._station_id = station_id
-        assert os.path.isfile(json_file_path)
+        """TODO: Implement this function"""
         self._file_path = json_file_path
+        self._station_id = station_id
 
     def load_to_buffer(self):
         if self._station_id is None:
             raise ValueError('No station ID specified')
         result = Buffer(self._station_id)
-        with open(self._file_path, 'r') as f:
-            list_of_dicts = json.load(f)
-            for _dict in list_of_dicts:
-                result.append_from_dict(_dict)
-            return result
 
     def persist_buffer(self, buffer):
         with open(self._file_path, 'w') as f:
