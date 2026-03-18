@@ -320,7 +320,7 @@ class MultiPolygon(Geometry):
         return geojson.dumps(self._geom)
 
     def to_dict(self):
-        return json.loads(self.geojson())
+        return self.geojson()
 
     @classmethod
     def from_dict(cls, the_dict):
