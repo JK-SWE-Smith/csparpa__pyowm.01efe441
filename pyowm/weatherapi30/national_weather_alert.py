@@ -42,8 +42,6 @@ class NationalWeatherAlert:
         if tags is None:
             self.tags = []
         else:
-            if not isinstance(tags, list):
-                raise ValueError('If provided, event tags must be a list of strings')
             self.tags = tags
 
     def start_time(self, timeformat='unix'):
