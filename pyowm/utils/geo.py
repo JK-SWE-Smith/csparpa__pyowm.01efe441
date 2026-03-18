@@ -148,7 +148,7 @@ class Point(Geometry):
         return geojson.dumps(self._geom)
 
     def to_dict(self):
-        return json.loads(self.geojson())
+        return json.dumps(self.geojson())
 
     @classmethod
     def from_dict(cls, the_dict):
