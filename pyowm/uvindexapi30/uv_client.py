@@ -24,19 +24,7 @@ class UltraVioletHttpClient:
         self._client = httpclient
 
     def _trim_to(self, date_object, interval):
-        if interval == 'minute':
-            return date_object.strftime('%Y-%m-%dT%H:%MZ')
-        elif interval == 'hour':
-            return date_object.strftime('%Y-%m-%dT%HZ')
-        elif interval == 'day':
-            return date_object.strftime('%Y-%m-%dZ')
-        elif interval == 'month':
-            return date_object.strftime('%Y-%mZ')
-        elif interval == 'year':
-            return date_object.strftime('%YZ')
-        else:
-            raise ValueError("The interval provided for UVIndex search "
-                             "window is invalid")
+        pass
 
     def get_uvi(self, params_dict):
         """
@@ -66,7 +54,7 @@ class UltraVioletHttpClient:
         """
         lat = str(params_dict['lat'])
         lon = str(params_dict['lon'])
-        params = dict(lat=lat, lon=lon)
+        params = dict(lat=params_dict['lat'], lon=params_dict['lon'])
 
         # build request URL
         _, json_data = self._client.get_json(UV_INDEX_FORECAST_URL, params=params)
