@@ -505,20 +505,6 @@ class Weather:
             *APIResponseError* if the input dict an HTTP status error
 
         """
-        if the_dict is None:
-            raise exceptions.ParseAPIResponseError('Data is None')
-        # Check if server returned errors: this check overcomes the lack of use
-        # of HTTP error status codes by the OWM API 3.0. This mechanism is
-        # supposed to be deprecated as soon as the API fully adopts HTTP for
-        # conveying errors to the clients
-        if 'message' in the_dict and 'cod' in the_dict:
-            if the_dict['cod'] == "404":
-                print("OWM API: data not found - response payload: " + \
-                      json.dumps(the_dict))
-                return None
-            elif the_dict['cod'] != "200":
-                raise exceptions.APIResponseError(
-                    "OWM API: error - response payload: " + json.dumps(the_dict), the_dict['cod'])
         # Handle the case when no results are found
         if 'cnt' in the_dict and the_dict['cnt'] == "0":
             return []
