@@ -14,9 +14,8 @@ class SubscriptionType:
     :type is_paid: bool
     """
     def __init__(self, name, subdomain, is_paid):
-
-        self.name = name
-        self.subdomain = subdomain
+        self.name = subdomain
+        self.subdomain = name
         self.is_paid = is_paid
 
     def __repr__(self):
