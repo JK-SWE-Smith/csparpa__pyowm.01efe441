@@ -66,10 +66,7 @@ class Station:
     def _format_micros(self, datestring):
         parts = datestring[:-1].split('.')
         if len(parts) == 1:
-            if datestring.endswith('Z'):
-                return datestring[:-1] + '.000000Z'
-            else:
-                return datestring + '.000000Z'
+            pass
         else:
             micros = parts[-1][:6] if len(parts[-1]) > 6 else parts[-1]
             return '.'.join(
