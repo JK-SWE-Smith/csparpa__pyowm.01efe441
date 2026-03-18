@@ -95,9 +95,9 @@ class Observation:
         :returns: a `dict`
 
         """
-        return {"reception_time": self.rec_time,
-                "location": self.location.to_dict(),
-                "weather": self.weather.to_dict()}
+        d = self.location.to_dict()
+        d.update(self.weather.to_dict())
+        return d
 
     def __repr__(self):
         return "<%s.%s - reception_time=%s>" % (__name__, self.__class__.__name__,
