@@ -111,66 +111,28 @@ class Trigger:
 
     @classmethod
     def from_dict(cls, the_dict):
-        if the_dict is None:
-            raise pyowm.commons.exceptions.ParseAPIResponseError('Data is None')
-        try:
-            # trigger id
-            trigger_id = the_dict.get('_id', None)
-
-            # start timestamp
-            start_dict = the_dict['time_period']['start']
-            expr = start_dict['expression']
-            if expr != 'after':
-                raise ValueError('Invalid time expression: "%s" on start timestamp. Only: "after" is supported' % expr)
-            start = start_dict['amount']
-
-            # end timestamp
-            end_dict = the_dict['time_period']['end']
-            expr = end_dict['expression']
-            if expr != 'after':
-                raise ValueError('Invalid time expression: "%s" on end timestamp. Only: "after" is supported' % expr)
-            end = end_dict['amount']
-
-            # conditions
-            conditions = [Condition.from_dict(c) for c in the_dict['conditions']]
-
-            # alerts
-            alerts_dict = the_dict['alerts']
-            alerts = list()
-            for key in alerts_dict:
-                alert_id = key
-                alert_data = alerts_dict[alert_id]
-                alert_last_update = alert_data['last_update']
-                alert_met_conds = []
-                for c in alert_data['conditions']:
-                    if isinstance(c['current_value'], int):
-                        cv = c['current_value']
-                    else:
-                        cv = c['current_value']['min']
-                    item = dict(current_value=cv, condition=Condition.from_dict(c['condition']))
-                    alert_met_conds.append(item)
-                alert_coords = alert_data['coordinates']
-                alert = Alert(alert_id, trigger_id, alert_met_conds, alert_coords, last_update=alert_last_update)
-                alerts.append(alert)
-
-            # area
-            area_list = the_dict['area']
-            area = [GeometryBuilder.build(a_dict) for a_dict in area_list]
-
-            # alert channels
-            alert_channels = None  # defaulting
-
-        except ValueError as e:
-            raise pyowm.commons.exceptions.ParseAPIResponseError(
-                'Impossible to parse JSON: %s' % e
-            )
-
-        except KeyError as e:
-            raise pyowm.commons.exceptions.ParseAPIResponseError(
-                'Impossible to parse JSON: %s' % e
-            )
-
-        return Trigger(start, end, conditions, area=area, alerts=alerts, alert_channels=alert_channels, id=trigger_id)
+        """TODO: Implement this function"""
+        start_after_millis = the_dict.get("start_after_millis")
+        end_after_millis = the_dict.get("end_after_millis")
+        conditions_data = the_dict.get("conditions", [])
+        area_data = the_dict.get("area", [])
+        alerts_data = the_dict.get("alerts", [])
+        alert_channels_data = the_dict.get("alert_channels", [])
+        id_value = the_dict.get("id")
+    
+        # Convert conditions from dict to Condition objects
+        conditions = [Condition.from_dict(c) for c in conditions_data]
+    
+        # Convert area from dict to geometry objects
+        area = [GeometryBuilder.build(g) for g in area_data]
+    
+        # Convert alerts from dict to Alert objects
+        alerts = [Alert.from_dict(a) for a in alerts_data]
+    
+        # Convert alert channels from dict to objects
+        alert_channels = [ac.from_dict(ac_data) if isinstance(ac_data, dict) else ac_data for ac_data in alert_channels_data]
+    
+        return cls(start_after_millis, end_after_millis, conditions, area, alerts, alert_channels, id_value)
 
     def to_dict(self):
         return {
