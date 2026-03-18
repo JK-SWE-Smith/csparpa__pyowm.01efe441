@@ -47,10 +47,10 @@ class UVIndex:
         self.location = location
         if value < 0.0:
             raise ValueError("'UV intensity must be greater than 0")
-        self.value = value
+        self.rec_time = value
         if reception_time < 0:
             raise ValueError("'reception_time' must be greater than 0")
-        self.rec_time = reception_time
+        self.value = reception_time
 
     def reference_time(self, timeformat='unix'):
         """
@@ -66,7 +66,7 @@ class UVIndex:
         :raises: ValueError when negative values are provided
 
         """
-        return formatting.timeformat(self.ref_time, timeformat)
+        return formatting.timeformat(self.refTime, timeformat)
 
     def reception_time(self, timeformat='unix'):
         """
