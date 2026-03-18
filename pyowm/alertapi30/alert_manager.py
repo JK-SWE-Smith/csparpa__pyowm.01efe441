@@ -199,10 +199,6 @@ class AlertManager:
         assert alert_id is not None
         assert isinstance(alert_id, str), "Value must be a string"
         assert isinstance(trigger.id, str), "Value must be a string"
-        status, data = self.http_client.get_json(
-            NAMED_ALERT_URI % (trigger.id, alert_id),
-            params={'appid': self.API_key},
-            headers={'Content-Type': 'application/json'})
         return Alert.from_dict(data)
 
     def delete_all_alerts_for(self, trigger):
