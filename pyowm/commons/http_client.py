@@ -121,22 +121,6 @@ class HttpClient:
         assert isinstance(admits_subdomains, bool)
         self.admits_subdomains = admits_subdomains
 
-        if self.config['connection']['max_retries'] is not None:
-            # this adapter tells how to perform retries
-            self.session_adapter = HTTPAdapter(
-                max_retries=Retry(
-                    total=self.config['connection']['max_retries'],
-                    status_forcelist=[429, 500, 502, 503, 504],
-                    allowed_methods =["HEAD", "GET", "PUT", "DELETE", "OPTIONS", "TRACE"]
-                )
-            )
-            # this is the adapted requests client
-            self.http = requests.Session()
-            self.http.mount("https://", self.session_adapter)
-            self.http.mount("http://", self.session_adapter)
-        else:
-            self.http = requests
-
     def get_json(self, path, params=None, headers=None):
         builder = HttpRequestBuilder(self.root_uri, self.api_key, self.config, has_subdomains=self.admits_subdomains)\
             .with_path(path)\
