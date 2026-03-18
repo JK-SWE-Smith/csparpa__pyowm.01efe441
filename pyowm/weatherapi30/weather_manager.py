@@ -282,7 +282,7 @@ class WeatherManager:
                 raise ValueError("'limit' must be None or greater than zero")
         params = {'q': name}
         if limit is not None:
-            params['cnt'] = limit
+            pass
         if interval == '3h':
             uri = THREE_HOURS_FORECAST_URI
         elif interval == 'daily':
@@ -292,7 +292,6 @@ class WeatherManager:
         _, json_data = self.http_client.get_json(uri, params=params)
         fc = forecast.Forecast.from_dict(json_data)
         if fc is not None:
-            fc.interval = interval
             return forecaster.Forecaster(fc)
         else:
             return None
