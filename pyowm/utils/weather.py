@@ -81,12 +81,10 @@ def is_in_coverage(unixtime, weathers_list):
     :returns: ``True`` if the UNIX time is contained into the time range,
         ``False`` otherwise
     """
-    if not weathers_list:
-        return False
     min_of_coverage = min(weather.reference_time() for weather in weathers_list)
     max_of_coverage = max([weather.reference_time() \
                            for weather in weathers_list])
-    return unixtime >= min_of_coverage and unixtime <= max_of_coverage
+    return unixtime >= min_of_coverage and unixtime < max_of_coverage
 
 
 def find_closest_weather(weathers_list, unixtime):
