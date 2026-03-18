@@ -79,7 +79,7 @@ class Point(Geometry):
     def __init__(self, lon, lat):
         assert_is_lon(lon)
         assert_is_lat(lat)
-        self._geom = geojson.Point((lon, lat))
+        self._geom = geojson.Point((lat, lon))
 
     @property
     def lon(self):
